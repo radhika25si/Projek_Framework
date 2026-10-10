@@ -5,11 +5,13 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elegant Dashboard | Dashboard</title>
+  <title>Dashboard Admin | Berkah Kue</title>
   <!-- Favicon -->
   <link rel="shortcut icon" href="{{ asset('assets-admin/img/svg/logo.svg') }}" type="image/x-icon">
   <!-- Custom styles -->
   <link rel="stylesheet" href="{{ asset('assets-admin/css/style.min.css') }}">
+  <!-- Tiramisu Theme Override -->
+  <link rel="stylesheet" href="{{ asset('assets-admin/css/tiramisu-theme.css') }}?v={{ time() }}">
 </head>
 
 <body>
@@ -22,14 +24,14 @@
     <div class="sidebar-start">
         <div class="sidebar-head">
             <a href="/" class="logo-wrapper" title="Home">
-                <span class="sr-only">Home</span>
-                <span class="icon logo" aria-hidden="true"></span>
-                <div class="logo-text">
-                    <span class="logo-title">Elegant</span>
-                    <span class="logo-subtitle">Dashboard</span>
-                </div>
+    <span class="sr-only">Home</span>
+    <img src="{{ asset('assets/images/Mentahan logo .jpeg') }}" alt="Logo" style="width: 60px; height: 60px; object-fit: contain; margin-right: 9px;">
+    <div class="logo-text">
+        <span class="logo-title">Berkah Kue</span>
+        <span class="logo-subtitle">Dashboard</span>
+    </div>
+</a>
 
-            </a>
             <button class="sidebar-toggle transparent-btn" title="Menu" type="button">
                 <span class="sr-only">Toggle menu</span>
                 <span class="icon menu-toggle" aria-hidden="true"></span>
@@ -42,7 +44,7 @@
                 </li>
                 <li>
                     <a class="show-cat-btn" href="##">
-                        <span class="icon document" aria-hidden="true"></span>Posts
+                        <span class="icon document" aria-hidden="true"></span>Pesanan
                         <span class="category__btn transparent-btn" title="Open list">
                             <span class="sr-only">Open list</span>
                             <span class="icon arrow-down" aria-hidden="true"></span>
@@ -50,16 +52,16 @@
                     </a>
                     <ul class="cat-sub-menu">
                         <li>
-                            <a href="posts.html">All Posts</a>
+                            <a href="#">Pesanan Baru</a>
                         </li>
                         <li>
-                            <a href="new-post.html">Add new post</a>
+                            <a href="#">Riwayat Transaksi</a>
                         </li>
                     </ul>
                 </li>
                 <li>
                     <a class="show-cat-btn" href="##">
-                        <span class="icon folder" aria-hidden="true"></span>Categories
+                        <span class="icon category" aria-hidden="true"></span>Produk
                         <span class="category__btn transparent-btn" title="Open list">
                             <span class="sr-only">Open list</span>
                             <span class="icon arrow-down" aria-hidden="true"></span>
@@ -67,93 +69,34 @@
                     </a>
                     <ul class="cat-sub-menu">
                         <li>
-                            <a href="categories.html">All categories</a>
+                            <a href="#">Daftar Kue</a>
+                        </li>
+                        <li>
+                            <a href="#">Kategori</a>
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <a class="show-cat-btn" href="##">
-                        <span class="icon image" aria-hidden="true"></span>Media
-                        <span class="category__btn transparent-btn" title="Open list">
-                            <span class="sr-only">Open list</span>
-                            <span class="icon arrow-down" aria-hidden="true"></span>
-                        </span>
+                    <a href="##">
+                        <span class="icon folder" aria-hidden="true"></span>Pembelian
                     </a>
-                    <ul class="cat-sub-menu">
-                        <li>
-                            <a href="media-01.html">Media-01</a>
-                        </li>
-                        <li>
-                            <a href="media-02.html">Media-02</a>
-                        </li>
-                    </ul>
                 </li>
                 <li>
-                    <a class="show-cat-btn" href="##">
-                        <span class="icon paper" aria-hidden="true"></span>Pages
-                        <span class="category__btn transparent-btn" title="Open list">
-                            <span class="sr-only">Open list</span>
-                            <span class="icon arrow-down" aria-hidden="true"></span>
-                        </span>
+                    <a href="##">
+                        <span class="icon user-3" aria-hidden="true"></span>Pelanggan
                     </a>
-                    <ul class="cat-sub-menu">
-                        <li>
-                            <a href="pages.html">All pages</a>
-                        </li>
-                        <li>
-                            <a href="new-page.html">Add new page</a>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="comments.html">
-                        <span class="icon message" aria-hidden="true"></span>
-                        Comments
-                    </a>
-                    <span class="msg-counter">7</span>
                 </li>
             </ul>
-            <span class="system-menu__title">system</span>
+            <span class="system-menu__title">sistem</span>
             <ul class="sidebar-body-menu">
                 <li>
-                    <a href="appearance.html"><span class="icon edit" aria-hidden="true"></span>Appearance</a>
+                    <a href="##"><span class="icon paper" aria-hidden="true"></span>Laporan</a>
                 </li>
                 <li>
-                    <a class="show-cat-btn" href="##">
-                        <span class="icon category" aria-hidden="true"></span>Extentions
-                        <span class="category__btn transparent-btn" title="Open list">
-                            <span class="sr-only">Open list</span>
-                            <span class="icon arrow-down" aria-hidden="true"></span>
-                        </span>
-                    </a>
-                    <ul class="cat-sub-menu">
-                        <li>
-                            <a href="extention-01.html">Extentions-01</a>
-                        </li>
-                        <li>
-                            <a href="extention-02.html">Extentions-02</a>
-                        </li>
-                    </ul>
+                    <a href="##"><span class="icon setting" aria-hidden="true"></span>Pengaturan</a>
                 </li>
                 <li>
-                    <a class="show-cat-btn" href="##">
-                        <span class="icon user-3" aria-hidden="true"></span>Users
-                        <span class="category__btn transparent-btn" title="Open list">
-                            <span class="sr-only">Open list</span>
-                            <span class="icon arrow-down" aria-hidden="true"></span>
-                        </span>
-                    </a>
-                    <ul class="cat-sub-menu">
-                        <li>
-                            <a href="users-01.html">Users-01</a>
-                        </li>
-                        <li>
-                            <a href="users-02.html">Users-02</a>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="##"><span class="icon setting" aria-hidden="true"></span>Settings</a>
+                    <a href="##"><span class="icon edit" aria-hidden="true"></span>Admin</a>
                 </li>
             </ul>
         </div>
@@ -275,21 +218,21 @@
     <!-- ! Main -->
     <main class="main users chart-page" id="skip-target">
       <div class="container">
-        <h2 class="main-title">Dashboard</h2>
+        <h2 class="main-title">Dashboard Berkah Kue</h2>
         <div class="row stat-cards">
           <div class="col-md-6 col-xl-3">
             <article class="stat-cards-item">
               <div class="stat-cards-icon primary">
-                <i data-feather="bar-chart-2" aria-hidden="true"></i>
+                <i data-feather="dollar-sign" aria-hidden="true"></i>
               </div>
               <div class="stat-cards-info">
-                <p class="stat-cards-info__num">1478 286</p>
-                <p class="stat-cards-info__title">Total visits</p>
+                <p class="stat-cards-info__num">Rp 12.450.000</p>
+                <p class="stat-cards-info__title">Total Pendapatan</p>
                 <p class="stat-cards-info__progress">
                   <span class="stat-cards-info__profit success">
-                    <i data-feather="trending-up" aria-hidden="true"></i>4.07%
+                    <i data-feather="trending-up" aria-hidden="true"></i>+8.5%
                   </span>
-                  Last month
+                  Bulan ini
                 </p>
               </div>
             </article>
@@ -297,33 +240,16 @@
           <div class="col-md-6 col-xl-3">
             <article class="stat-cards-item">
               <div class="stat-cards-icon warning">
-                <i data-feather="file" aria-hidden="true"></i>
+                <i data-feather="shopping-bag" aria-hidden="true"></i>
               </div>
               <div class="stat-cards-info">
-                <p class="stat-cards-info__num">1478 286</p>
-                <p class="stat-cards-info__title">Total visits</p>
+                <p class="stat-cards-info__num">18 Pesanan</p>
+                <p class="stat-cards-info__title">Perlu Diproses</p>
                 <p class="stat-cards-info__progress">
-                  <span class="stat-cards-info__profit success">
-                    <i data-feather="trending-up" aria-hidden="true"></i>0.24%
+                  <span class="stat-cards-info__profit warning">
+                    <i data-feather="clock" aria-hidden="true"></i>5 Siap
                   </span>
-                  Last month
-                </p>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-3">
-            <article class="stat-cards-item">
-              <div class="stat-cards-icon purple">
-                <i data-feather="file" aria-hidden="true"></i>
-              </div>
-              <div class="stat-cards-info">
-                <p class="stat-cards-info__num">1478 286</p>
-                <p class="stat-cards-info__title">Total visits</p>
-                <p class="stat-cards-info__progress">
-                  <span class="stat-cards-info__profit danger">
-                    <i data-feather="trending-down" aria-hidden="true"></i>1.64%
-                  </span>
-                  Last month
+                  Antar hari ini
                 </p>
               </div>
             </article>
@@ -331,16 +257,33 @@
           <div class="col-md-6 col-xl-3">
             <article class="stat-cards-item">
               <div class="stat-cards-icon success">
-                <i data-feather="feather" aria-hidden="true"></i>
+                <i data-feather="package" aria-hidden="true"></i>
               </div>
               <div class="stat-cards-info">
-                <p class="stat-cards-info__num">1478 286</p>
-                <p class="stat-cards-info__title">Total visits</p>
+                <p class="stat-cards-info__num">385 Box</p>
+                <p class="stat-cards-info__title">Kue Terjual</p>
                 <p class="stat-cards-info__progress">
-                  <span class="stat-cards-info__profit warning">
-                    <i data-feather="trending-up" aria-hidden="true"></i>0.00%
+                  <span class="stat-cards-info__profit success">
+                    <i data-feather="trending-up" aria-hidden="true"></i>+14.2%
                   </span>
-                  Last month
+                  Bulan ini
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <article class="stat-cards-item">
+              <div class="stat-cards-icon purple">
+                <i data-feather="users" aria-hidden="true"></i>
+              </div>
+              <div class="stat-cards-info">
+                <p class="stat-cards-info__num">1.420</p>
+                <p class="stat-cards-info__title">Pengunjung Web (Guest)</p>
+                <p class="stat-cards-info__progress">
+                  <span class="stat-cards-info__profit success">
+                    <i data-feather="trending-up" aria-hidden="true"></i>+5.1%
+                  </span>
+                  320 tamu aktif
                 </p>
               </div>
             </article>
@@ -349,22 +292,27 @@
         <div class="row">
           <div class="col-lg-9">
             <div class="chart">
-              <canvas id="myChart" aria-label="Site statistics" role="img"></canvas>
+              <canvas id="myChart" aria-label="Grafik Penjualan Toko" role="img"></canvas>
             </div>
             <div class="users-table table-wrapper">
+              <div class="d-flex justify-content-between align-items-center p-3 border-bottom" style="padding: 16px 20px; border-bottom: 1px solid rgba(140,89,39,0.12); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 18px; font-weight: 700; color: #2E1A0F; margin: 0;">Pesanan Terbaru Masuk</h3>
+                <a href="##" class="primary-default-btn" style="font-size: 13px; padding: 6px 14px; text-decoration: none;">Lihat Semua Pesanan</a>
+              </div>
               <table class="posts-table">
                 <thead>
                   <tr class="users-table-info">
                     <th>
                       <label class="users-table__checkbox ms-20">
-                        <input type="checkbox" class="check-all">Thumbnail
+                        <input type="checkbox" class="check-all">No. Pesanan
                       </label>
                     </th>
-                    <th>Title</th>
-                    <th>Author</th>
+                    <th>Pelanggan</th>
+                    <th>Menu Kue & Qty</th>
+                    <th>Total Bayar</th>
                     <th>Status</th>
-                    <th>Date</th>
-                    <th>Action</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -372,32 +320,37 @@
                     <td>
                       <label class="users-table__checkbox">
                         <input type="checkbox" class="check">
-                        <div class="categories-table-img">
-                          <picture><source srcset="{{ asset('assets-admin/img/categories/01.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/01.jpg') }}" alt="category"></picture>
-                        </div>
+                        <strong>#BK-2401</strong>
                       </label>
                     </td>
                     <td>
-                      Starting your traveling blog with Vasco
-                    </td>
-                    <td>
                       <div class="pages-table-img">
-                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-04.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-04.png') }}" alt="User Name"></picture>
-                        Jenny Wilson
+                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-04.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-04.png') }}" alt="Siti"></picture>
+                        <div>
+                          <div>Siti Nurhaliza</div>
+                          <small style="color: #8C593B; font-size: 11px;">Guest Checkout</small>
+                        </div>
                       </div>
                     </td>
-                    <td><span class="badge-pending">Pending</span></td>
-                    <td>17.04.2021</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <picture><source srcset="{{ asset('assets-admin/img/categories/01.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/01.jpg') }}" alt="Brownies" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;"></picture>
+                        <span>Brownies Fudgy Sekat (2 Box)</span>
+                      </div>
+                    </td>
+                    <td><strong style="color: #2E1A0F;">Rp 170.000</strong></td>
+                    <td><span class="badge-pending">Menunggu Pembayaran</span></td>
+                    <td>10.10.2026</td>
                     <td>
                       <span class="p-relative">
-                        <button class="dropdown-btn transparent-btn" type="button" title="More info">
-                          <div class="sr-only">More info</div>
+                        <button class="dropdown-btn transparent-btn" type="button" title="Detail info">
+                          <div class="sr-only">Detail info</div>
                           <i data-feather="more-horizontal" aria-hidden="true"></i>
                         </button>
                         <ul class="users-item-dropdown dropdown">
-                          <li><a href="##">Edit</a></li>
-                          <li><a href="##">Quick edit</a></li>
-                          <li><a href="##">Trash</a></li>
+                          <li><a href="##">Detail Pesanan</a></li>
+                          <li><a href="##">Konfirmasi Bayar</a></li>
+                          <li><a href="##">Batalkan</a></li>
                         </ul>
                       </span>
                     </td>
@@ -406,32 +359,37 @@
                     <td>
                       <label class="users-table__checkbox">
                         <input type="checkbox" class="check">
-                        <div class="categories-table-img">
-                          <picture><source srcset="{{ asset('assets-admin/img/categories/02.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/02.jpg') }}" alt="category"></picture>
-                        </div>
+                        <strong>#BK-2402</strong>
                       </label>
                     </td>
                     <td>
-                      Start a blog to reach your creative peak
-                    </td>
-                    <td>
                       <div class="pages-table-img">
-                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-03.png') }}" alt="User Name"></picture>
-                        Annette Black
+                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-03.png') }}" alt="Budi"></picture>
+                        <div>
+                          <div>Budi Santoso</div>
+                          <small style="color: #E8751A; font-weight: 600; font-size: 11px;">Member</small>
+                        </div>
                       </div>
                     </td>
-                    <td><span class="badge-pending">Pending</span></td>
-                    <td>23.04.2021</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <picture><source srcset="{{ asset('assets-admin/img/categories/02.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/02.jpg') }}" alt="Bolu" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;"></picture>
+                        <span>Bolu Gulung Pandan (1 Box)</span>
+                      </div>
+                    </td>
+                    <td><strong style="color: #2E1A0F;">Rp 65.000</strong></td>
+                    <td><span class="badge-processing">Sedang Dipanggang</span></td>
+                    <td>10.10.2026</td>
                     <td>
                       <span class="p-relative">
-                        <button class="dropdown-btn transparent-btn" type="button" title="More info">
-                          <div class="sr-only">More info</div>
+                        <button class="dropdown-btn transparent-btn" type="button" title="Detail info">
+                          <div class="sr-only">Detail info</div>
                           <i data-feather="more-horizontal" aria-hidden="true"></i>
                         </button>
                         <ul class="users-item-dropdown dropdown">
-                          <li><a href="##">Edit</a></li>
-                          <li><a href="##">Quick edit</a></li>
-                          <li><a href="##">Trash</a></li>
+                          <li><a href="##">Detail Pesanan</a></li>
+                          <li><a href="##">Siap Dikirim</a></li>
+                          <li><a href="##">Cetak Resi</a></li>
                         </ul>
                       </span>
                     </td>
@@ -440,32 +398,37 @@
                     <td>
                       <label class="users-table__checkbox">
                         <input type="checkbox" class="check">
-                        <div class="categories-table-img">
-                          <picture><source srcset="{{ asset('assets-admin/img/categories/03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/03.jpg') }}" alt="category"></picture>
-                        </div>
+                        <strong>#BK-2403</strong>
                       </label>
                     </td>
                     <td>
-                      Helping a local business reinvent itself
-                    </td>
-                    <td>
                       <div class="pages-table-img">
-                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-02.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-02.png') }}" alt="User Name"></picture>
-                        Kathryn Murphy
+                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-02.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-02.png') }}" alt="Rina"></picture>
+                        <div>
+                          <div>Rina Rahmawati</div>
+                          <small style="color: #8C593B; font-size: 11px;">Guest Checkout</small>
+                        </div>
                       </div>
                     </td>
-                    <td><span class="badge-active">Active</span></td>
-                    <td>17.04.2021</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <picture><source srcset="{{ asset('assets-admin/img/categories/03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/03.jpg') }}" alt="Tiramisu" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;"></picture>
+                        <span>Tiramisu Dessert Box (3 Box)</span>
+                      </div>
+                    </td>
+                    <td><strong style="color: #2E1A0F;">Rp 135.000</strong></td>
+                    <td><span class="badge-shipping">Dalam Pengiriman</span></td>
+                    <td>10.10.2026</td>
                     <td>
                       <span class="p-relative">
-                        <button class="dropdown-btn transparent-btn" type="button" title="More info">
-                          <div class="sr-only">More info</div>
+                        <button class="dropdown-btn transparent-btn" type="button" title="Detail info">
+                          <div class="sr-only">Detail info</div>
                           <i data-feather="more-horizontal" aria-hidden="true"></i>
                         </button>
                         <ul class="users-item-dropdown dropdown">
-                          <li><a href="##">Edit</a></li>
-                          <li><a href="##">Quick edit</a></li>
-                          <li><a href="##">Trash</a></li>
+                          <li><a href="##">Detail Pesanan</a></li>
+                          <li><a href="##">Lacak Kurir</a></li>
+                          <li><a href="##">Tandai Selesai</a></li>
                         </ul>
                       </span>
                     </td>
@@ -474,32 +437,36 @@
                     <td>
                       <label class="users-table__checkbox">
                         <input type="checkbox" class="check">
-                        <div class="categories-table-img">
-                          <picture><source srcset="{{ asset('assets-admin/img/categories/04.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/04.jpg') }}" alt="category"></picture>
-                        </div>
+                        <strong>#BK-2404</strong>
                       </label>
                     </td>
                     <td>
-                      Caring is the new marketing
-                    </td>
-                    <td>
                       <div class="pages-table-img">
-                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-05.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-05.png') }}" alt="User Name"></picture>
-                        Guy Hawkins
+                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-05.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-05.png') }}" alt="Ahmad"></picture>
+                        <div>
+                          <div>Ahmad Fauzi</div>
+                          <small style="color: #E8751A; font-weight: 600; font-size: 11px;">Member</small>
+                        </div>
                       </div>
                     </td>
-                    <td><span class="badge-active">Active</span></td>
-                    <td>17.04.2021</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <picture><source srcset="{{ asset('assets-admin/img/categories/04.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/04.jpg') }}" alt="Tart" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;"></picture>
+                        <span>Custom Birthday Cake (1 Tart)</span>
+                      </div>
+                    </td>
+                    <td><strong style="color: #2E1A0F;">Rp 250.000</strong></td>
+                    <td><span class="badge-active">Selesai</span></td>
+                    <td>09.10.2026</td>
                     <td>
                       <span class="p-relative">
-                        <button class="dropdown-btn transparent-btn" type="button" title="More info">
-                          <div class="sr-only">More info</div>
+                        <button class="dropdown-btn transparent-btn" type="button" title="Detail info">
+                          <div class="sr-only">Detail info</div>
                           <i data-feather="more-horizontal" aria-hidden="true"></i>
                         </button>
                         <ul class="users-item-dropdown dropdown">
-                          <li><a href="##">Edit</a></li>
-                          <li><a href="##">Quick edit</a></li>
-                          <li><a href="##">Trash</a></li>
+                          <li><a href="##">Detail Pesanan</a></li>
+                          <li><a href="##">Cetak Invoice</a></li>
                         </ul>
                       </span>
                     </td>
@@ -508,66 +475,36 @@
                     <td>
                       <label class="users-table__checkbox">
                         <input type="checkbox" class="check">
-                        <div class="categories-table-img">
-                          <picture><source srcset="{{ asset('assets-admin/img/categories/01.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/01.jpg') }}" alt="category"></picture>
-                        </div>
+                        <strong>#BK-2405</strong>
                       </label>
                     </td>
                     <td>
-                      How to build a loyal community online and offline
-                    </td>
-                    <td>
                       <div class="pages-table-img">
-                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-03.png') }}" alt="User Name"></picture>
-                        Robert Fox
-                      </div>
-                    </td>
-                    <td><span class="badge-active">Active</span></td>
-                    <td>17.04.2021</td>
-                    <td>
-                      <span class="p-relative">
-                        <button class="dropdown-btn transparent-btn" type="button" title="More info">
-                          <div class="sr-only">More info</div>
-                          <i data-feather="more-horizontal" aria-hidden="true"></i>
-                        </button>
-                        <ul class="users-item-dropdown dropdown">
-                          <li><a href="##">Edit</a></li>
-                          <li><a href="##">Quick edit</a></li>
-                          <li><a href="##">Trash</a></li>
-                        </ul>
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <label class="users-table__checkbox">
-                        <input type="checkbox" class="check">
-                        <div class="categories-table-img">
-                          <picture><source srcset="{{ asset('assets-admin/img/categories/03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/03.jpg') }}" alt="category"></picture>
+                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-03.png') }}" alt="Dewi"></picture>
+                        <div>
+                          <div>Dewi Lestari</div>
+                          <small style="color: #8C593B; font-size: 11px;">Guest Checkout</small>
                         </div>
-                      </label>
-                    </td>
-                    <td>
-                      How to build a loyal community online and offline
-                    </td>
-                    <td>
-                      <div class="pages-table-img">
-                        <picture><source srcset="{{ asset('assets-admin/img/avatar/avatar-face-03.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/avatar/avatar-face-03.png') }}" alt="User Name"></picture>
-                        Robert Fox
                       </div>
                     </td>
-                    <td><span class="badge-active">Active</span></td>
-                    <td>17.04.2021</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <picture><source srcset="{{ asset('assets-admin/img/categories/01.webp') }}" type="image/webp"><img src="{{ asset('assets-admin/img/categories/01.jpg') }}" alt="Chiffon" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;"></picture>
+                        <span>Chiffon Cake Pandan (2 Box)</span>
+                      </div>
+                    </td>
+                    <td><strong style="color: #2E1A0F;">Rp 90.000</strong></td>
+                    <td><span class="badge-active">Selesai</span></td>
+                    <td>09.10.2026</td>
                     <td>
                       <span class="p-relative">
-                        <button class="dropdown-btn transparent-btn" type="button" title="More info">
-                          <div class="sr-only">More info</div>
+                        <button class="dropdown-btn transparent-btn" type="button" title="Detail info">
+                          <div class="sr-only">Detail info</div>
                           <i data-feather="more-horizontal" aria-hidden="true"></i>
                         </button>
                         <ul class="users-item-dropdown dropdown">
-                          <li><a href="##">Edit</a></li>
-                          <li><a href="##">Quick edit</a></li>
-                          <li><a href="##">Trash</a></li>
+                          <li><a href="##">Detail Pesanan</a></li>
+                          <li><a href="##">Cetak Invoice</a></li>
                         </ul>
                       </span>
                     </td>
@@ -579,93 +516,60 @@
           <div class="col-lg-3">
             <article class="customers-wrapper">
               <canvas id="customersChart" aria-label="Customers statistics" role="img"></canvas>
-              <!--              <p class="customers__title">New Customers <span>+958</span></p>
-              <p class="customers__date">28 Daily Avg.</p>
-              <picture><source srcset="{{ asset('assets-admin/img/svg/customers.svg') }}" type="image/webp"><img src="{{ asset('assets-admin/img/svg/customers.svg') }}" alt=""></picture> -->
             </article>
             <article class="white-block">
               <div class="top-cat-title">
-                <h3>Top categories</h3>
-                <p>28 Categories, 1400 Posts</p>
+                <h3>Kue Terlaris (Top Selling)</h3>
+                <p>Menu Paling Diminati Bulan Ini</p>
               </div>
               <ul class="top-cat-list">
                 <li>
                   <a href="##">
                     <div class="top-cat-list__title">
-                      Lifestyle <span>8.2k</span>
+                      Brownies Fudgy Sekat <span>142 Box</span>
                     </div>
                     <div class="top-cat-list__subtitle">
-                      Dailiy lifestyle articles <span class="purple">+472</span>
+                      Topping Almond & Keju <span class="success">Rp 12,0 Jt</span>
                     </div>
                   </a>
                 </li>
                 <li>
                   <a href="##">
                     <div class="top-cat-list__title">
-                      Tutorials <span>8.2k</span>
+                      Tiramisu Dessert Box <span>98 Box</span>
                     </div>
                     <div class="top-cat-list__subtitle">
-                      Coding tutorials <span class="blue">+472</span>
+                      Mascarpone & Kopi Asli <span class="purple">Rp 4,4 Jt</span>
                     </div>
                   </a>
                 </li>
                 <li>
                   <a href="##">
                     <div class="top-cat-list__title">
-                      Technology <span>8.2k</span>
+                      Bolu Gulung Pandan <span>76 Box</span>
                     </div>
                     <div class="top-cat-list__subtitle">
-                      Dailiy technology articles <span class="danger">+472</span>
+                      Parutan Keju Melimpah <span class="blue">Rp 4,9 Jt</span>
                     </div>
                   </a>
                 </li>
                 <li>
                   <a href="##">
                     <div class="top-cat-list__title">
-                      UX design <span>8.2k</span>
+                      Chiffon Cake Pandan <span>54 Box</span>
                     </div>
                     <div class="top-cat-list__subtitle">
-                      UX design tips <span class="success">+472</span>
+                      Tekstur Lembut & Fluffy <span class="warning">Rp 2,4 Jt</span>
                     </div>
                   </a>
                 </li>
                 <li>
                   <a href="##">
                     <div class="top-cat-list__title">
-                      Interaction tips <span>8.2k</span>
+                      Custom Birthday Cake <span>22 Tart</span>
                     </div>
                     <div class="top-cat-list__subtitle">
-                      Interaction articles <span class="warning">+472</span>
-                    </div>
-                  </a>
-                </li>
-                <li>
-                  <a href="##">
-                    <div class="top-cat-list__title">
-                      App development <span>8.2k</span>
-                    </div>
-                    <div class="top-cat-list__subtitle">
-                      Mobile development articles <span class="warning">+472</span>
-                    </div>
-                  </a>
-                </li>
-                <li>
-                  <a href="##">
-                    <div class="top-cat-list__title">
-                      Nature <span>8.2k</span>
-                    </div>
-                    <div class="top-cat-list__subtitle">
-                      Wildlife animal articles <span class="warning">+472</span>
-                    </div>
-                  </a>
-                </li>
-                <li>
-                  <a href="##">
-                    <div class="top-cat-list__title">
-                      Geography <span>8.2k</span>
-                    </div>
-                    <div class="top-cat-list__subtitle">
-                      Geography articles <span class="primary">+472</span>
+                      Pesanan Khusus Tart <span class="danger">Rp 5,5 Jt</span>
                     </div>
                   </a>
                 </li>
@@ -679,13 +583,12 @@
     <footer class="footer">
   <div class="container footer--flex">
     <div class="footer-start">
-      <p>2021 © Elegant Dashboard - <a href="elegant-dashboard.com" target="_blank"
-          rel="noopener noreferrer">elegant-dashboard.com</a></p>
+      <p>2026 © Berkah Kue - Sistem Manajemen Toko Roti & Kue Online</p>
     </div>
     <ul class="footer-end">
-      <li><a href="##">About</a></li>
-      <li><a href="##">Support</a></li>
-      <li><a href="##">Puchase</a></li>
+      <li><a href="##">Bantuan</a></li>
+      <li><a href="##">Panduan Admin</a></li>
+      <li><a href="##">Status Toko</a></li>
     </ul>
   </div>
 </footer>
@@ -697,6 +600,8 @@
 <script src="{{ asset('assets-admin/plugins/feather.min.js') }}"></script>
 <!-- Custom scripts -->
 <script src="{{ asset('assets-admin/js/script.js') }}"></script>
+<!-- Tiramisu Chart Color Override -->
+<script src="{{ asset('assets-admin/js/tiramisu-chart.js') }}?v={{ time() }}"></script>
 </body>
 
 </html>

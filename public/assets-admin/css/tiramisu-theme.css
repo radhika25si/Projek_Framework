@@ -1,0 +1,500 @@
+/*
+ * ====================================================
+ *  Tiramisu Theme – "Modern Clean & Tiramisu"
+ *  Palet Warna Berkah Kue Admin Dashboard
+ * ====================================================
+ *
+ *  #FFFFFF  – Pure White       → Sidebar, Navbar, Cards
+ *  #E8751A  – Caramel Orange   → Primary: tombol, icon aktif, grafik
+ *  #2E1A0F  – Espresso Black   → Teks utama (judul, tabel, menu)
+ *  #8C593B  – Mocha Brown      → Ikon inaktif, tombol sekunder, border
+ *  #F9F6F0  – Oat Milk         → Latar belakang dashboard (body)
+ *
+ *  File ini HANYA berisi override – tidak mengubah template asli.
+ *  Pastikan file ini dimuat SETELAH style.min.css di <head>.
+ * ====================================================
+ */
+
+/* -------------------------------------------------------
+   1. LATAR BELAKANG BODY
+------------------------------------------------------- */
+body {
+    background-color: #F9F6F0 !important;
+}
+
+/* -------------------------------------------------------
+   2. SIDEBAR (Menu Kiri)
+------------------------------------------------------- */
+.sidebar {
+    background-color: #FFFFFF !important;
+    box-shadow: 2px 0 16px rgba(46, 26, 15, 0.08) !important;
+    border-right: 1px solid rgba(140, 89, 59, 0.15) !important;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Saat kursor masuk sidebar → background Caramel Orange */
+.sidebar:hover {
+    background-color: #E8751A !important;
+    box-shadow: 4px 0 24px rgba(232, 117, 26, 0.35) !important;
+    border-right-color: #E8751A !important;
+}
+
+/* Garis pemisah logo saat hover */
+.sidebar:hover .sidebar-head {
+    border-bottom-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Teks logo saat hover → putih */
+.sidebar:hover .logo-text {
+    color: #FFFFFF !important;
+}
+
+/* Semua link menu saat sidebar di-hover → putih */
+.sidebar:hover .sidebar-body-menu a {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.sidebar:hover .sidebar-body-menu a:hover {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+.sidebar:hover .sidebar-body-menu a.active {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Garis indikator aktif tetap putih saat hover */
+.sidebar:hover .sidebar-body-menu a::after {
+    background-color: #FFFFFF !important;
+}
+
+/* Label "SYSTEM" saat hover */
+.sidebar:hover .system-menu__title {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Sub-menu saat hover */
+.sidebar:hover .cat-sub-menu.visible a {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.sidebar:hover .cat-sub-menu.visible a:hover {
+    color: #FFFFFF !important;
+}
+
+/* User info di footer sidebar saat hover */
+.sidebar:hover .sidebar-user {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.sidebar:hover .sidebar-user__title {
+    color: #FFFFFF !important;
+}
+
+.sidebar:hover .sidebar-user__subtitle {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.sidebar-head {
+    border-bottom: 1px solid rgba(140, 89, 59, 0.18) !important;
+}
+
+.logo-text {
+    color: #2E1A0F !important;
+}
+
+.sidebar-body-menu a {
+    color: #8C593B !important;
+    opacity: 1 !important; /* override opacity:0.6 bawaan template agar ikon gray terlihat */
+}
+
+.sidebar-body-menu a:hover {
+    color: #E8751A !important;
+    opacity: 1 !important;
+}
+
+.sidebar-body-menu a.active {
+    color: #E8751A !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+.sidebar-body-menu a::after {
+    background-color: #E8751A !important;
+}
+
+/* =========================================================================
+   TEKNIK MASKING IKON (SVG Colorization)
+   Karena file -gray.svg ternyata memiliki transparansi 50% di dalamnya,
+   kita gunakan teknik CSS Mask dengan versi -white.svg murni.
+   Ini memungkinkan kita mewarnai SVG sepenuhnya menggunakan background-color.
+========================================================================= */
+
+/* Setup dasar mask untuk semua ikon di sidebar menu */
+.sidebar-body-menu .icon {
+    background-color: #8C593B !important; /* Warna default: Mocha Brown */
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    background-image: none !important; /* Matikan background-image bawaan */
+    opacity: 1 !important;
+}
+
+/* Saat menu di-hover atau sedang aktif -> Warna Caramel Orange */
+.sidebar-body-menu a:hover .icon,
+.sidebar-body-menu a.active .icon {
+    background-color: #E8751A !important;
+}
+
+/* Saat seluruh sidebar di-hover -> Semua ikon jadi Putih */
+.sidebar:hover .sidebar-body-menu .icon {
+    background-color: #FFFFFF !important;
+}
+
+/* Mapping setiap ikon ke file SVG -white.svg untuk dijadikan mask */
+.sidebar .icon.home        { -webkit-mask-image: url('../img/svg/Bulk/Home-white.svg'); mask-image: url('../img/svg/Bulk/Home-white.svg'); }
+.sidebar .icon.document    { -webkit-mask-image: url('../img/svg/Bulk/Document-white.svg'); mask-image: url('../img/svg/Bulk/Document-white.svg'); }
+.sidebar .icon.folder      { -webkit-mask-image: url('../img/svg/Bulk/Folder-white.svg'); mask-image: url('../img/svg/Bulk/Folder-white.svg'); }
+.sidebar .icon.image       { -webkit-mask-image: url('../img/svg/Bulk/Image-white.svg'); mask-image: url('../img/svg/Bulk/Image-white.svg'); }
+.sidebar .icon.paper       { -webkit-mask-image: url('../img/svg/Bulk/Paper-white.svg'); mask-image: url('../img/svg/Bulk/Paper-white.svg'); }
+.sidebar .icon.message     { -webkit-mask-image: url('../img/svg/Bulk/Message-white.svg'); mask-image: url('../img/svg/Bulk/Message-white.svg'); }
+.sidebar .icon.edit        { -webkit-mask-image: url('../img/svg/Bulk/Edit-white.svg'); mask-image: url('../img/svg/Bulk/Edit-white.svg'); }
+.sidebar .icon.category    { -webkit-mask-image: url('../img/svg/Bulk/Category-white.svg'); mask-image: url('../img/svg/Bulk/Category-white.svg'); }
+.sidebar .icon.user-3      { -webkit-mask-image: url('../img/svg/Bulk/3-User-white.svg'); mask-image: url('../img/svg/Bulk/3-User-white.svg'); }
+.sidebar .icon.setting     { -webkit-mask-image: url('../img/svg/Bulk/Setting-white.svg'); mask-image: url('../img/svg/Bulk/Setting-white.svg'); }
+.sidebar .icon.menu-toggle { -webkit-mask-image: url('../img/svg/Bulk/Menu-toggle-white.svg'); mask-image: url('../img/svg/Bulk/Menu-toggle-white.svg'); }
+.sidebar .icon.arrow-down  { -webkit-mask-image: url('../img/svg/Bulk/Arrow-DownCircle.svg'); mask-image: url('../img/svg/Bulk/Arrow-DownCircle.svg'); }
+
+.system-menu__title {
+    color: rgba(46, 26, 15, 0.4) !important;
+}
+
+.cat-sub-menu.visible a {
+    color: #8C593B !important;
+}
+
+.cat-sub-menu.visible a:hover {
+    color: #E8751A !important;
+}
+
+.sidebar-user {
+    background-color: rgba(140, 89, 59, 0.08) !important;
+    border: 1px solid rgba(140, 89, 59, 0.15) !important;
+}
+
+.sidebar-user__title {
+    color: #2E1A0F !important;
+}
+
+.sidebar-user__subtitle {
+    color: rgba(46, 26, 15, 0.55) !important;
+}
+
+/* -------------------------------------------------------
+   3. NAVBAR (Header Atas)
+------------------------------------------------------- */
+.main-nav--bg {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 12px rgba(46, 26, 15, 0.07) !important;
+    border-bottom: 1px solid rgba(140, 89, 59, 0.12) !important;
+}
+
+.search-wrapper input {
+    background-color: #F9F6F0 !important;
+    border: 1px solid rgba(140, 89, 59, 0.2) !important;
+    color: #2E1A0F !important;
+}
+
+.search-wrapper input::-webkit-input-placeholder { color: #8C593B !important; }
+.search-wrapper input::-moz-placeholder          { color: #8C593B !important; }
+.search-wrapper input:-ms-input-placeholder      { color: #8C593B !important; }
+.search-wrapper input::placeholder               { color: #8C593B !important; }
+
+.search-wrapper i,
+.search-wrapper svg {
+    color: #8C593B !important;
+    stroke: #8C593B !important;
+}
+
+.gray-circle-btn {
+    background-color: #F9F6F0 !important;
+    border: 1px solid rgba(140, 89, 59, 0.18) !important;
+    color: #8C593B !important;
+}
+
+.gray-circle-btn:hover {
+    background-color: #E8751A !important;
+    border-color: #E8751A !important;
+    color: #FFFFFF !important;
+}
+
+.main-nav .notification::after {
+    background-color: #E8751A !important;
+    border-color: #FFFFFF !important;
+}
+
+.users-item-dropdown {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(140, 89, 59, 0.15) !important;
+    box-shadow: 0 8px 30px rgba(46, 26, 15, 0.1) !important;
+}
+
+.users-item-dropdown a {
+    color: #2E1A0F !important;
+}
+
+.users-item-dropdown a:hover {
+    background-color: #F9F6F0 !important;
+    color: #E8751A !important;
+}
+
+.users-item-dropdown a.danger {
+    color: #e05151 !important;
+}
+
+/* -------------------------------------------------------
+   4. STAT CARDS (Kotak Statistik)
+------------------------------------------------------- */
+.stat-cards-item {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(140, 89, 59, 0.12) !important;
+    box-shadow: 0 8px 32px rgba(46, 26, 15, 0.06) !important;
+    transition: box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+
+.stat-cards-item:hover {
+    box-shadow: 0 12px 40px rgba(232, 117, 26, 0.15) !important;
+    transform: translateY(-2px) !important;
+}
+
+.stat-cards-icon.primary {
+    background-color: rgba(232, 117, 26, 0.12) !important;
+    color: #E8751A !important;
+}
+
+.stat-cards-info__num {
+    color: #2E1A0F !important;
+}
+
+.stat-cards-info__title {
+    color: #8C593B !important;
+}
+
+/* -------------------------------------------------------
+   5. TOMBOL UTAMA (Primary Button)
+------------------------------------------------------- */
+.primary-default-btn {
+    background-color: #E8751A !important;
+    color: #FFFFFF !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.primary-default-btn:hover {
+    background-color: #cf6415 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(232, 117, 26, 0.35) !important;
+}
+
+.primary-white-btn {
+    background-color: #FFFFFF !important;
+    color: #8C593B !important;
+    border: 1px solid rgba(140, 89, 59, 0.3) !important;
+}
+
+.primary-white-btn:hover {
+    background-color: #F9F6F0 !important;
+    color: #E8751A !important;
+    border-color: #E8751A !important;
+}
+
+.transparent-btn:focus {
+    border: 2px solid rgba(232, 117, 26, 0.5) !important;
+}
+
+/* -------------------------------------------------------
+   6. CHART AREA
+------------------------------------------------------- */
+.chart {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(140, 89, 59, 0.12) !important;
+    box-shadow: 0 8px 32px rgba(46, 26, 15, 0.06) !important;
+    border-radius: 10px !important;
+}
+
+/* -------------------------------------------------------
+   7. TABLE (Tabel Data)
+------------------------------------------------------- */
+.users-table,
+.table-wrapper {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(140, 89, 59, 0.12) !important;
+    box-shadow: 0 8px 32px rgba(46, 26, 15, 0.06) !important;
+    border-radius: 10px !important;
+}
+
+.users-table-info th {
+    color: #8C593B !important;
+    border-bottom: 2px solid rgba(140, 89, 59, 0.15) !important;
+}
+
+.posts-table td,
+.posts-table th {
+    color: #2E1A0F !important;
+    border-bottom-color: rgba(140, 89, 59, 0.1) !important;
+}
+
+.posts-table tr:hover td {
+    background-color: rgba(249, 246, 240, 0.6) !important;
+}
+
+/* -------------------------------------------------------
+   8. JUDUL HALAMAN
+------------------------------------------------------- */
+.main-title {
+    color: #2E1A0F !important;
+}
+
+/* -------------------------------------------------------
+   9. FOOTER
+------------------------------------------------------- */
+.footer {
+    background-color: #FFFFFF !important;
+    border-top: 1px solid rgba(140, 89, 59, 0.12) !important;
+}
+
+.footer p,
+.footer a {
+    color: #8C593B !important;
+}
+
+.footer a:hover {
+    color: #E8751A !important;
+}
+
+/* -------------------------------------------------------
+   10. BADGE / STATUS
+------------------------------------------------------- */
+.badge-pending {
+    background-color: rgba(232, 117, 26, 0.12) !important;
+    color: #E8751A !important;
+    border: 1px solid rgba(232, 117, 26, 0.25) !important;
+    border-radius: 4px !important;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+}
+
+.badge-processing {
+    background-color: rgba(26, 115, 232, 0.12) !important;
+    color: #1A73E8 !important;
+    border: 1px solid rgba(26, 115, 232, 0.25) !important;
+    border-radius: 4px !important;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+}
+
+.badge-shipping {
+    background-color: rgba(140, 89, 59, 0.12) !important;
+    color: #8C593B !important;
+    border: 1px solid rgba(140, 89, 59, 0.25) !important;
+    border-radius: 4px !important;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+}
+
+.badge-active {
+    background-color: rgba(46, 204, 113, 0.12) !important;
+    color: #27ae60 !important;
+    border: 1px solid rgba(46, 204, 113, 0.25) !important;
+    border-radius: 4px !important;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+}
+
+/* -------------------------------------------------------
+   11. NOTIFICATION ICON
+------------------------------------------------------- */
+.notification-dropdown-icon.info {
+    background-color: rgba(232, 117, 26, 0.12) !important;
+    color: #E8751A !important;
+}
+
+/* -------------------------------------------------------
+   12. SORT BAR
+------------------------------------------------------- */
+.sort-bar {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(140, 89, 59, 0.12) !important;
+}
+
+/* -------------------------------------------------------
+   13. SCROLLBAR
+------------------------------------------------------- */
+::-webkit-scrollbar-thumb {
+    background: rgba(140, 89, 59, 0.35) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #E8751A !important;
+}
+
+::-webkit-scrollbar-track {
+    background: #F9F6F0 !important;
+}
+
+/* -------------------------------------------------------
+   14. LANG SWITCHER
+------------------------------------------------------- */
+.lang-switcher {
+    color: #8C593B !important;
+}
+
+.lang-menu {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(140, 89, 59, 0.15) !important;
+}
+
+.lang-menu a {
+    color: #2E1A0F !important;
+}
+
+.lang-menu a:hover {
+    color: #E8751A !important;
+    background-color: #F9F6F0 !important;
+}
+
+/* -------------------------------------------------------
+   15. TOP CATEGORIES LIST
+------------------------------------------------------- */
+.top-cat-list__title span {
+    color: #E8751A !important;
+}
+
+/* -------------------------------------------------------
+   16. TIPOGRAFI – Google Font DM Sans
+------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+body,
+.sidebar,
+.main-nav--bg,
+.stat-cards-item,
+.users-table,
+button,
+input,
+select,
+textarea {
+    font-family: 'DM Sans', 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+}
