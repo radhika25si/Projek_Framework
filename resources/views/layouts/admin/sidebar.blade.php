@@ -35,18 +35,17 @@
                                 <li><a href="#">Pesanan Baru</a></li>
                                 <li><a href="#">Riwayat Transaksi</a></li>
                             </ul>
-                        </li>
                         <li>
-                            <a class="show-cat-btn" href="##">
+                            <a class="show-cat-btn {{ request()->routeIs('produk.*') || request()->routeIs('kategori.*') ? 'active' : '' }}" href="##">
                                 <span class="icon category" aria-hidden="true"></span>Produk
                                 <span class="category__btn transparent-btn" title="Open list">
                                     <span class="sr-only">Open list</span>
                                     <span class="icon arrow-down" aria-hidden="true"></span>
                                 </span>
                             </a>
-                            <ul class="cat-sub-menu">
-                                <li><a href="{{ route('produk.index') }}">Daftar Kue</a></li>
-                                <li><a href="{{ route('kategori.index') }}">Kategori</a></li>
+                            <ul class="cat-sub-menu {{ request()->routeIs('produk.*') || request()->routeIs('kategori.*') ? 'visible' : '' }}">
+                                <li><a class="{{ request()->routeIs('produk.*') ? 'active' : '' }}" href="{{ route('produk.index') }}">Daftar Kue</a></li>
+                                <li><a class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}" href="{{ route('kategori.index') }}">Kategori</a></li>
                             </ul>
                         </li>
                         <li>
@@ -55,7 +54,7 @@
                             </a>
                         </li>
                         <li>
-                            <a class="active" href="{{ route('pelanggan.index') }}">
+                            <a class="{{ request()->routeIs('pelanggan.*') ? 'active' : '' }}" href="{{ route('pelanggan.index') }}">
                                 <span class="icon user-3" aria-hidden="true"></span>Pelanggan
                             </a>
                         </li>
@@ -64,13 +63,15 @@
                     <span class="system-menu__title">sistem</span>
                     <ul class="sidebar-body-menu">
                         <li>
+                            <a class="{{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}">
+                                <span class="icon edit" aria-hidden="true"></span>Kelola User
+                            </a>
+                        </li>
+                        <li>
                             <a href="##"><span class="icon paper" aria-hidden="true"></span>Laporan</a>
                         </li>
                         <li>
                             <a href="##"><span class="icon setting" aria-hidden="true"></span>Pengaturan</a>
-                        </li>
-                        <li>
-                            <a href="##"><span class="icon edit" aria-hidden="true"></span>Admin</a>
                         </li>
                     </ul>
                 </div>

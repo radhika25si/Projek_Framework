@@ -1,0 +1,215 @@
+@extends('layouts.admin.app')
+
+@section('content')
+    <main class="main" id="skip-target">
+        <div class="container" style="max-width: 900px; padding-top: 25px; padding-bottom: 40px;">
+
+            {{-- Header Judul & Tombol Kembali --}}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <div>
+                    <h2 class="main-title" style="margin-bottom: 5px;">Tambah Data Pengguna / User</h2>
+                    <p style="color: #8C593B; font-size: 14px;">Masukkan data pengguna baru untuk sistem Berkah Kue</p>
+                </div>
+                <div>
+                    <a href="{{ route('user.index') }}" class="secondary-default-btn"
+                        style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 8px; font-weight: 500;">
+                        <i data-feather="arrow-left" style="width: 16px; height: 16px;"></i> Kembali
+                    </a>
+                </div>
+            </div>
+
+            {{-- ====== FLASH DATA SUCCESS / ERROR ====== --}}
+            @if (session('success'))
+                <div style="
+                    background-color: #ecfdf5;
+                    border-left: 4px solid #10b981;
+                    border-radius: 8px;
+                    padding: 16px 20px;
+                    margin-bottom: 24px;
+                    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    color: #065f46;
+                ">
+                    <i data-feather="check-circle" style="width: 22px; height: 22px; color: #10b981;"></i>
+                    <span style="font-weight: 600; font-size: 14px;">{{ session('success') }}</span>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div style="
+                    background-color: #fff1f2;
+                    border-left: 4px solid #e11d48;
+                    border-radius: 8px;
+                    padding: 16px 20px;
+                    margin-bottom: 24px;
+                    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.08);
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    color: #be123c;
+                ">
+                    <i data-feather="alert-triangle" style="width: 22px; height: 22px; color: #e11d48;"></i>
+                    <span style="font-weight: 600; font-size: 14px;">{{ session('error') }}</span>
+                </div>
+            @endif
+
+            {{-- ====== ALERT ERROR VALIDASI ====== --}}
+            @if ($errors->any())
+                <div style="
+                    background-color: #fff1f2;
+                    border-left: 4px solid #e11d48;
+                    border-radius: 8px;
+                    padding: 16px 20px;
+                    margin-bottom: 24px;
+                    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.08);
+                ">
+                    <div style="display: flex; align-items: center; gap: 8px; color: #be123c; font-weight: 600; margin-bottom: 6px;">
+                        <i data-feather="alert-circle" style="width: 18px; height: 18px;"></i>
+                        <span>Harap periksa kembali isian form Anda:</span>
+                    </div>
+                    <ul style="color: #be123c; font-size: 14px; margin: 0; padding-left: 28px; line-height: 1.6;">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            {{-- Card Form --}}
+            <div style="
+                background: #ffffff;
+                border-radius: 14px;
+                box-shadow: 0 4px 20px rgba(46, 26, 15, 0.06);
+                border: 1px solid rgba(140, 89, 59, 0.12);
+                padding: 35px 40px;
+            ">
+                <form action="{{ route('user.store') }}" method="POST">
+                    @csrf
+
+                    {{-- Nama Lengkap --}}
+                    <div style="margin-bottom: 22px;">
+                        <label for="name" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            Nama Lengkap <span style="color: #e11d48;">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            class="form-input"
+                            placeholder="Masukkan nama lengkap user"
+                            value="{{ old('name') }}"
+                            autofocus
+                            style="
+                                width: 100%;
+                                padding: 12px 16px;
+                                border: 1.5px solid {{ $errors->has('name') ? '#e11d48' : '#e5e7eb' }};
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF8F5;
+                                color: #2E1A0F;
+                                box-sizing: border-box;
+                            "
+                        >
+                        @error('name')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Email --}}
+                    <div style="margin-bottom: 22px;">
+                        <label for="email" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            Alamat Email <span style="color: #e11d48;">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="contoh: admin@berkahkue.com"
+                            value="{{ old('email') }}"
+                            style="
+                                width: 100%;
+                                padding: 12px 16px;
+                                border: 1.5px solid {{ $errors->has('email') ? '#e11d48' : '#e5e7eb' }};
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF8F5;
+                                color: #2E1A0F;
+                                box-sizing: border-box;
+                            "
+                        >
+                        @error('email')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Password --}}
+                    <div style="margin-bottom: 22px;">
+                        <label for="password" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            Password <span style="color: #e11d48;">*</span>
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="Minimal 8 karakter"
+                            style="
+                                width: 100%;
+                                padding: 12px 16px;
+                                border: 1.5px solid {{ $errors->has('password') ? '#e11d48' : '#e5e7eb' }};
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF8F5;
+                                color: #2E1A0F;
+                                box-sizing: border-box;
+                            "
+                        >
+                        @error('password')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Konfirmasi Password --}}
+                    <div style="margin-bottom: 28px;">
+                        <label for="password_confirmation" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            Konfirmasi Password <span style="color: #e11d48;">*</span>
+                        </label>
+                        <input
+                            type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            class="form-input"
+                            placeholder="Ulangi password di atas"
+                            style="
+                                width: 100%;
+                                padding: 12px 16px;
+                                border: 1.5px solid #e5e7eb;
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF8F5;
+                                color: #2E1A0F;
+                                box-sizing: border-box;
+                            "
+                        >
+                    </div>
+
+                    {{-- Tombol Aksi --}}
+                    <div style="display: flex; gap: 12px; justify-content: flex-end; padding-top: 15px; border-top: 1px solid #f3f4f6;">
+                        <a href="{{ route('user.index') }}" class="secondary-default-btn"
+                            style="text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                            Batal
+                        </a>
+                        <button type="submit" class="primary-default-btn"
+                            style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                            <i data-feather="save" style="width: 16px; height: 16px;"></i> Simpan Data User
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+@endsection

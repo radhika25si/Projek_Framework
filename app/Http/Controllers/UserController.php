@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+
+class UserController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+         $data['dataUser'] = User::all();
+        return view('admin.user.index', $data);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.user.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+         // 1. Validasi input form
+        $request->validate([
+            'name'                  => 'required|string|max:100',
+            'email'                 => 'required|email|unique:users,email',
+            'password'              => 'required|min:8|confirmed',
+        ], [
+            'name.required'         => 'Nama lengkap wajib diisi!',
+            'email.required'        => 'Email wajib diisi!',
+            'email.unique'          => 'Email sudah terdaftar, gunakan email lain!',
+            'password.required'     => 'Password wajib diisi!',
+            'password.min'          => 'Password minimal 8 karakter!',
+            'password.confirmed'    => 'Konfirmasi password tidak cocok!',
+        ]);
+        // 2. Siapkan data dan enkripsi password
+        $data['name']     = $request->name;
+        $data['email']    = $request->email;
+        $data['password'] = Hash::make($request->password);
+        // 3. Simpan ke database
+        User::create($data);
+        // 4. Redirect kembali ke index dengan pesan sukses
+        return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan!');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+         $data['dataUser'] = User::findOrFail($id);
+        return view('admin.user.edit', $data);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+         $user = User::findOrFail($id);
+        // Aturan validasi: email boleh sama jika milik user ini sendiri
+        $rules = [
+            'name'  => 'required|string|max:100',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+        ];
+        // Jika password diisi, maka wajib minimal 8 karakter dan dikonfirmasi
+        if ($request->filled('password')) {
+            $rules['password'] = 'min:8|confirmed';
+        }
+        $request->validate($rules, [
+            'name.required'      => 'Nama wajib diisi!',
+            'email.required'     => 'Email wajib diisi!',
+            'email.unique'       => 'Email sudah terdaftar!',
+            'password.min'       => 'Password minimal 8 karakter!',
+            'password.confirmed' => 'Konfirmasi password tidak cocok!',
+        ]);
+        $dataUpdate = [
+            'name'  => $request->name,
+            'email' => $request->email,
+        ];
+        // Hanya update password jika pengguna mengisi password baru
+        if ($request->filled('password')) {
+            $dataUpdate['password'] = Hash::make($request->password);
+        }
+        $user->update($dataUpdate);
+        return redirect()->route('user.index')->with('success', 'Data user berhasil diperbarui!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+         $user = User::findOrFail($id);
+        $user->delete();
+        return redirect()->route('user.index')->with('success', 'Data user berhasil dihapus!');
+    }
+}
