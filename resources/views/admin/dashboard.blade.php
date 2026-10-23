@@ -69,10 +69,10 @@
                     </a>
                     <ul class="cat-sub-menu">
                         <li>
-                            <a href="#">Daftar Kue</a>
+                            <a href="{{ route('produk.index') }}">Daftar Kue</a>
                         </li>
                         <li>
-                            <a href="#">Kategori</a>
+                            <a href="{{ route('kategori.index') }}">Kategori</a>
                         </li>
                     </ul>
                 </li>
@@ -82,7 +82,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="##">
+                    <a href="{{ route('pelanggan.index') }}">
                         <span class="icon user-3" aria-hidden="true"></span>Pelanggan
                     </a>
                 </li>

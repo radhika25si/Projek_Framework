@@ -68,8 +68,8 @@
                 </span>
               </a>
               <ul class="cat-sub-menu">
-                <li><a href="#">Daftar Kue</a></li>
-                <li><a href="#">Kategori</a></li>
+                <li><a href="{{ route('produk.index') }}">Daftar Kue</a></li>
+                <li><a href="{{ route('kategori.index') }}">Kategori</a></li>
               </ul>
             </li>
             <li>
