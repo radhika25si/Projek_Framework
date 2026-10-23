@@ -1,0 +1,95 @@
+ <aside class="sidebar">
+            <div class="sidebar-start">
+                <div class="sidebar-head">
+                    <a href="{{ route('dashboard') }}" class="logo-wrapper" title="Home">
+                        <span class="sr-only">Home</span>
+                        <img src="{{ asset('assets/images/Mentahan logo .jpeg') }}" alt="Logo"
+                            style="width: 60px; height: 60px; object-fit: contain; margin-right: 9px;">
+                        <div class="logo-text">
+                            <span class="logo-title">Berkah Kue</span>
+                            <span class="logo-subtitle">Dashboard</span>
+                        </div>
+                    </a>
+                    <button class="sidebar-toggle transparent-btn" title="Menu" type="button">
+                        <span class="sr-only">Toggle menu</span>
+                        <span class="icon menu-toggle" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                <div class="sidebar-body">
+                    <ul class="sidebar-body-menu">
+                        <li>
+                            <a href="{{ route('dashboard') }}">
+                                <span class="icon home" aria-hidden="true"></span>Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a class="show-cat-btn" href="##">
+                                <span class="icon document" aria-hidden="true"></span>Pesanan
+                                <span class="category__btn transparent-btn" title="Open list">
+                                    <span class="sr-only">Open list</span>
+                                    <span class="icon arrow-down" aria-hidden="true"></span>
+                                </span>
+                            </a>
+                            <ul class="cat-sub-menu">
+                                <li><a href="#">Pesanan Baru</a></li>
+                                <li><a href="#">Riwayat Transaksi</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="show-cat-btn" href="##">
+                                <span class="icon category" aria-hidden="true"></span>Produk
+                                <span class="category__btn transparent-btn" title="Open list">
+                                    <span class="sr-only">Open list</span>
+                                    <span class="icon arrow-down" aria-hidden="true"></span>
+                                </span>
+                            </a>
+                            <ul class="cat-sub-menu">
+                                <li><a href="{{ route('produk.index') }}">Daftar Kue</a></li>
+                                <li><a href="{{ route('kategori.index') }}">Kategori</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="##">
+                                <span class="icon folder" aria-hidden="true"></span>Pembelian
+                            </a>
+                        </li>
+                        <li>
+                            <a class="active" href="{{ route('pelanggan.index') }}">
+                                <span class="icon user-3" aria-hidden="true"></span>Pelanggan
+                            </a>
+                        </li>
+                    </ul>
+
+                    <span class="system-menu__title">sistem</span>
+                    <ul class="sidebar-body-menu">
+                        <li>
+                            <a href="##"><span class="icon paper" aria-hidden="true"></span>Laporan</a>
+                        </li>
+                        <li>
+                            <a href="##"><span class="icon setting" aria-hidden="true"></span>Pengaturan</a>
+                        </li>
+                        <li>
+                            <a href="##"><span class="icon edit" aria-hidden="true"></span>Admin</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="##" class="sidebar-user">
+                    <span class="sidebar-user-img">
+                        <picture>
+                            <source srcset="{{ asset('assets-admin/img/avatar/avatar-illustrated-01.webp') }}"
+                                type="image/webp">
+                            <img src="{{ asset('assets-admin/img/avatar/avatar-illustrated-01.png') }}"
+                                alt="User name">
+                        </picture>
+                    </span>
+                    <div class="sidebar-user-info">
+                        <span class="sidebar-user__title">Admin</span>
+                        <span class="sidebar-user__subtitle">Berkah Kue</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
