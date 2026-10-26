@@ -45,9 +45,8 @@
             <div class="col-lg-6 px-5 text-start">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a class="small text-light" href="{{ route('beranda') }}">Beranda</a></li>
-                    <li class="breadcrumb-item"><a class="small text-light" href="#">Tentang Kami</a></li>
-                    <li class="breadcrumb-item"><a class="small text-light" href="#">Syarat & Ketentuan</a></li>
-                    <li class="breadcrumb-item"><a class="small text-light" href="#">Kebijakan Privasi</a></li>
+                    <li class="breadcrumb-item"><a class="small text-primary fw-bold" href="{{ url('/auth') }}"><i class="fa fa-sign-in-alt me-1"></i>Login (/auth)</a></li>
+                    <li class="breadcrumb-item"><a class="small text-light fw-bold" href="{{ url('/register') }}"><i class="fa fa-user-plus me-1"></i>Register (/register)</a></li>
                 </ol>
             </div>
             <div class="col-lg-6 px-5 text-end">
@@ -82,14 +81,13 @@
                 <a href="#tim" class="nav-item nav-link">Tim Kami</a>
                 <a href="#kontak" class="nav-item nav-link">Kontak</a>
             </div>
-            <div class=" d-none d-lg-flex">
-                <div class="flex-shrink-0 btn-lg-square border border-light rounded-circle">
-                    <i class="fab fa-whatsapp text-primary"></i>
-                </div>
-                <div class="ps-3">
-                    <small class="text-primary mb-0">Hubungi Kami</small>
-                    <p class="text-light fs-5 mb-0">0812-3456-7890</p>
-                </div>
+            <div class="d-none d-lg-flex align-items-center gap-2">
+                <a href="{{ url('/auth') }}" class="btn btn-primary rounded-pill py-2 px-4 shadow-sm">
+                    <i class="fa fa-sign-in-alt me-1"></i> Login
+                </a>
+                <a href="{{ url('/register') }}" class="btn btn-outline-light rounded-pill py-2 px-4">
+                    <i class="fa fa-user-plus me-1"></i> Register
+                </a>
             </div>
         </div>
     </nav>
@@ -108,7 +106,8 @@
                                 <p class="text-primary text-uppercase fw-bold mb-2">// Toko Kue Terpercaya</p>
                                 <h1 class="display-1 text-light mb-4 animated slideInDown">Kami Membuat Kue dengan Sepenuh Hati</h1>
                                 <p class="text-light fs-5 mb-4 pb-3">Setiap kue kami dibuat dari bahan pilihan terbaik, tanpa pengawet, dan dipanggang dengan penuh cinta untuk keluarga Anda.</p>
-                                <a href="#produk" class="btn btn-primary rounded-pill py-3 px-5">Lihat Produk Kami</a>
+                                <a href="#produk" class="btn btn-primary rounded-pill py-3 px-5 me-2">Lihat Produk Kami</a>
+                                <a href="{{ url('/auth') }}" class="btn btn-outline-light rounded-pill py-3 px-4">Masuk / Login</a>
                             </div>
                         </div>
                     </div>
@@ -524,6 +523,8 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h4 class="text-light mb-4">Tautan Cepat</h4>
+                    <a class="btn btn-link" href="{{ url('/auth') }}">Login (/auth)</a>
+                    <a class="btn btn-link" href="{{ url('/register') }}">Register (/register)</a>
                     <a class="btn btn-link" href="#tentang">Tentang Kami</a>
                     <a class="btn btn-link" href="#layanan">Layanan</a>
                     <a class="btn btn-link" href="#produk">Produk</a>
