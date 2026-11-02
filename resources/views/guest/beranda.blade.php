@@ -78,6 +78,7 @@
                 <a href="#tentang" class="nav-item nav-link">Tentang Kami</a>
                 <a href="#layanan" class="nav-item nav-link">Layanan</a>
                 <a href="#produk" class="nav-item nav-link">Produk</a>
+                <a href="#artikel" class="nav-item nav-link">Artikel & Tips</a>
                 <a href="#tim" class="nav-item nav-link">Tim Kami</a>
                 <a href="#kontak" class="nav-item nav-link">Kontak</a>
             </div>
@@ -350,6 +351,12 @@
         </div>
     </div>
     <!-- Service End -->
+
+
+    <!-- ========================================================================= -->
+    <!-- PARTIAL VIEW: ARTIKEL & KATEGORI -->
+    <!-- ========================================================================= -->
+    @include('guest.partials.artikel')
 
 
     <!-- Team Start -->

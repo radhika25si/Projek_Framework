@@ -58,6 +58,19 @@
                                 <span class="icon user-3" aria-hidden="true"></span>Pelanggan
                             </a>
                         </li>
+                        <li>
+                            <a class="show-cat-btn {{ request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="##">
+                                <span class="icon message" aria-hidden="true"></span>Artikel & Blog
+                                <span class="category__btn transparent-btn" title="Open list">
+                                    <span class="sr-only">Open list</span>
+                                    <span class="icon arrow-down" aria-hidden="true"></span>
+                                </span>
+                            </a>
+                            <ul class="cat-sub-menu {{ request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*') ? 'visible' : '' }}">
+                                <li><a class="{{ request()->routeIs('artikel.*') ? 'active' : '' }}" href="{{ route('artikel.index') }}">Artikel</a></li>
+                                <li><a class="{{ request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="{{ route('kategori-artikel.index') }}">Kategori Artikel</a></li>
+                            </ul>
+                        </li>
                     </ul>
 
                     <span class="system-menu__title">sistem</span>

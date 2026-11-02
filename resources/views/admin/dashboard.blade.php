@@ -86,6 +86,23 @@
                         <span class="icon user-3" aria-hidden="true"></span>Pelanggan
                     </a>
                 </li>
+                <li>
+                    <a class="show-cat-btn {{ request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="##">
+                        <span class="icon message" aria-hidden="true"></span>Artikel & Blog
+                        <span class="category__btn transparent-btn" title="Open list">
+                            <span class="sr-only">Open list</span>
+                            <span class="icon arrow-down" aria-hidden="true"></span>
+                        </span>
+                    </a>
+                    <ul class="cat-sub-menu {{ request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*') ? 'visible' : '' }}">
+                        <li>
+                            <a class="{{ request()->routeIs('artikel.*') ? 'active' : '' }}" href="{{ route('artikel.index') }}">Artikel</a>
+                        </li>
+                        <li>
+                            <a class="{{ request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="{{ route('kategori-artikel.index') }}">Kategori Artikel</a>
+                        </li>
+                    </ul>
+                </li>
             </ul>
             <span class="system-menu__title">sistem</span>
             <ul class="sidebar-body-menu">
@@ -287,6 +304,48 @@
                 </p>
               </div>
             </article>
+          </div>
+        </div>
+
+        <!-- Stat Cards: Artikel & Kategori -->
+        <div class="row stat-cards" style="margin-top: 15px;">
+          <div class="col-md-6 col-xl-6">
+            <a href="{{ route('artikel.index') }}" style="text-decoration: none; color: inherit;">
+              <article class="stat-cards-item" style="border-left: 5px solid #8C593B; background: #FFFDFB;">
+                <div class="stat-cards-icon" style="background: #FAF0E8; color: #8C593B;">
+                  <i data-feather="file-text" aria-hidden="true"></i>
+                </div>
+                <div class="stat-cards-info">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <p class="stat-cards-info__num">{{ $totalArtikel ?? 4 }} Artikel</p>
+
+                  </div>
+                  <p class="stat-cards-info__title">Kelola Artikel Edukasi & Resep Kue</p>
+                  <p class="stat-cards-info__progress" style="color: #8C593B; font-weight: 600;">
+                    Klik untuk buka CRUD Artikel &rarr;
+                  </p>
+                </div>
+              </article>
+            </a>
+          </div>
+          <div class="col-md-6 col-xl-6">
+            <a href="{{ route('kategori-artikel.index') }}" style="text-decoration: none; color: inherit;">
+              <article class="stat-cards-item" style="border-left: 5px solid #0066CC; background: #F8FBFF;">
+                <div class="stat-cards-icon" style="background: #E8F4FD; color: #0066CC;">
+                  <i data-feather="grid" aria-hidden="true"></i>
+                </div>
+                <div class="stat-cards-info">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <p class="stat-cards-info__num">{{ $totalKategoriArtikel ?? 3 }} Kategori</p>
+
+                  </div>
+                  <p class="stat-cards-info__title">Kelola Kategori Artikel & Hitung Relasi</p>
+                  <p class="stat-cards-info__progress" style="color: #0066CC; font-weight: 600;">
+                    Klik untuk buka CRUD Kategori &rarr;
+                  </p>
+                </div>
+              </article>
+            </a>
           </div>
         </div>
         <div class="row">

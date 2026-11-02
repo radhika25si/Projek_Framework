@@ -8,6 +8,8 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ArtikelController;
+use App\Http\Controllers\KategoriArtikelController;
 
 // Route Tampilan Guest (Soal 1)
 Route::get('/', function () {
@@ -44,3 +46,7 @@ Route::resource('pelanggan', PelangganController::class);
 Route::resource('kategori', KategoriController::class);
 Route::resource('produk', ProdukController::class);
 Route::resource('user', UserController::class);
+
+// Eksplorasi Eloquent ORM & Query Builder (Tugas Mandiri)
+Route::resource('artikel', ArtikelController::class); // CRUD 1: Eloquent ORM
+Route::resource('kategori-artikel', KategoriArtikelController::class); // CRUD 2: Query Builder
