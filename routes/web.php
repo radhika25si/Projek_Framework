@@ -11,42 +11,37 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ArtikelController;
 use App\Http\Controllers\KategoriArtikelController;
 
-// Route Tampilan Guest (Soal 1)
-Route::get('/', function () {
-    return view('guest.beranda');
-})->name('beranda');
+// Halaman Publik / Guest
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
+Route::get('/beranda', [BerandaController::class, 'index']);
 
-Route::get('beranda', function () {
-    return view('guest.beranda');
-});
-
-Route::get('/auth', function () {
-    return view('guest.login');
-})->name('login');
+// Authentication (Login, Register, Lupa Password, Logout)
+Route::get('/auth', [AuthController::class, 'index'])->name('login');
+Route::get('/login', fn () => redirect()->route('login'));
 Route::post('/auth', [AuthController::class, 'login'])->name('auth.login');
 
-Route::get('/register', function () {
-    return view('guest.register');
-})->name('register');
-Route::post('/register', function (Illuminate\Http\Request $request) {
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email',
-        'password' => 'required|min:8|confirmed',
-    ]);
+Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 
-    return redirect()->route('login')->with('success', 'Registrasi berhasil. Silakan login.');
-})->name('register.submit');
+Route::get('/forgot-password', [AuthController::class, 'forgotPasswordForm'])->name('password.request');
+Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.reset.submit');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('checkislogin')
+    ->name('auth.logout');
 
 Route::view('/soal-3', 'guest.soal3-errors')->name('soal3.errors');
 
-Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Area Admin (Harus login & memiliki role Admin)
+Route::middleware(['checkislogin', 'checkrole:Admin'])->group(function () {
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::resource('pelanggan', PelangganController::class);
-Route::resource('kategori', KategoriController::class);
-Route::resource('produk', ProdukController::class);
-Route::resource('user', UserController::class);
+    Route::resource('pelanggan', PelangganController::class);
+    Route::resource('kategori', KategoriController::class);
+    Route::resource('produk', ProdukController::class);
+    Route::resource('user', UserController::class);
 
-// Eksplorasi Eloquent ORM & Query Builder (Tugas Mandiri)
-Route::resource('artikel', ArtikelController::class); // CRUD 1: Eloquent ORM
-Route::resource('kategori-artikel', KategoriArtikelController::class); // CRUD 2: Query Builder
+    // Eksplorasi Eloquent ORM & Query Builder
+    Route::resource('artikel', ArtikelController::class);
+    Route::resource('kategori-artikel', KategoriArtikelController::class);
+});
