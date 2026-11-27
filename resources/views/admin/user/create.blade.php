@@ -145,6 +145,34 @@
                         @enderror
                     </div>
 
+                    {{-- Role --}}
+                    <div style="margin-bottom: 22px;">
+                        <label for="role" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            Role <span style="color: #e11d48;">*</span>
+                        </label>
+                        <select
+                            id="role"
+                            name="role"
+                            class="form-input"
+                            style="
+                                width: 100%;
+                                padding: 12px 16px;
+                                border: 1.5px solid {{ $errors->has('role') ? '#e11d48' : '#e5e7eb' }};
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF8F5;
+                                color: #2E1A0F;
+                                box-sizing: border-box;
+                            "
+                        >
+                            <option value="Pelanggan" {{ old('role', 'Pelanggan') === 'Pelanggan' ? 'selected' : '' }}>Pelanggan</option>
+                            <option value="Admin" {{ old('role') === 'Admin' ? 'selected' : '' }}>Admin</option>
+                        </select>
+                        @error('role')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     {{-- Password --}}
                     <div style="margin-bottom: 22px;">
                         <label for="password" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">

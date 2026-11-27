@@ -101,8 +101,13 @@
                         </picture>
                     </span>
                     <div class="sidebar-user-info">
-                        <span class="sidebar-user__title">Admin</span>
-                        <span class="sidebar-user__subtitle">Berkah Kue</span>
+                        @auth
+                            <span class="sidebar-user__title">{{ Auth::user()->name }}</span>
+                            <span class="sidebar-user__subtitle">{{ Auth::user()->role }}</span>
+                        @else
+                            <span class="sidebar-user__title">Guest</span>
+                            <span class="sidebar-user__subtitle">Belum Login</span>
+                        @endauth
                     </div>
                 </a>
             </div>

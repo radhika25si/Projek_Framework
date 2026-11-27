@@ -35,11 +35,14 @@ class UserController extends Controller
         $request->validate([
             'name'                  => 'required|string|max:100',
             'email'                 => 'required|email|unique:users,email',
+            'role'                  => 'required|in:Admin,Pelanggan',
             'password'              => 'required|min:8|confirmed',
         ], [
             'name.required'         => 'Nama lengkap wajib diisi!',
             'email.required'        => 'Email wajib diisi!',
             'email.unique'          => 'Email sudah terdaftar, gunakan email lain!',
+            'role.required'         => 'Role wajib dipilih!',
+            'role.in'               => 'Role harus Admin atau Pelanggan!',
             'password.required'     => 'Password wajib diisi!',
             'password.min'          => 'Password minimal 8 karakter!',
             'password.confirmed'    => 'Konfirmasi password tidak cocok!',
@@ -47,6 +50,7 @@ class UserController extends Controller
         // 2. Siapkan data dan enkripsi password
         $data['name']     = $request->name;
         $data['email']    = $request->email;
+        $data['role']     = $request->role;
         $data['password'] = Hash::make($request->password);
         // 3. Simpan ke database
         User::create($data);
@@ -81,6 +85,7 @@ class UserController extends Controller
         $rules = [
             'name'  => 'required|string|max:100',
             'email' => 'required|email|unique:users,email,' . $user->id,
+            'role'  => 'required|in:Admin,Pelanggan',
         ];
         // Jika password diisi, maka wajib minimal 8 karakter dan dikonfirmasi
         if ($request->filled('password')) {
@@ -90,12 +95,15 @@ class UserController extends Controller
             'name.required'      => 'Nama wajib diisi!',
             'email.required'     => 'Email wajib diisi!',
             'email.unique'       => 'Email sudah terdaftar!',
+            'role.required'      => 'Role wajib dipilih!',
+            'role.in'            => 'Role harus Admin atau Pelanggan!',
             'password.min'       => 'Password minimal 8 karakter!',
             'password.confirmed' => 'Konfirmasi password tidak cocok!',
         ]);
         $dataUpdate = [
             'name'  => $request->name,
             'email' => $request->email,
+            'role'  => $request->role,
         ];
         // Hanya update password jika pengguna mengisi password baru
         if ($request->filled('password')) {

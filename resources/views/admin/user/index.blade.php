@@ -52,6 +52,7 @@
                                 <th style="width: 60px; text-align: center;">No</th>
                                 <th>Nama Lengkap</th>
                                 <th>Email</th>
+                                <th>Role</th>
                                 <th>Terdaftar Pada</th>
                                 <th style="text-align: center; width: 150px;">Aksi</th>
                             </tr>
@@ -86,6 +87,17 @@
                                     </td>
                                     <td style="color: #4b5563; font-size: 14px;">
                                         {{ $item->email }}
+                                    </td>
+                                    <td>
+                                        @if ($item->role === 'Admin')
+                                            <span style="display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;">
+                                                Admin
+                                            </span>
+                                        @else
+                                            <span style="display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;">
+                                                {{ $item->role ?? 'Pelanggan' }}
+                                            </span>
+                                        @endif
                                     </td>
                                     <td style="color: #6b7280; font-size: 13px;">
                                         {{ $item->created_at ? $item->created_at->format('d M Y, H:i') : '-' }}
@@ -129,7 +141,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" style="text-align: center; padding: 40px 20px; color: #8C593B;">
+                                    <td colspan="6" style="text-align: center; padding: 40px 20px; color: #8C593B;">
                                         <i data-feather="user-x" style="width: 44px; height: 44px; stroke-width: 1.5; margin-bottom: 12px; opacity: 0.6;"></i>
                                         <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: #2E1A0F;">Belum ada data user</p>
                                         <p style="font-size: 13px; color: #6b7280; margin-bottom: 16px;">Silakan klik tombol di bawah untuk menambahkan pengguna baru.</p>
