@@ -45,8 +45,15 @@
             <div class="col-lg-6 px-5 text-start">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a class="small text-light" href="{{ route('beranda') }}">Beranda</a></li>
-                    <li class="breadcrumb-item"><a class="small text-primary fw-bold" href="{{ url('/auth') }}"><i class="fa fa-sign-in-alt me-1"></i>Login (/auth)</a></li>
-                    <li class="breadcrumb-item"><a class="small text-light fw-bold" href="{{ url('/register') }}"><i class="fa fa-user-plus me-1"></i>Register (/register)</a></li>
+                    @auth
+                        <li class="breadcrumb-item"><span class="small text-primary fw-bold">{{ Auth::user()->name }} ({{ Auth::user()->role }})</span></li>
+                        @if (Auth::user()->role === 'Admin')
+                            <li class="breadcrumb-item"><a class="small text-light fw-bold" href="{{ route('dashboard') }}">Dashboard</a></li>
+                        @endif
+                    @else
+                        <li class="breadcrumb-item"><a class="small text-primary fw-bold" href="{{ route('login') }}"><i class="fa fa-sign-in-alt me-1"></i>Login</a></li>
+                        <li class="breadcrumb-item"><a class="small text-light fw-bold" href="{{ route('register') }}"><i class="fa fa-user-plus me-1"></i>Register</a></li>
+                    @endauth
                 </ol>
             </div>
             <div class="col-lg-6 px-5 text-end">
@@ -83,12 +90,29 @@
                 <a href="#kontak" class="nav-item nav-link">Kontak</a>
             </div>
             <div class="d-none d-lg-flex align-items-center gap-2">
-                <a href="{{ url('/auth') }}" class="btn btn-primary rounded-pill py-2 px-4 shadow-sm">
-                    <i class="fa fa-sign-in-alt me-1"></i> Login
-                </a>
-                <a href="{{ url('/register') }}" class="btn btn-outline-light rounded-pill py-2 px-4">
-                    <i class="fa fa-user-plus me-1"></i> Register
-                </a>
+                @auth
+                    <span class="badge rounded-pill bg-light text-dark px-3 py-2">
+                        <i class="fa fa-user me-1 text-primary"></i>{{ Auth::user()->name }} &middot; <strong>{{ Auth::user()->role }}</strong>
+                    </span>
+                    @if (Auth::user()->role === 'Admin')
+                        <a href="{{ route('dashboard') }}" class="btn btn-primary rounded-pill py-2 px-3 shadow-sm">
+                            <i class="fa fa-tachometer-alt me-1"></i> Dashboard
+                        </a>
+                    @endif
+                    <form method="POST" action="{{ route('auth.logout') }}" class="d-inline m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-light rounded-pill py-2 px-3">
+                            <i class="fa fa-sign-out-alt me-1"></i> Logout
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-primary rounded-pill py-2 px-4 shadow-sm">
+                        <i class="fa fa-sign-in-alt me-1"></i> Login
+                    </a>
+                    <a href="{{ route('register') }}" class="btn btn-outline-light rounded-pill py-2 px-4">
+                        <i class="fa fa-user-plus me-1"></i> Register
+                    </a>
+                @endauth
             </div>
         </div>
     </nav>
@@ -108,7 +132,15 @@
                                 <h1 class="display-1 text-light mb-4 animated slideInDown">Kami Membuat Kue dengan Sepenuh Hati</h1>
                                 <p class="text-light fs-5 mb-4 pb-3">Setiap kue kami dibuat dari bahan pilihan terbaik, tanpa pengawet, dan dipanggang dengan penuh cinta untuk keluarga Anda.</p>
                                 <a href="#produk" class="btn btn-primary rounded-pill py-3 px-5 me-2">Lihat Produk Kami</a>
-                                <a href="{{ url('/auth') }}" class="btn btn-outline-light rounded-pill py-3 px-4">Masuk / Login</a>
+                                @auth
+                                    @if (Auth::user()->role === 'Admin')
+                                        <a href="{{ route('dashboard') }}" class="btn btn-outline-light rounded-pill py-3 px-4">Dashboard Admin</a>
+                                    @else
+                                        <a href="#kontak" class="btn btn-outline-light rounded-pill py-3 px-4">Pesan Sekarang</a>
+                                    @endif
+                                @else
+                                    <a href="{{ route('login') }}" class="btn btn-outline-light rounded-pill py-3 px-4">Masuk / Login</a>
+                                @endauth
                             </div>
                         </div>
                     </div>
@@ -530,8 +562,14 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h4 class="text-light mb-4">Tautan Cepat</h4>
-                    <a class="btn btn-link" href="{{ url('/auth') }}">Login (/auth)</a>
-                    <a class="btn btn-link" href="{{ url('/register') }}">Register (/register)</a>
+                    @guest
+                        <a class="btn btn-link" href="{{ route('login') }}">Login</a>
+                        <a class="btn btn-link" href="{{ route('register') }}">Register</a>
+                    @else
+                        @if (Auth::user()->role === 'Admin')
+                            <a class="btn btn-link" href="{{ route('dashboard') }}">Dashboard Admin</a>
+                        @endif
+                    @endguest
                     <a class="btn btn-link" href="#tentang">Tentang Kami</a>
                     <a class="btn btn-link" href="#layanan">Layanan</a>
                     <a class="btn btn-link" href="#produk">Produk</a>

@@ -3,7 +3,7 @@
         <div class="main-nav-start">
             <div class="search-wrapper">
                 <i data-feather="search" aria-hidden="true"></i>
-                <input type="text" placeholder="Cari info kue & menu..." required>
+                <input type="text" placeholder="Cari info kue & menu..." aria-label="Cari info kue" required>
             </div>
         </div>
         <div class="main-nav-end">
@@ -17,14 +17,33 @@
                 <i class="moon-icon" data-feather="moon" aria-hidden="true"></i>
             </button>
             <div class="d-flex align-items-center gap-2">
-                <a href="{{ url('/auth') }}" class="btn btn-sm btn-primary" style="background-color: #E8751A; color: #fff; padding: 7px 18px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 13px;">
-                    <i class="fa fa-sign-in-alt me-1"></i> Login
-                </a>
-                <a href="{{ url('/register') }}" class="btn btn-sm" style="border: 1px solid #E8751A; color: #E8751A; padding: 6px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 13px;">
-                    Register
-                </a>
+                @auth
+                    <span style="font-size: 13px; font-weight: 600; color: #2E1A0F;">
+                        {{ Auth::user()->name }}
+                    </span>
+                    <span style="display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;">
+                        {{ Auth::user()->role }}
+                    </span>
+                    @if (Auth::user()->role === 'Admin')
+                        <a href="{{ route('dashboard') }}" style="background-color: #92400E; color: #fff; padding: 7px 14px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                            Dashboard
+                        </a>
+                    @endif
+                    <form method="POST" action="{{ route('auth.logout') }}" style="margin: 0; display: inline;">
+                        @csrf
+                        <button type="submit" style="border: 1px solid #DC2626; background: transparent; color: #DC2626; padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 13px; cursor: pointer;">
+                            Logout
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-sm btn-primary" style="background-color: #92400E; color: #fff; padding: 7px 18px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                        Login
+                    </a>
+                    <a href="{{ route('register') }}" class="btn btn-sm" style="border: 1px solid #92400E; color: #92400E; padding: 6px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                        Register
+                    </a>
+                @endauth
             </div>
         </div>
     </div>
 </nav>
-

@@ -2,21 +2,130 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function login(Request $request)
+    private function redirectByRole(User $user)
     {
-        $username = $request->input('username');
-        $password = $request->input('password');
-
-        if ($username === $password) {
-            return redirect()->route('dashboard');
+        if ($user->role === 'Admin') {
+            return redirect()->intended(route('dashboard'));
         }
 
+        return redirect()->intended(route('beranda'));
+    }
+
+    public function index()
+    {
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user());
+        }
+
+        return view('guest.login');
+    }
+
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Password wajib diisi.',
+        ]);
+
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+            session(['last_login' => now()->format('d M Y, H:i')]);
+
+            return $this->redirectByRole(Auth::user())
+                ->with('success', 'Login berhasil! Selamat datang, ' . Auth::user()->name . '.');
+        }
+
+        return back()
+            ->withErrors(['email' => 'Email atau password salah.'])
+            ->with('error', 'Email atau password salah! Silakan coba lagi.')
+            ->onlyInput('email');
+    }
+
+    public function registerForm()
+    {
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user());
+        }
+
+        return view('guest.register');
+    }
+
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8|confirmed',
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar, gunakan email lain.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'role' => 'Pelanggan',
+        ]);
+
         return redirect()->route('login')
-            ->with('error', 'Username atau password salah! Silakan coba lagi.')
-            ->withInput();
+            ->with('success', 'Registrasi berhasil! Akun Anda terdaftar dengan role Pelanggan. Silakan login.');
+    }
+
+    public function forgotPasswordForm()
+    {
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user());
+        }
+
+        return view('guest.forgot-password');
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email|exists:users,email',
+            'password' => 'required|min:8|confirmed',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.exists' => 'Email tidak ditemukan pada sistem.',
+            'password.required' => 'Password baru wajib diisi.',
+            'password.min' => 'Password baru minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+        ]);
+
+        $user = User::where('email', $validated['email'])->firstOrFail();
+        $user->update([
+            'password' => $validated['password'],
+        ]);
+
+        return redirect()->route('login')
+            ->with('success', 'Password berhasil direset! Silakan login dengan password baru.');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')
+            ->with('success', 'Anda telah berhasil logout.');
     }
 }
