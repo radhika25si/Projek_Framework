@@ -7,8 +7,10 @@ use App\Notifications\WelcomeUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
 use Throwable;
 
 class AuthController extends Controller
@@ -102,7 +104,12 @@ class AuthController extends Controller
     public function handleGoogleCallback(Request $request)
     {
         try {
-            $googleUser = Socialite::driver('google')->user();
+            try {
+                $googleUser = Socialite::driver('google')->user();
+            } catch (InvalidStateException $e) {
+                $googleUser = Socialite::driver('google')->stateless()->user();
+            }
+
             $emailUser = $googleUser->getEmail();
             $user = User::where('email', $emailUser)->first();
 
@@ -122,6 +129,8 @@ class AuthController extends Controller
             return $this->redirectByRole($user)
                 ->with('success', 'Login dengan Google berhasil! Selamat datang, ' . $user->name . '.');
         } catch (Throwable $e) {
+            Log::warning('Google Socialite login gagal: ' . $e->getMessage());
+
             return redirect()->route('login')
                 ->with('error', 'Login dengan Google gagal atau dibatalkan. Silakan coba lagi.');
         }

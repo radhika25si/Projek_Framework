@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Screenshot & export tugas lokal (berisi kredensial .env pada gambar)
+/codesnap-p12/
+/tugas-pertemuan-12.png
+/tugas-pertemuan-12.tldr
