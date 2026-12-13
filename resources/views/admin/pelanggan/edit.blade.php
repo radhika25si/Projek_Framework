@@ -9,7 +9,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
                     <h2 class="main-title" style="margin-bottom: 5px;">Edit Data Pelanggan</h2>
-                    <p style="color: #8C593B; font-size: 14px;">Perbarui data pelanggan
+                    <p style="color: #63584F; font-size: 14px;">Perbarui data pelanggan
                         #PLG-{{ str_pad($dataPelanggan->pelanggan_id, 4, '0', STR_PAD_LEFT) }}</p>
                 </div>
                 <div>
@@ -50,8 +50,8 @@
                 style="
             background: #ffffff;
             border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(46, 26, 15, 0.06);
-            border: 1px solid rgba(140, 89, 59, 0.12);
+            box-shadow: 0 4px 20px rgba(72, 42, 27, 0.04);
+            border: 1px solid #E6E0D9;
             padding: 35px 40px;
           ">
 
@@ -62,7 +62,7 @@
                     {{-- Nama Lengkap --}}
                     <div style="margin-bottom: 22px;">
                         <label for="nama" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Nama Lengkap <span style="color: #e11d48;">*</span>
                         </label>
                         <input type="text" id="nama" name="nama" class="form-input"
@@ -74,8 +74,8 @@
                     border: 1.5px solid {{ $errors->has('nama') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     transition: all 0.2s ease;
                   ">
@@ -88,7 +88,7 @@
                     {{-- Jenis Kelamin --}}
                     <div style="margin-bottom: 22px;">
                         <label for="jenis_kelamin" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Jenis Kelamin <span style="color: #e11d48;">*</span>
                         </label>
                         <select id="jenis_kelamin" name="jenis_kelamin" class="form-input"
@@ -98,8 +98,8 @@
                     border: 1.5px solid {{ $errors->has('jenis_kelamin') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     cursor: pointer;
                   ">
@@ -120,7 +120,7 @@
                     {{-- Email --}}
                     <div style="margin-bottom: 22px;">
                         <label for="email" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Alamat Email <span style="color: #e11d48;">*</span>
                         </label>
                         <input type="email" id="email" name="email" class="form-input"
@@ -131,8 +131,8 @@
                     border: 1.5px solid {{ $errors->has('email') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                   ">
                         @error('email')
@@ -144,7 +144,7 @@
                     {{-- Nomor Telepon --}}
                     <div style="margin-bottom: 22px;">
                         <label for="nomor_telepon" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Nomor Telepon / WhatsApp <span style="color: #e11d48;">*</span>
                         </label>
                         <input type="text" id="nomor_telepon" name="nomor_telepon" class="form-input"
@@ -156,8 +156,8 @@
                     border: 1.5px solid {{ $errors->has('nomor_telepon') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                   ">
                         @error('nomor_telepon')
@@ -169,7 +169,7 @@
                     {{-- Alamat --}}
                     <div style="margin-bottom: 30px;">
                         <label for="alamat" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Alamat Lengkap
                         </label>
                         <textarea id="alamat" name="alamat" rows="4" class="form-input"
@@ -181,8 +181,8 @@
                     border: 1.5px solid {{ $errors->has('alamat') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     resize: vertical;
                   ">{{ old('alamat', $dataPelanggan->alamat) }}</textarea>
@@ -194,7 +194,7 @@
 
                     {{-- Tombol Aksi --}}
                     <div
-                        style="display: flex; gap: 14px; align-items: center; border-top: 1px solid rgba(140, 89, 59, 0.12); padding-top: 24px;">
+                        style="display: flex; gap: 14px; align-items: center; border-top: 1px solid #E6E0D9; padding-top: 24px;">
                         <button type="submit" class="primary-default-btn"
                             style="
                     display: inline-flex;

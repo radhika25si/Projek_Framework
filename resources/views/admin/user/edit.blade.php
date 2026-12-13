@@ -8,7 +8,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
                     <h2 class="main-title" style="margin-bottom: 5px;">Edit Data Pengguna / User</h2>
-                    <p style="color: #8C593B; font-size: 14px;">Perbarui data akun user: <strong>{{ $dataUser->name }}</strong></p>
+                    <p style="color: #63584F; font-size: 14px;">Perbarui data akun user: <strong>{{ $dataUser->name }}</strong></p>
                 </div>
                 <div>
                     <a href="{{ route('user.index') }}" class="secondary-default-btn"
@@ -81,8 +81,8 @@
             <div style="
                 background: #ffffff;
                 border-radius: 14px;
-                box-shadow: 0 4px 20px rgba(46, 26, 15, 0.06);
-                border: 1px solid rgba(140, 89, 59, 0.12);
+                box-shadow: 0 4px 20px rgba(72, 42, 27, 0.04);
+                border: 1px solid #E6E0D9;
                 padding: 35px 40px;
             ">
                 <form action="{{ route('user.update', $dataUser->id) }}" method="POST">
@@ -91,7 +91,7 @@
 
                     {{-- Nama Lengkap --}}
                     <div style="margin-bottom: 22px;">
-                        <label for="name" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                        <label for="name" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Nama Lengkap <span style="color: #e11d48;">*</span>
                         </label>
                         <input
@@ -108,8 +108,8 @@
                                 border: 1.5px solid {{ $errors->has('name') ? '#e11d48' : '#e5e7eb' }};
                                 border-radius: 8px;
                                 font-size: 14px;
-                                background: #FAF8F5;
-                                color: #2E1A0F;
+                                background: #FAF9F6;
+                                color: #482A1B;
                                 box-sizing: border-box;
                             "
                         >
@@ -120,7 +120,7 @@
 
                     {{-- Email --}}
                     <div style="margin-bottom: 22px;">
-                        <label for="email" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                        <label for="email" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Alamat Email <span style="color: #e11d48;">*</span>
                         </label>
                         <input
@@ -136,8 +136,8 @@
                                 border: 1.5px solid {{ $errors->has('email') ? '#e11d48' : '#e5e7eb' }};
                                 border-radius: 8px;
                                 font-size: 14px;
-                                background: #FAF8F5;
-                                color: #2E1A0F;
+                                background: #FAF9F6;
+                                color: #482A1B;
                                 box-sizing: border-box;
                             "
                         >
@@ -148,7 +148,7 @@
 
                     {{-- Role --}}
                     <div style="margin-bottom: 22px;">
-                        <label for="role" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                        <label for="role" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Role <span style="color: #e11d48;">*</span>
                         </label>
                         <select
@@ -161,8 +161,8 @@
                                 border: 1.5px solid {{ $errors->has('role') ? '#e11d48' : '#e5e7eb' }};
                                 border-radius: 8px;
                                 font-size: 14px;
-                                background: #FAF8F5;
-                                color: #2E1A0F;
+                                background: #FAF9F6;
+                                color: #482A1B;
                                 box-sizing: border-box;
                             "
                         >
@@ -176,8 +176,8 @@
 
                     {{-- Password Baru --}}
                     <div style="margin-bottom: 22px;">
-                        <label for="password" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
-                            Password Baru <span style="font-weight: 400; font-size: 12px; color: #8C593B;">(Kosongkan jika tidak ingin mengubah password)</span>
+                        <label for="password" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
+                            Password Baru <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Kosongkan jika tidak ingin mengubah password)</span>
                         </label>
                         <input
                             type="password"
@@ -191,8 +191,8 @@
                                 border: 1.5px solid {{ $errors->has('password') ? '#e11d48' : '#e5e7eb' }};
                                 border-radius: 8px;
                                 font-size: 14px;
-                                background: #FAF8F5;
-                                color: #2E1A0F;
+                                background: #FAF9F6;
+                                color: #482A1B;
                                 box-sizing: border-box;
                             "
                         >
@@ -203,7 +203,7 @@
 
                     {{-- Konfirmasi Password --}}
                     <div style="margin-bottom: 28px;">
-                        <label for="password_confirmation" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                        <label for="password_confirmation" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Konfirmasi Password Baru
                         </label>
                         <input
@@ -218,8 +218,8 @@
                                 border: 1.5px solid #e5e7eb;
                                 border-radius: 8px;
                                 font-size: 14px;
-                                background: #FAF8F5;
-                                color: #2E1A0F;
+                                background: #FAF9F6;
+                                color: #482A1B;
                                 box-sizing: border-box;
                             "
                         >

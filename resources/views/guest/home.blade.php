@@ -5,10 +5,10 @@
 @section('content')
 <div class="container" style="padding-top: 25px; padding-bottom: 40px;">
     {{-- Hero Card Sambutan --}}
-    <div style="background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F0 100%); border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(46, 26, 15, 0.06); border: 1px solid rgba(232, 117, 26, 0.15); margin-bottom: 30px;">
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(72, 42, 27, 0.06); border: 1px solid #E6E0D9; margin-bottom: 30px;">
         <div style="max-width: 700px;">
-            <span style="background-color: #FDF3EB; color: #E8751A; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 20px; display: inline-block; margin-bottom: 15px;">
-                Selamat Datang di Berkah Kue 🍰
+            <span style="background-color: #EAF2ED; color: #385B47; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 20px; display: inline-block; margin-bottom: 15px;">
+                Selamat Datang di Berkah Kue
             </span>
             <h1 class="main-title" style="font-size: 32px; color: #2E1A0F; margin-bottom: 12px; line-height: 1.3;">
                 Sistem Manajemen & Pemesanan Kue Homemade Berkualitas

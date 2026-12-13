@@ -333,23 +333,23 @@ document.addEventListener('DOMContentLoaded', function () {
       var myChart = new Chart(myCanvas, {
         type: 'line',
         data: {
-          labels: ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          labels: ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
           datasets: [{
-            label: 'Last 6 months',
+            label: 'Bulan Ini (Jt)',
             data: [35, 27, 40, 15, 30, 25, 45],
             cubicInterpolationMode: 'monotone',
             tension: 0.4,
-            backgroundColor: ['rgba(95, 46, 234, 1)'],
-            borderColor: ['rgba(95, 46, 234, 1)'],
-            borderWidth: 2
+            backgroundColor: ['#D2852D'],
+            borderColor: ['#D2852D'],
+            borderWidth: 2.5
           }, {
-            label: 'Previous',
+            label: 'Bulan Lalu (Jt)',
             data: [20, 36, 16, 45, 29, 32, 10],
             cubicInterpolationMode: 'monotone',
             tension: 0.4,
-            backgroundColor: ['rgba(75, 222, 151, 1)'],
-            borderColor: ['rgba(75, 222, 151, 1)'],
-            borderWidth: 2
+            backgroundColor: ['#385B47'],
+            borderColor: ['#385B47'],
+            borderWidth: 2.5
           }]
         },
         options: {
@@ -358,21 +358,25 @@ document.addEventListener('DOMContentLoaded', function () {
               min: 0,
               max: 100,
               ticks: {
-                stepSize: 25
+                stepSize: 25,
+                color: '#63584F'
               },
               grid: {
                 display: false
               }
             },
             x: {
+              ticks: {
+                color: '#63584F'
+              },
               grid: {
-                color: gridLine
+                color: '#E6E0D9'
               }
             }
           },
           elements: {
             point: {
-              radius: 2
+              radius: 3
             }
           },
           plugins: {
@@ -391,13 +395,13 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             title: {
               display: true,
-              text: ['Visitor statistics', 'Nov - July'],
+              text: ['Grafik Tren Penjualan & Pendapatan', 'Periode 6 Bulan Terakhir'],
               align: 'start',
-              color: '#171717',
+              color: '#482A1B',
               font: {
                 size: 16,
-                family: 'Inter',
-                weight: '600',
+                family: 'DM Sans',
+                weight: '700',
                 lineHeight: 1.4
               }
             }
@@ -424,7 +428,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var myCustomersChart = new Chart(customersChartCanvas, {
         type: 'line',
         data: {
-          labels: ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          labels: ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
           datasets: [{
             label: '+958',
             data: [90, 10, 80, 20, 70, 30, 50],
@@ -441,12 +445,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
               return getGradient(ctx, chartArea);
             },
-            borderColor: ['#fff'],
+            borderColor: ['#FBF3E8'],
             borderWidth: 2,
             fill: true
           }]
         },
         options: {
+          layout: {
+            padding: {
+              left: 10,
+              right: 10,
+              top: 6,
+              bottom: 6
+            }
+          },
           scales: {
             y: {
               display: false
@@ -457,7 +469,7 @@ document.addEventListener('DOMContentLoaded', function () {
           },
           elements: {
             point: {
-              radius: 1
+              radius: 2
             }
           },
           plugins: {
@@ -465,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function () {
               position: 'top',
               align: 'end',
               labels: {
-                color: '#fff',
+                color: '#FBF3E8',
                 size: 18,
                 fontStyle: 800,
                 boxWidth: 0
@@ -473,17 +485,17 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             title: {
               display: true,
-              text: ['New Customers', '28 Daily Avg.'],
+              text: ['Tamu & Pelanggan Baru', 'Rata-rata 28 Tamu / Hari'],
               align: 'start',
-              color: '#fff',
+              color: '#FFFFFF',
               font: {
-                size: 16,
-                family: 'Inter',
-                weight: '600',
+                size: 15,
+                family: 'DM Sans',
+                weight: '700',
                 lineHeight: 1.4
               },
               padding: {
-                top: 20
+                top: 10
               }
             }
           },
@@ -503,15 +515,15 @@ document.addEventListener('DOMContentLoaded', function () {
       gridLine = '#37374F';
       titleColor = '#EFF0F6';
     } else {
-      gridLine = '#EEEEEE';
-      titleColor = '#171717';
+      gridLine = '#E6E0D9';
+      titleColor = '#482A1B';
     }
 
     if (charts.hasOwnProperty('visitors')) {
       charts.visitors.options.scales.x.grid.color = gridLine;
       charts.visitors.options.plugins.title.color = titleColor;
-      charts.visitors.options.scales.y.ticks.color = titleColor;
-      charts.visitors.options.scales.x.ticks.color = titleColor;
+      charts.visitors.options.scales.y.ticks.color = '#63584F';
+      charts.visitors.options.scales.x.ticks.color = '#63584F';
       charts.visitors.update();
     }
   }

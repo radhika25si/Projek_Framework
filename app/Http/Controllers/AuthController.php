@@ -3,8 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
+use Throwable;
 
 class AuthController extends Controller
 {
@@ -76,15 +81,50 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
 
-        User::create([
+        $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => $validated['password'],
             'role' => 'Pelanggan',
         ]);
 
+        $user->notify(new WelcomeUser());
+
         return redirect()->route('login')
-            ->with('success', 'Registrasi berhasil! Akun Anda terdaftar dengan role Pelanggan. Silakan login.');
+            ->with('success', 'Registrasi berhasil! Akun Anda terdaftar dengan role Pelanggan dan email selamat datang telah dikirim. Silakan login.');
+    }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleCallback(Request $request)
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+            $emailUser = $googleUser->getEmail();
+            $user = User::where('email', $emailUser)->first();
+
+            if (!$user) {
+                $user = User::create([
+                    'name' => $googleUser->getName() ?: explode('@', $emailUser)[0],
+                    'email' => $emailUser,
+                    'password' => Hash::make(Str::random(24)),
+                    'role' => 'Pelanggan',
+                ]);
+            }
+
+            Auth::login($user);
+            $request->session()->regenerate();
+            session(['last_login' => now()->format('d M Y, H:i')]);
+
+            return $this->redirectByRole($user)
+                ->with('success', 'Login dengan Google berhasil! Selamat datang, ' . $user->name . '.');
+        } catch (Throwable $e) {
+            return redirect()->route('login')
+                ->with('error', 'Login dengan Google gagal atau dibatalkan. Silakan coba lagi.');
+        }
     }
 
     public function forgotPasswordForm()

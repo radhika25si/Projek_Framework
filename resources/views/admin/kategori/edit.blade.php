@@ -9,7 +9,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
                     <h2 class="main-title" style="margin-bottom: 5px;">Edit Data Kategori</h2>
-                    <p style="color: #8C593B; font-size: 14px;">Perbarui data kategori kue:
+                    <p style="color: #63584F; font-size: 14px;">Perbarui data kategori kue:
                         <strong>{{ $dataKategori->nama_kategori }}</strong></p>
                 </div>
                 <div>
@@ -50,8 +50,8 @@
                 style="
             background: #ffffff;
             border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(46, 26, 15, 0.06);
-            border: 1px solid rgba(140, 89, 59, 0.12);
+            box-shadow: 0 4px 20px rgba(72, 42, 27, 0.04);
+            border: 1px solid #E6E0D9;
             padding: 35px 40px;
           ">
 
@@ -62,7 +62,7 @@
                     {{-- Kode Kategori --}}
                     <div style="margin-bottom: 22px;">
                         <label for="kode_kategori" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Kode Kategori <span style="color: #e11d48;">*</span>
                         </label>
                         <input type="text" id="kode_kategori" name="kode_kategori" class="form-input"
@@ -74,8 +74,8 @@
                     border: 1.5px solid {{ $errors->has('kode_kategori') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     transition: all 0.2s ease;
                   ">
@@ -88,7 +88,7 @@
                     {{-- Nama Kategori --}}
                     <div style="margin-bottom: 22px;">
                         <label for="nama_kategori" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Nama Kategori <span style="color: #e11d48;">*</span>
                         </label>
                         <input type="text" id="nama_kategori" name="nama_kategori" class="form-input"
@@ -100,8 +100,8 @@
                     border: 1.5px solid {{ $errors->has('nama_kategori') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                   ">
                         @error('nama_kategori')
@@ -113,7 +113,7 @@
                     {{-- Status --}}
                     <div style="margin-bottom: 22px;">
                         <label for="status" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Status Kategori <span style="color: #e11d48;">*</span>
                         </label>
                         <select id="status" name="status" class="form-input"
@@ -123,8 +123,8 @@
                     border: 1.5px solid {{ $errors->has('status') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     cursor: pointer;
                   ">
@@ -143,7 +143,7 @@
                     {{-- Deskripsi --}}
                     <div style="margin-bottom: 30px;">
                         <label for="deskripsi" class="form-label"
-                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                            style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                             Deskripsi Kategori
                         </label>
                         <textarea id="deskripsi" name="deskripsi" rows="4" class="form-input"
@@ -155,8 +155,8 @@
                     border: 1.5px solid {{ $errors->has('deskripsi') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     resize: vertical;
                   ">{{ old('deskripsi', $dataKategori->deskripsi) }}</textarea>
@@ -168,7 +168,7 @@
 
                     {{-- Tombol Aksi --}}
                     <div
-                        style="display: flex; gap: 14px; align-items: center; border-top: 1px solid rgba(140, 89, 59, 0.12); padding-top: 24px;">
+                        style="display: flex; gap: 14px; align-items: center; border-top: 1px solid #E6E0D9; padding-top: 24px;">
                         <button type="submit" class="primary-default-btn"
                             style="
                     display: inline-flex;

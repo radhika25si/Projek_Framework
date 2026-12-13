@@ -53,6 +53,10 @@ class BerandaController extends Controller
             ->orderBy('kategori_artikel.nama_kategori', 'asc')
             ->get();
 
+        if ($request->boolean('ajax_artikel')) {
+            return view('guest.partials.artikel-dynamic', compact('artikels', 'kategoriArtikel'));
+        }
+
         return view('guest.beranda', compact('artikels', 'kategoriArtikel'));
     }
 }

@@ -26,6 +26,12 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.su
 Route::get('/forgot-password', [AuthController::class, 'forgotPasswordForm'])->name('password.request');
 Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.reset.submit');
 
+// Laravel Socialite (Google)
+Route::get('/auth/redirect-google', [AuthController::class, 'redirectToGoogle'])
+    ->name('redirect.google');
+Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])
+    ->name('google.callback');
+
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('checkislogin')
     ->name('auth.logout');

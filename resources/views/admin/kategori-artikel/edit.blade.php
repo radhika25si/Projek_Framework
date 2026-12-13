@@ -1,23 +1,24 @@
 @extends('layouts.admin.app')
 
-@section('title', 'Edit Kategori Artikel - Berkah Kue')
+@section('title', 'Edit Kategori Artikel | Berkah Kue Admin')
 
 @section('content')
-<div style="max-width: 800px; margin: 0 auto;">
-    <div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+<main class="main" id="skip-target">
+<div class="container wabi-page-wrap" style="max-width: 800px;">
+    <div class="wabi-page-header">
         <div>
-            <a href="{{ route('kategori-artikel.index') }}" style="color: #8C593B; text-decoration: none; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px;">
-                <i data-feather="arrow-left" style="width: 16px; height: 16px;"></i> Kembali ke Daftar
+            <a href="{{ route('kategori-artikel.index') }}" style="color: #9A5612; text-decoration: none; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+                <i data-feather="arrow-left" aria-hidden="true" style="width: 16px; height: 16px;"></i> Kembali ke Daftar
             </a>
-            <h1 style="font-size: 24px; font-weight: 700; color: #2E1A0F; margin: 0;">Edit Kategori Artikel</h1>
-            <p style="color: #6C757D; font-size: 14px; margin: 4px 0 0 0;">
+            <h1 class="main-title" style="font-size: 24px; margin: 0;">Edit Kategori Artikel</h1>
+            <p class="wabi-page-subtitle" style="margin-top: 4px;">
                 Edit informasi kategori artikel.
             </p>
         </div>
     </div>
 
     @if ($errors->any())
-        <div style="background: #FEECEB; border-left: 4px solid #DC3545; color: #A72828; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 14px;">
+        <div class="wabi-flash-error" role="alert">
             <ul style="margin: 0; padding-left: 20px;">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -26,36 +27,36 @@
         </div>
     @endif
 
-    <div style="background: white; border-radius: 12px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #EFEAE6;">
+    <div class="wabi-card" style="padding: 28px;">
         <form action="{{ route('kategori-artikel.update', $kategori->id) }}" method="POST">
             @csrf
             @method('PUT')
 
             <div style="margin-bottom: 20px;">
-                <label for="nama_kategori" style="display: block; font-weight: 600; font-size: 14px; color: #2E1A0F; margin-bottom: 8px;">
-                    Nama Kategori <span style="color: #DC3545;">*</span>
+                <label for="nama_kategori" style="display: block; font-weight: 600; font-size: 14px; color: #482A1B; margin-bottom: 8px;">
+                    Nama Kategori <span style="color: #DC2626;">*</span>
                 </label>
-                <input type="text" id="nama_kategori" name="nama_kategori" value="{{ old('nama_kategori', $kategori->nama_kategori) }}" required 
-                    style="width: 100%; padding: 12px 16px; border: 1px solid #D8CFC8; border-radius: 8px; font-size: 14px; background: #FAF8F5; outline: none;">
+                <input type="text" id="nama_kategori" name="nama_kategori" value="{{ old('nama_kategori', $kategori->nama_kategori) }}" required class="wabi-input" style="padding: 12px 16px;">
             </div>
 
             <div style="margin-bottom: 24px;">
-                <label for="deskripsi" style="display: block; font-weight: 600; font-size: 14px; color: #2E1A0F; margin-bottom: 8px;">
+                <label for="deskripsi" style="display: block; font-weight: 600; font-size: 14px; color: #482A1B; margin-bottom: 8px;">
                     Deskripsi Kategori
                 </label>
-                <textarea id="deskripsi" name="deskripsi" rows="4" 
-                    style="width: 100%; padding: 12px 16px; border: 1px solid #D8CFC8; border-radius: 8px; font-size: 14px; background: #FAF8F5; outline: none; font-family: inherit;">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
+                <textarea id="deskripsi" name="deskripsi" rows="4" class="wabi-input" style="padding: 12px 16px;">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
             </div>
 
-            <div style="display: flex; gap: 12px; justify-content: flex-end; border-top: 1px solid #EFEAE6; padding-top: 20px;">
-                <a href="{{ route('kategori-artikel.index') }}" style="background: #EAE6E1; color: #5C4A3E; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;">
+            <div style="display: flex; gap: 12px; justify-content: flex-end; border-top: 1px solid #E6E0D9; padding-top: 20px;">
+                <a href="{{ route('kategori-artikel.index') }}" class="wabi-btn-outline" style="padding: 12px 20px; font-size: 14px;">
                     Batal
                 </a>
-                <button type="submit" style="background: #8C593B; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(140,89,59,0.2);">
-                    <i data-feather="save" style="width: 16px; height: 16px;"></i> Update Kategori
+                <button type="submit" class="primary-default-btn" style="padding: 12px 24px; font-size: 14px;">
+                    <i data-feather="save" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+                    <span>Update Kategori</span>
                 </button>
             </div>
         </form>
     </div>
 </div>
+</main>
 @endsection

@@ -8,7 +8,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
             <div>
               <h2 class="main-title" style="margin-bottom: 5px;">Tambah Produk Kue</h2>
-              <p style="color: #8C593B; font-size: 14px;">Masukkan produk kue baru ke dalam katalog Berkah Kue</p>
+              <p style="color: #63584F; font-size: 14px;">Masukkan produk kue baru ke dalam katalog Berkah Kue</p>
             </div>
             <div>
               <a href="{{ route('produk.index') }}" class="secondary-default-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 8px; font-weight: 500;">
@@ -44,8 +44,8 @@
           <div style="
             background: #ffffff;
             border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(46, 26, 15, 0.06);
-            border: 1px solid rgba(140, 89, 59, 0.12);
+            box-shadow: 0 4px 20px rgba(72, 42, 27, 0.04);
+            border: 1px solid #E6E0D9;
             padding: 35px 40px;
           ">
 
@@ -55,7 +55,7 @@
               {{-- Grid 2 Kolom: Kode Produk & Nama Produk --}}
               <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 22px;">
                 <div>
-                  <label for="kode_produk" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                  <label for="kode_produk" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Kode Produk <span style="color: #e11d48;">*</span>
                   </label>
                   <input
@@ -72,8 +72,8 @@
                       border: 1.5px solid {{ $errors->has('kode_produk') ? '#e11d48' : '#e5e7eb' }};
                       border-radius: 8px;
                       font-size: 14px;
-                      background: #FAF8F5;
-                      color: #2E1A0F;
+                      background: #FAF9F6;
+                      color: #482A1B;
                       box-sizing: border-box;
                     "
                   >
@@ -83,7 +83,7 @@
                 </div>
 
                 <div>
-                  <label for="nama_produk" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                  <label for="nama_produk" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Nama Produk Kue <span style="color: #e11d48;">*</span>
                   </label>
                   <input
@@ -99,8 +99,8 @@
                       border: 1.5px solid {{ $errors->has('nama_produk') ? '#e11d48' : '#e5e7eb' }};
                       border-radius: 8px;
                       font-size: 14px;
-                      background: #FAF8F5;
-                      color: #2E1A0F;
+                      background: #FAF9F6;
+                      color: #482A1B;
                       box-sizing: border-box;
                     "
                   >
@@ -112,7 +112,7 @@
 
               {{-- Kategori Produk --}}
               <div style="margin-bottom: 22px;">
-                <label for="kategori" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                <label for="kategori" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                   Kategori <span style="color: #e11d48;">*</span>
                 </label>
                 <select
@@ -125,8 +125,8 @@
                     border: 1.5px solid {{ $errors->has('kategori') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     cursor: pointer;
                   "
@@ -147,7 +147,7 @@
               {{-- Grid 3 Kolom: Harga, Stok, Satuan --}}
               <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-bottom: 22px;">
                 <div>
-                  <label for="harga" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                  <label for="harga" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Harga Satuan (Rp) <span style="color: #e11d48;">*</span>
                   </label>
                   <input
@@ -165,8 +165,8 @@
                       border: 1.5px solid {{ $errors->has('harga') ? '#e11d48' : '#e5e7eb' }};
                       border-radius: 8px;
                       font-size: 14px;
-                      background: #FAF8F5;
-                      color: #2E1A0F;
+                      background: #FAF9F6;
+                      color: #482A1B;
                       box-sizing: border-box;
                     "
                   >
@@ -176,7 +176,7 @@
                 </div>
 
                 <div>
-                  <label for="stok" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                  <label for="stok" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Jumlah Stok <span style="color: #e11d48;">*</span>
                   </label>
                   <input
@@ -193,8 +193,8 @@
                       border: 1.5px solid {{ $errors->has('stok') ? '#e11d48' : '#e5e7eb' }};
                       border-radius: 8px;
                       font-size: 14px;
-                      background: #FAF8F5;
-                      color: #2E1A0F;
+                      background: #FAF9F6;
+                      color: #482A1B;
                       box-sizing: border-box;
                     "
                   >
@@ -204,7 +204,7 @@
                 </div>
 
                 <div>
-                  <label for="satuan" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                  <label for="satuan" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Satuan <span style="color: #e11d48;">*</span>
                   </label>
                   <select
@@ -217,8 +217,8 @@
                       border: 1.5px solid {{ $errors->has('satuan') ? '#e11d48' : '#e5e7eb' }};
                       border-radius: 8px;
                       font-size: 14px;
-                      background: #FAF8F5;
-                      color: #2E1A0F;
+                      background: #FAF9F6;
+                      color: #482A1B;
                       box-sizing: border-box;
                       cursor: pointer;
                     "
@@ -237,7 +237,7 @@
 
               {{-- Deskripsi Produk --}}
               <div style="margin-bottom: 30px;">
-                <label for="deskripsi" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #2E1A0F; font-size: 14px;">
+                <label for="deskripsi" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                   Deskripsi / Komposisi Kue
                 </label>
                 <textarea
@@ -253,8 +253,8 @@
                     border: 1.5px solid {{ $errors->has('deskripsi') ? '#e11d48' : '#e5e7eb' }};
                     border-radius: 8px;
                     font-size: 14px;
-                    background: #FAF8F5;
-                    color: #2E1A0F;
+                    background: #FAF9F6;
+                    color: #482A1B;
                     box-sizing: border-box;
                     resize: vertical;
                   "
@@ -265,7 +265,7 @@
               </div>
 
               {{-- Tombol Aksi --}}
-              <div style="display: flex; gap: 14px; align-items: center; border-top: 1px solid rgba(140, 89, 59, 0.12); padding-top: 24px;">
+              <div style="display: flex; gap: 14px; align-items: center; border-top: 1px solid #E6E0D9; padding-top: 24px;">
                 <button
                   type="submit"
                   class="primary-default-btn"

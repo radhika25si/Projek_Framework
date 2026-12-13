@@ -5,36 +5,25 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Pelanggan | Berkah Kue Admin</title>
-    {{-- start css  --}}
-    @include ('layouts.admin.css')
-    {{-- end css  --}}
+    <title>@yield('title', 'Berkah Kue Admin')</title>
+    @include('layouts.admin.css')
 </head>
 
 <body>
     <div class="layer"></div>
-    <a class="skip-link sr-only" href="#skip-target">Skip to content</a>
+    <a class="skip-link sr-only" href="#skip-target">Lewati ke konten utama</a>
 
     <div class="page-flex">
-        {{-- start sidebar  --}}
-        @include ('layouts.admin.sidebar')
-        {{-- end sidebar  --}}
+        @include('layouts.admin.sidebar')
 
         <div class="main-wrapper">
-            {{-- start header  --}}
-            @include ('layouts.admin.header')
-            {{-- end header  --}}
-            {{-- start main content  --}}
-            @yield('content')   
-            {{-- end main content  --}}
-            {{-- start footer  --}}
-           @include('layouts.admin.footer')
-            {{-- end footer  --}}
+            @include('layouts.admin.header')
+            @yield('content')
+            @include('layouts.admin.footer')
         </div>
     </div>
-    {{-- start js  --}}
-   @include('layouts.admin.js')
-    {{-- end js  --}}
+
+    @include('layouts.admin.js')
 </body>
 
 </html>
