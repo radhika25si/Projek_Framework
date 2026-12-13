@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Support\Facades\Hash;
 
 
@@ -53,9 +54,13 @@ class UserController extends Controller
         $data['role']     = $request->role;
         $data['password'] = Hash::make($request->password);
         // 3. Simpan ke database
-        User::create($data);
-        // 4. Redirect kembali ke index dengan pesan sukses
-        return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan!');
+        $user = User::create($data);
+
+        // 4. Kirim notifikasi email selamat datang ke user baru
+        $user->notify(new WelcomeUser());
+
+        // 5. Redirect kembali ke index dengan pesan sukses
+        return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan dan email notifikasi terkirim!');
     }
 
     /**

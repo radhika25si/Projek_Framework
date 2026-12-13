@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Pelanggan;
+use App\Notifications\WelcomePelanggan;
 
 class PelangganController extends Controller
 {
@@ -47,9 +48,12 @@ class PelangganController extends Controller
         $data['nomor_telepon'] = $request->nomor_telepon;
         $data['alamat'] = $request->alamat;
 
-        Pelanggan::create($data);
+        $pelanggan = Pelanggan::create($data);
 
-        return redirect()->route('pelanggan.index')->with('success', 'Penambahan Data Berhasil!');
+        // Kirim notifikasi email selamat datang ke pelanggan baru
+        $pelanggan->notify(new WelcomePelanggan());
+
+        return redirect()->route('pelanggan.index')->with('success', 'Penambahan Data Pelanggan Berhasil dan email notifikasi terkirim!');
     }
 
     /**
