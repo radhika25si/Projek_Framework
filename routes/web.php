@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ArtikelController;
 use App\Http\Controllers\KategoriArtikelController;
@@ -35,6 +36,13 @@ Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('checkislogin')
     ->name('auth.logout');
+
+// Profil Pengguna & Update Photo Profile (Single File Upload - semua user login)
+Route::middleware(['checkislogin'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile/photo', [ProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
+});
 
 Route::view('/soal-3', 'guest.soal3-errors')->name('soal3.errors');
 

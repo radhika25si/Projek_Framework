@@ -92,12 +92,13 @@
     </div>
 
     <div class="sidebar-footer">
-        <a href="{{ route('dashboard') }}" class="sidebar-user">
+        <a href="{{ route('profile.edit') }}" class="sidebar-user" title="Update Photo Profile">
             <span class="sidebar-user-img">
-                <picture>
-                    <source srcset="{{ asset('assets-admin/img/avatar/avatar-illustrated-01.webp') }}" type="image/webp">
+                @auth
+                    <img src="{{ Auth::user()->profile_picture_url }}" alt="Foto profil {{ Auth::user()->name }}" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+                @else
                     <img src="{{ asset('assets-admin/img/avatar/avatar-illustrated-01.png') }}" alt="Foto profil pengelola">
-                </picture>
+                @endauth
             </span>
             <div class="sidebar-user-info">
                 @auth

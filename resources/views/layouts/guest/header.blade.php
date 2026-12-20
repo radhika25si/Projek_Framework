@@ -18,9 +18,12 @@
             </button>
             <div class="d-flex align-items-center gap-2">
                 @auth
-                    <span style="font-size: 13px; font-weight: 600; color: #2E1A0F;">
-                        {{ Auth::user()->name }}
-                    </span>
+                    <a href="{{ route('profile.edit') }}" class="d-flex align-items-center gap-2 text-decoration-none" title="Update Photo Profile">
+                        <img src="{{ Auth::user()->profile_picture_url }}" alt="{{ Auth::user()->name }}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid #92400E;">
+                        <span style="font-size: 13px; font-weight: 600; color: #2E1A0F;">
+                            {{ Auth::user()->name }}
+                        </span>
+                    </a>
                     <span style="display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;">
                         {{ Auth::user()->role }}
                     </span>

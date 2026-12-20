@@ -85,7 +85,7 @@
                 border: 1px solid #E6E0D9;
                 padding: 35px 40px;
             ">
-                <form action="{{ route('user.update', $dataUser->id) }}" method="POST">
+                <form action="{{ route('user.update', $dataUser->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -170,6 +170,43 @@
                             <option value="Admin" {{ old('role', $dataUser->role) === 'Admin' ? 'selected' : '' }}>Admin</option>
                         </select>
                         @error('role')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Photo Profile (Single File Upload) --}}
+                    <div style="margin-bottom: 22px;">
+                        <label for="profile_picture" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
+                            Photo Profile <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Kosongkan jika tidak ingin mengubah foto)</span>
+                        </label>
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+                            <img src="{{ $dataUser->profile_picture_url }}" alt="Foto {{ $dataUser->name }}" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #D97706;">
+                            <div style="font-size: 12px; color: #63584F;">
+                                @if ($dataUser->profile_picture)
+                                    File tersimpan: <code>{{ $dataUser->profile_picture }}</code>
+                                @else
+                                    Belum mengunggah foto profil (menggunakan avatar default).
+                                @endif
+                            </div>
+                        </div>
+                        <input
+                            type="file"
+                            id="profile_picture"
+                            name="profile_picture"
+                            accept="image/jpeg,image/png,image/jpg,image/webp"
+                            class="form-input"
+                            style="
+                                width: 100%;
+                                padding: 10px 14px;
+                                border: 1.5px dashed {{ $errors->has('profile_picture') ? '#e11d48' : '#D6CFC7' }};
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF9F6;
+                                color: #482A1B;
+                                box-sizing: border-box;
+                            "
+                        >
+                        @error('profile_picture')
                             <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
                         @enderror
                     </div>

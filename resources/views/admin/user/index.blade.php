@@ -46,9 +46,13 @@
                                 </td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 10px;">
-                                        <div style="width: 36px; height: 36px; border-radius: 50%; background: #FBF3E8; color: #9A5612; border: 1px solid #E6E0D9; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
-                                            {{ strtoupper(substr($item->name, 0, 1)) }}
-                                        </div>
+                                        @if ($item->profile_picture)
+                                            <img src="{{ asset('storage/' . $item->profile_picture) }}" alt="Foto {{ $item->name }}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid #D97706;">
+                                        @else
+                                            <div style="width: 38px; height: 38px; border-radius: 50%; background: #FBF3E8; color: #9A5612; border: 1px solid #E6E0D9; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
+                                                {{ strtoupper(substr($item->name, 0, 1)) }}
+                                            </div>
+                                        @endif
                                         <div>
                                             <strong style="color: #482A1B; font-size: 14px;">{{ $item->name }}</strong>
                                             <div class="wabi-id-sub">ID: #USR-{{ str_pad($item->id, 3, '0', STR_PAD_LEFT) }}</div>

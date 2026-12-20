@@ -63,38 +63,38 @@
 
 
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-lg-0 px-lg-5">
-        <a href="{{ route('beranda') }}" class="navbar-brand ms-4 ms-lg-0 d-flex align-items-center">
-            <img src="{{ asset('assets/images/Mentahan logo .jpeg') }}" alt="Logo Berkah Kue" width="48" height="48" style="width: 48px; height: 48px; object-fit: contain; border-radius: 50%; margin-right: 10px;">
-            <h1 class="text-primary m-0">Berkah Kue</h1>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-lg-0 px-lg-4">
+        <a href="{{ route('beranda') }}" class="navbar-brand ms-3 ms-lg-0 d-flex align-items-center flex-shrink-0">
+            <img src="{{ asset('assets/images/Mentahan logo .jpeg') }}" alt="Logo Berkah Kue" width="42" height="42" style="width: 42px; height: 42px; object-fit: contain; border-radius: 50%; margin-right: 8px;">
+            <h1 class="text-primary m-0 fs-3">Berkah Kue</h1>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Buka navigasi menu">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav mx-auto p-4 p-lg-0">
-                <a href="{{ route('beranda') }}" class="nav-item nav-link active">Beranda</a>
-                <a href="#tentang" class="nav-item nav-link">Tentang Kami</a>
-                <a href="#layanan" class="nav-item nav-link">Layanan</a>
-                <a href="#produk" class="nav-item nav-link">Produk</a>
-                <a href="#artikel" class="nav-item nav-link">Artikel &amp; Tips</a>
-                <a href="#tim" class="nav-item nav-link">Tim Kami</a>
-                <a href="#kontak" class="nav-item nav-link">Kontak</a>
+                <a href="{{ route('beranda') }}" class="nav-item nav-link active text-nowrap px-2">Beranda</a>
+                <a href="#tentang" class="nav-item nav-link text-nowrap px-2">Tentang</a>
+                <a href="#layanan" class="nav-item nav-link text-nowrap px-2">Layanan</a>
+                <a href="#produk" class="nav-item nav-link text-nowrap px-2">Produk</a>
+                <a href="#artikel" class="nav-item nav-link text-nowrap px-2">Artikel</a>
+                <a href="#kontak" class="nav-item nav-link text-nowrap px-2">Kontak</a>
             </div>
-            <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pb-3 pb-lg-0">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pb-3 pb-lg-0 flex-shrink-0">
                 @auth
-                    <div class="d-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-dark bg-opacity-50 border border-light border-opacity-25">
-                        <span class="text-light small fw-semibold">{{ Auth::user()->name }}</span>
-                        <span class="badge bg-primary text-dark rounded-pill">{{ Auth::user()->role }}</span>
-                    </div>
+                    <a href="{{ route('profile.edit') }}" class="d-flex align-items-center gap-2 px-2 py-1 rounded-pill bg-dark bg-opacity-50 border border-light border-opacity-25 text-decoration-none" title="Update Photo Profile">
+                        <img src="{{ Auth::user()->profile_picture_url }}" alt="{{ Auth::user()->name }}" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #EAA636;">
+                        <span class="text-light small fw-semibold text-nowrap">{{ Auth::user()->name }}</span>
+                        <span class="badge bg-primary text-dark rounded-pill" style="font-size: 10px;">{{ Auth::user()->role }}</span>
+                    </a>
                     @if (Auth::user()->role === 'Admin')
-                        <a href="{{ route('dashboard') }}" class="btn btn-primary rounded-pill py-2 px-4 shadow-sm">
+                        <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm rounded-pill py-2 px-3 shadow-sm text-nowrap">
                             <i class="fa fa-tachometer-alt me-1" aria-hidden="true"></i> Dashboard
                         </a>
                     @endif
                     <form method="POST" action="{{ route('auth.logout') }}" class="m-0">
                         @csrf
-                        <button type="submit" class="btn btn-outline-light rounded-pill py-2 px-4">
+                        <button type="submit" class="btn btn-outline-light btn-sm rounded-pill py-2 px-3 text-nowrap">
                             <i class="fa fa-sign-out-alt me-1" aria-hidden="true"></i> Keluar
                         </button>
                     </form>

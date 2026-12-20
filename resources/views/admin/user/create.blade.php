@@ -85,7 +85,7 @@
                 border: 1px solid #E6E0D9;
                 padding: 35px 40px;
             ">
-                <form action="{{ route('user.store') }}" method="POST">
+                <form action="{{ route('user.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     {{-- Nama Lengkap --}}
@@ -169,6 +169,33 @@
                             <option value="Admin" {{ old('role') === 'Admin' ? 'selected' : '' }}>Admin</option>
                         </select>
                         @error('role')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Photo Profile (Single File Upload) --}}
+                    <div style="margin-bottom: 22px;">
+                        <label for="profile_picture" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
+                            Photo Profile <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Opsional, maks. 2 MB)</span>
+                        </label>
+                        <input
+                            type="file"
+                            id="profile_picture"
+                            name="profile_picture"
+                            accept="image/jpeg,image/png,image/jpg,image/webp"
+                            class="form-input"
+                            style="
+                                width: 100%;
+                                padding: 10px 14px;
+                                border: 1.5px dashed {{ $errors->has('profile_picture') ? '#e11d48' : '#D6CFC7' }};
+                                border-radius: 8px;
+                                font-size: 14px;
+                                background: #FAF9F6;
+                                color: #482A1B;
+                                box-sizing: border-box;
+                            "
+                        >
+                        @error('profile_picture')
                             <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
                         @enderror
                     </div>

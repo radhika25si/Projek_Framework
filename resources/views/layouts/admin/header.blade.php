@@ -59,10 +59,7 @@
                         <button class="nav-user-btn dropdown-btn" title="Profil {{ Auth::user()->name }}" aria-label="Menu profil pengguna" type="button">
                             <span class="sr-only">Profil Pengguna</span>
                             <span class="nav-user-img">
-                                <picture>
-                                    <source srcset="{{ asset('assets-admin/img/avatar/avatar-illustrated-02.webp') }}" type="image/webp">
-                                    <img src="{{ asset('assets-admin/img/avatar/avatar-illustrated-02.png') }}" alt="{{ Auth::user()->name }}">
-                                </picture>
+                                <img src="{{ Auth::user()->profile_picture_url }}" alt="{{ Auth::user()->name }}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
                             </span>
                         </button>
                         <ul class="users-item-dropdown nav-user-dropdown dropdown">
@@ -72,6 +69,12 @@
                                 @if (session('last_login'))
                                     <div style="font-size: 11px; color: #63584F; margin-top: 2px;">Login: {{ session('last_login') }}</div>
                                 @endif
+                            </li>
+                            <li>
+                                <a href="{{ route('profile.edit') }}">
+                                    <i data-feather="user" aria-hidden="true"></i>
+                                    <span>Update Photo Profile</span>
+                                </a>
                             </li>
                             <li>
                                 <a href="{{ route('beranda') }}">
