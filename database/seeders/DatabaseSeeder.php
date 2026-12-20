@@ -32,5 +32,11 @@ class DatabaseSeeder extends Seeder
                 'role' => 'Pelanggan',
             ]
         );
+
+        $this->call([
+            KategoriSeeder::class,
+            ProdukSeeder::class,
+            ArtikelSeeder::class,
+        ]);
     }
 }
