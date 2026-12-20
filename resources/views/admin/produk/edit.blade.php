@@ -20,6 +20,14 @@
                 </div>
             </div>
 
+            {{-- ====== FLASH SUCCESS ====== --}}
+            @if (session('success'))
+                <div style="background-color: #ecfdf5; border-left: 4px solid #10b981; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; color: #065f46;">
+                    <i data-feather="check-circle" style="width: 20px; height: 20px; color: #10b981;"></i>
+                    <span style="font-weight: 600; font-size: 14px;">{{ session('success') }}</span>
+                </div>
+            @endif
+
             {{-- ====== ALERT ERROR VALIDASI ====== --}}
             @if ($errors->any())
                 <div
@@ -55,7 +63,7 @@
             padding: 35px 40px;
           ">
 
-                <form action="{{ route('produk.update', $dataProduk->produk_id) }}" method="POST">
+                <form action="{{ route('produk.update', $dataProduk->produk_id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -259,6 +267,59 @@
                         @enderror
                     </div>
 
+                    {{-- Galeri Gambar Produk Tersimpan & Upload Tambahan --}}
+                    <div style="margin-bottom: 28px;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 10px; color: #482A1B; font-size: 14px;">
+                            Galeri Gambar Produk Saat Ini ({{ $dataProduk->images->count() }} foto)
+                        </label>
+                        @if ($dataProduk->images->count() > 0)
+                            <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
+                                @foreach ($dataProduk->images as $img)
+                                    <div style="width: 132px; border: 1px solid #E6E0D9; border-radius: 10px; overflow: hidden; background: #FAF9F6;">
+                                        <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $dataProduk->nama_produk }}" style="width: 132px; height: 92px; object-fit: cover; display: block;">
+                                        <label style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-size: 12px; color: #be123c; cursor: pointer; background: #fff1f2;">
+                                            <input type="checkbox" name="delete_images[]" value="{{ $img->id }}">
+                                            <span>Hapus foto</span>
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <p style="font-size: 13px; color: #63584F; margin-bottom: 14px;">Belum ada gambar yang diunggah untuk produk ini.</p>
+                        @endif
+
+                        <label for="images" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
+                            Tambah Gambar Baru <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Multiple Upload — pilih lebih dari 1 file sekaligus)</span>
+                        </label>
+                        <input
+                            type="file"
+                            id="images"
+                            name="images[]"
+                            multiple
+                            accept="image/jpeg,image/png,image/jpg,image/webp"
+                            onchange="previewEditMultipleImages(event)"
+                            class="form-input"
+                            style="
+                                width: 100%;
+                                padding: 12px 16px;
+                                border: 1.5px dashed {{ ($errors->has('images') || $errors->has('images.*')) ? '#e11d48' : '#D6CFC7' }};
+                                border-radius: 10px;
+                                font-size: 14px;
+                                background: #FAF9F6;
+                                color: #482A1B;
+                                box-sizing: border-box;
+                                cursor: pointer;
+                            "
+                        >
+                        @error('images')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                        @error('images.*')
+                            <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                        @enderror
+                        <div id="editMultiImagePreview" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;"></div>
+                    </div>
+
                     {{-- Tombol Aksi --}}
                     <div
                         style="display: flex; gap: 14px; align-items: center; border-top: 1px solid #E6E0D9; padding-top: 24px;">
@@ -298,5 +359,23 @@
 
         </div>
     </main>
+
+    <script>
+        function previewEditMultipleImages(event) {
+            const container = document.getElementById('editMultiImagePreview');
+            container.innerHTML = '';
+            const files = Array.from(event.target.files || []);
+            files.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const card = document.createElement('div');
+                    card.style.cssText = 'width: 105px; border: 1px solid #E6E0D9; border-radius: 8px; overflow: hidden; background: #FAF9F6; text-align: center;';
+                    card.innerHTML = `<img src="${e.target.result}" alt="Preview ${idx + 1}" style="width: 105px; height: 80px; object-fit: cover; display: block;"><div style="font-size: 11px; color: #63584F; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${file.name}</div>`;
+                    container.appendChild(card);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
 
 @endsection

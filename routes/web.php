@@ -53,6 +53,7 @@ Route::middleware(['checkislogin', 'checkrole:Admin'])->group(function () {
     Route::resource('pelanggan', PelangganController::class);
     Route::resource('kategori', KategoriController::class);
     Route::resource('produk', ProdukController::class);
+    Route::delete('produk/image/{produkImage}', [ProdukController::class, 'destroyImage'])->name('produk.image.destroy');
     Route::resource('user', UserController::class);
 
     // Eksplorasi Eloquent ORM & Query Builder

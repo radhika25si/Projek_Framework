@@ -53,12 +53,21 @@
                                 </td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 10px;">
-                                        <div style="width: 36px; height: 36px; border-radius: 8px; background: #FBF3E8; color: #9A5612; border: 1px solid #E6E0D9; display: flex; align-items: center; justify-content: center;">
-                                            <i data-feather="box" aria-hidden="true" style="width: 18px; height: 18px;"></i>
-                                        </div>
+                                        @if ($item->images->first())
+                                            <img src="{{ asset('storage/' . $item->images->first()->image_path) }}" alt="{{ $item->nama_produk }}" style="width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #E6E0D9;">
+                                        @else
+                                            <div style="width: 44px; height: 44px; border-radius: 8px; background: #FBF3E8; color: #9A5612; border: 1px solid #E6E0D9; display: flex; align-items: center; justify-content: center;">
+                                                <i data-feather="box" aria-hidden="true" style="width: 18px; height: 18px;"></i>
+                                            </div>
+                                        @endif
                                         <div>
                                             <strong style="color: #482A1B; font-size: 14px;">{{ $item->nama_produk }}</strong>
-                                            <div class="wabi-id-sub">ID: #PRD-{{ str_pad($item->produk_id, 4, '0', STR_PAD_LEFT) }}</div>
+                                            <div class="wabi-id-sub" style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                                                <span>ID: #PRD-{{ str_pad($item->produk_id, 4, '0', STR_PAD_LEFT) }}</span>
+                                                <span style="background: #EAF2ED; color: #385B47; border: 1px solid #C6DFCE; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;">
+                                                    {{ $item->images->count() }} foto
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </td>

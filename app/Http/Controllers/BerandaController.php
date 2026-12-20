@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Artikel;
+use App\Models\Produk;
 use Illuminate\Support\Facades\DB;
 
 class BerandaController extends Controller
@@ -53,10 +54,13 @@ class BerandaController extends Controller
             ->orderBy('kategori_artikel.nama_kategori', 'asc')
             ->get();
 
+        // 3. Eloquent ORM: Ambil daftar produk beserta seluruh gambar (Multiple Upload)
+        $produks = Produk::with('images')->latest()->get();
+
         if ($request->boolean('ajax_artikel')) {
             return view('guest.partials.artikel-dynamic', compact('artikels', 'kategoriArtikel'));
         }
 
-        return view('guest.beranda', compact('artikels', 'kategoriArtikel'));
+        return view('guest.beranda', compact('artikels', 'kategoriArtikel', 'produks'));
     }
 }

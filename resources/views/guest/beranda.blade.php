@@ -260,134 +260,134 @@
                 <h1 class="display-6 mb-4">Jelajahi Kategori Produk Kue Kami</h1>
             </div>
             <div class="row g-4">
-                <!-- Produk 1 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-item d-flex flex-column bg-white rounded overflow-hidden h-100">
-                        <div class="text-center p-4 d-flex flex-column flex-grow-1">
-                            <div class="d-inline-block mx-auto border border-primary rounded-pill px-3 py-1 mb-3 text-primary fw-medium" style="font-size: 13px;">Rp 45.000 - Rp 85.000</div>
-                            <h3 class="mb-3">Brownies Fudgy</h3>
-                            <p class="mb-3 flex-grow-1">Brownies premium dengan topping almond &amp; keju. Tekstur fudgy yang lembut dan cokelat pekat yang bikin ketagihan.</p>
-                            <div class="d-flex gap-2 mt-auto pt-2">
-                                <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20pesan%20Brownies%20Fudgy" target="_blank" rel="noopener" class="btn btn-primary rounded-pill flex-grow-1 py-2" aria-label="Pesan Brownies Fudgy via WhatsApp">
-                                    <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Pesan via WA
-                                </a>
-                                <button type="button" class="btn btn-outline-matcha rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalProduk1" aria-label="Lihat detail Brownies Fudgy">
-                                    Detail
-                                </button>
+                @forelse ($produks as $produk)
+                    @php
+                        $images = $produk->images;
+                        $carouselCardId = 'carouselProdukCard-' . $produk->produk_id;
+                        $modalId = 'modalProduk-' . $produk->produk_id;
+                    @endphp
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-item d-flex flex-column bg-white rounded overflow-hidden h-100 shadow-sm">
+                            <div class="text-center p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-center align-items-center gap-2 mb-3 flex-wrap">
+                                    <span class="border border-primary rounded-pill px-3 py-1 text-primary fw-medium" style="font-size: 13px;">
+                                        Rp {{ number_format($produk->harga, 0, ',', '.') }} / {{ $produk->satuan }}
+                                    </span>
+                                    <span class="badge rounded-pill bg-light text-dark border" style="font-size: 11px;">
+                                        {{ $produk->kategori }}
+                                    </span>
+                                </div>
+                                <h3 class="mb-2">{{ $produk->nama_produk }}</h3>
+                                <p class="mb-3 flex-grow-1 text-muted small">
+                                    {{ \Illuminate\Support\Str::limit($produk->deskripsi ?: 'Kue homemade premium pilihan Berkah Kue, dibuat fresh setiap hari.', 110) }}
+                                </p>
+                                <div class="d-flex gap-2 mt-auto pt-2">
+                                    <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Berkah Kue, saya ingin pesan ' . $produk->nama_produk) }}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill flex-grow-1 py-2">
+                                        <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Pesan via WA
+                                    </a>
+                                    <button type="button" class="btn btn-outline-matcha rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#{{ $modalId }}">
+                                        Detail
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="mt-auto">
-                            <img class="img-fluid" src="{{ asset('assets-guest/img/product-v2-1.png') }}" width="400" height="260" loading="lazy" alt="Brownies Fudgy Sekat dengan topping almond dan keju">
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Produk 2 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-item d-flex flex-column bg-white rounded overflow-hidden h-100">
-                        <div class="text-center p-4 d-flex flex-column flex-grow-1">
-                            <div class="d-inline-block mx-auto border border-primary rounded-pill px-3 py-1 mb-3 text-primary fw-medium" style="font-size: 13px;">Rp 35.000 - Rp 65.000</div>
-                            <h3 class="mb-3">Bolu Gulung</h3>
-                            <p class="mb-3 flex-grow-1">Bolu gulung pandan dengan parutan keju melimpah. Tekstur lembut, rasa pandan asli yang harum dan nikmat.</p>
-                            <div class="d-flex gap-2 mt-auto pt-2">
-                                <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20pesan%20Bolu%20Gulung%20Pandan" target="_blank" rel="noopener" class="btn btn-primary rounded-pill flex-grow-1 py-2" aria-label="Pesan Bolu Gulung via WhatsApp">
-                                    <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Pesan via WA
-                                </a>
-                                <button type="button" class="btn btn-outline-matcha rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalProduk2" aria-label="Lihat detail Bolu Gulung Pandan">
-                                    Detail
-                                </button>
+                            {{-- Galeri / Carousel Multiple Image Produk --}}
+                            <div class="mt-auto position-relative">
+                                @if ($images->count() > 1)
+                                    <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2" style="z-index: 5; font-size: 11px;">
+                                        <i class="fa fa-images me-1" aria-hidden="true"></i>{{ $images->count() }} Foto
+                                    </span>
+                                    <div id="{{ $carouselCardId }}" class="carousel slide" data-bs-ride="false">
+                                        <div class="carousel-inner">
+                                            @foreach ($images as $idx => $img)
+                                                <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
+                                                    <img class="img-fluid w-100" src="{{ asset('storage/' . $img->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }} - Foto {{ $idx + 1 }}">
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        <button class="carousel-control-prev" type="button" data-bs-target="#{{ $carouselCardId }}" data-bs-slide="prev" aria-label="Foto sebelumnya">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button" data-bs-target="#{{ $carouselCardId }}" data-bs-slide="next" aria-label="Foto berikutnya">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                @elseif ($images->count() === 1)
+                                    <img class="img-fluid w-100" src="{{ asset('storage/' . $images->first()->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
+                                @else
+                                    <img class="img-fluid w-100" src="{{ asset('assets-guest/img/product-v2-1.png') }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
+                                @endif
                             </div>
                         </div>
-                        <div class="mt-auto">
-                            <img class="img-fluid" src="{{ asset('assets-guest/img/product-v2-2.png') }}" width="400" height="260" loading="lazy" alt="Bolu Gulung Pandan Keju Berkah Kue">
-                        </div>
                     </div>
-                </div>
-
-                <!-- Produk 3 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-item d-flex flex-column bg-white rounded overflow-hidden h-100">
-                        <div class="text-center p-4 d-flex flex-column flex-grow-1">
-                            <div class="d-inline-block mx-auto border border-primary rounded-pill px-3 py-1 mb-3 text-primary fw-medium" style="font-size: 13px;">Rp 40.000 - Rp 250.000</div>
-                            <h3 class="mb-3">Tiramisu &amp; Tart</h3>
-                            <p class="mb-3 flex-grow-1">Tiramisu dessert box dengan mascarpone &amp; kopi asli, serta custom birthday cake tart untuk momen spesial Anda.</p>
-                            <div class="d-flex gap-2 mt-auto pt-2">
-                                <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20pesan%20Tiramisu%20atau%20Tart" target="_blank" rel="noopener" class="btn btn-primary rounded-pill flex-grow-1 py-2" aria-label="Pesan Tiramisu & Tart via WhatsApp">
-                                    <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Pesan via WA
-                                </a>
-                                <button type="button" class="btn btn-outline-matcha rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalProduk3" aria-label="Lihat detail Tiramisu & Tart">
-                                    Detail
-                                </button>
-                            </div>
-                        </div>
-                        <div class="mt-auto">
-                            <img class="img-fluid" src="{{ asset('assets-guest/img/product-v2-3.png') }}" width="400" height="260" loading="lazy" alt="Tiramisu Dessert Box dan Tart Berkah Kue">
-                        </div>
+                @empty
+                    <div class="col-12 text-center py-5">
+                        <p class="text-muted mb-0">Belum ada produk yang tersedia saat ini. Silakan tambahkan produk melalui panel Admin.</p>
                     </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </div>
     <!-- Product End -->
 
-    <!-- Modals Detail Produk -->
-    <div class="modal fade" id="modalProduk1" tabindex="-1" aria-labelledby="modalProduk1Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow">
-                <div class="modal-header border-bottom-0">
-                    <h5 class="modal-title fw-bold" id="modalProduk1Label">Brownies Fudgy Sekat</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal produk"></button>
-                </div>
-                <div class="modal-body pt-0">
-                    <img src="{{ asset('assets-guest/img/product-v2-1.png') }}" class="img-fluid rounded-3 mb-3 w-100" alt="Brownies Fudgy Sekat">
-                    <p class="fw-bold text-primary mb-2">Rp 45.000 – Rp 85.000 / Box</p>
-                    <p class="mb-0">Dibuat dengan cokelat hitam couverture 70%, mentega murni, dan potongan sekat rapi dengan pilihan topping almond panggang dan keju cheddar.</p>
-                </div>
-                <div class="modal-footer border-top-0">
-                    <button type="button" class="btn btn-outline-matcha rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20pesan%20Brownies%20Fudgy%20Sekat" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4">Pesan via WA</a>
+    <!-- Modals Detail Produk Dinamis (Multi-Image Gallery) -->
+    @foreach ($produks as $produk)
+        @php
+            $images = $produk->images;
+            $modalId = 'modalProduk-' . $produk->produk_id;
+            $modalCarouselId = 'modalCarousel-' . $produk->produk_id;
+        @endphp
+        <div class="modal fade" id="{{ $modalId }}" tabindex="-1" aria-labelledby="{{ $modalId }}Label" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-bottom-0">
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="{{ $modalId }}Label">{{ $produk->nama_produk }}</h5>
+                            <small class="text-muted">{{ $produk->kategori }} &middot; Kode: {{ $produk->kode_produk }} &middot; Stok: {{ $produk->stok }} {{ $produk->satuan }}</small>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal produk"></button>
+                    </div>
+                    <div class="modal-body pt-0">
+                        @if ($images->count() > 1)
+                            <div id="{{ $modalCarouselId }}" class="carousel slide mb-3 rounded-3 overflow-hidden" data-bs-ride="false">
+                                <div class="carousel-inner">
+                                    @foreach ($images as $idx => $img)
+                                        <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
+                                            <img src="{{ asset('storage/' . $img->image_path) }}" class="d-block w-100" style="height: 340px; object-fit: cover;" alt="{{ $produk->nama_produk }} foto {{ $idx + 1 }}">
+                                        </div>
+                                    @endforeach
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#{{ $modalCarouselId }}" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#{{ $modalCarouselId }}" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                            <div class="d-flex gap-2 mb-3 flex-wrap">
+                                @foreach ($images as $idx => $img)
+                                    <button type="button" data-bs-target="#{{ $modalCarouselId }}" data-bs-slide-to="{{ $idx }}" class="p-0 border rounded overflow-hidden" style="width: 72px; height: 54px; cursor: pointer;" aria-label="Lihat foto {{ $idx + 1 }}">
+                                        <img src="{{ asset('storage/' . $img->image_path) }}" class="w-100 h-100" style="object-fit: cover;" alt="Thumbnail {{ $idx + 1 }}">
+                                    </button>
+                                @endforeach
+                            </div>
+                        @elseif ($images->count() === 1)
+                            <img src="{{ asset('storage/' . $images->first()->image_path) }}" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 340px; object-fit: cover;" alt="{{ $produk->nama_produk }}">
+                        @else
+                            <img src="{{ asset('assets-guest/img/product-v2-1.png') }}" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 340px; object-fit: cover;" alt="{{ $produk->nama_produk }}">
+                        @endif
+
+                        <p class="fw-bold text-primary fs-5 mb-2">Rp {{ number_format($produk->harga, 0, ',', '.') }} / {{ $produk->satuan }}</p>
+                        <p class="mb-0">{{ $produk->deskripsi ?: 'Dibuat dari bahan premium pilihan tanpa pengawet, dipanggang fresh setiap hari untuk keluarga Anda.' }}</p>
+                    </div>
+                    <div class="modal-footer border-top-0">
+                        <button type="button" class="btn btn-outline-matcha rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+                        <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Berkah Kue, saya ingin pesan ' . $produk->nama_produk) }}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4">Pesan via WA</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="modal fade" id="modalProduk2" tabindex="-1" aria-labelledby="modalProduk2Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow">
-                <div class="modal-header border-bottom-0">
-                    <h5 class="modal-title fw-bold" id="modalProduk2Label">Bolu Gulung Pandan Keju</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal produk"></button>
-                </div>
-                <div class="modal-body pt-0">
-                    <img src="{{ asset('assets-guest/img/product-v2-2.png') }}" class="img-fluid rounded-3 mb-3 w-100" alt="Bolu Gulung Pandan Keju">
-                    <p class="fw-bold text-primary mb-2">Rp 35.000 – Rp 65.000 / Box</p>
-                    <p class="mb-0">Bolu gulung lembut dengan ekstrak pandan suji segar, olesan buttercream ringan tidak enek, dan parutan keju cheddar melimpah.</p>
-                </div>
-                <div class="modal-footer border-top-0">
-                    <button type="button" class="btn btn-outline-matcha rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20pesan%20Bolu%20Gulung%20Pandan%20Keju" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4">Pesan via WA</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="modalProduk3" tabindex="-1" aria-labelledby="modalProduk3Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow">
-                <div class="modal-header border-bottom-0">
-                    <h5 class="modal-title fw-bold" id="modalProduk3Label">Tiramisu Dessert Box &amp; Tart</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal produk"></button>
-                </div>
-                <div class="modal-body pt-0">
-                    <img src="{{ asset('assets-guest/img/product-v2-3.png') }}" class="img-fluid rounded-3 mb-3 w-100" alt="Tiramisu Dessert Box dan Tart">
-                    <p class="fw-bold text-primary mb-2">Rp 40.000 – Rp 250.000</p>
-                    <p class="mb-0">Lapisan mascarpone lembut, seduhan espresso robusta, dan taburan cokelat bubuk. Tersedia ukuran dessert box serta custom birthday tart.</p>
-                </div>
-                <div class="modal-footer border-top-0">
-                    <button type="button" class="btn btn-outline-matcha rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20pesan%20Tiramisu%20%26%20Tart" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4">Pesan via WA</a>
-                </div>
-            </div>
-        </div>
-    </div>
+    @endforeach
 
 
     <!-- Service Start -->

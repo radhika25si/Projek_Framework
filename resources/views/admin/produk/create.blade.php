@@ -49,7 +49,7 @@
             padding: 35px 40px;
           ">
 
-            <form action="{{ route('produk.store') }}" method="POST">
+            <form action="{{ route('produk.store') }}" method="POST" enctype="multipart/form-data">
               @csrf
 
               {{-- Grid 2 Kolom: Kode Produk & Nama Produk --}}
@@ -264,6 +264,40 @@
                 @enderror
               </div>
 
+              {{-- Multiple Upload Gambar Produk --}}
+              <div style="margin-bottom: 30px;">
+                <label for="images" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
+                  Foto Produk <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Bisa pilih lebih dari 1 gambar sekaligus — Multiple Upload, maks. 10 foto @ 2 MB)</span>
+                </label>
+                <input
+                  type="file"
+                  id="images"
+                  name="images[]"
+                  multiple
+                  accept="image/jpeg,image/png,image/jpg,image/webp"
+                  onchange="previewMultipleImages(event)"
+                  class="form-input"
+                  style="
+                    width: 100%;
+                    padding: 12px 16px;
+                    border: 1.5px dashed {{ ($errors->has('images') || $errors->has('images.*')) ? '#e11d48' : '#D6CFC7' }};
+                    border-radius: 10px;
+                    font-size: 14px;
+                    background: #FAF9F6;
+                    color: #482A1B;
+                    box-sizing: border-box;
+                    cursor: pointer;
+                  "
+                >
+                @error('images')
+                  <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                @enderror
+                @error('images.*')
+                  <span style="color: #e11d48; font-size: 13px; margin-top: 6px; display: block;">{{ $message }}</span>
+                @enderror
+                <div id="multiImagePreview" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;"></div>
+              </div>
+
               {{-- Tombol Aksi --}}
               <div style="display: flex; gap: 14px; align-items: center; border-top: 1px solid #E6E0D9; padding-top: 24px;">
                 <button
@@ -308,4 +342,22 @@
 
         </div>
       </main>
+
+      <script>
+        function previewMultipleImages(event) {
+          const container = document.getElementById('multiImagePreview');
+          container.innerHTML = '';
+          const files = Array.from(event.target.files || []);
+          files.forEach((file, idx) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              const card = document.createElement('div');
+              card.style.cssText = 'width: 105px; border: 1px solid #E6E0D9; border-radius: 8px; overflow: hidden; background: #FAF9F6; text-align: center;';
+              card.innerHTML = `<img src="${e.target.result}" alt="Preview ${idx + 1}" style="width: 105px; height: 80px; object-fit: cover; display: block;"><div style="font-size: 11px; color: #63584F; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${file.name}</div>`;
+              container.appendChild(card);
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+      </script>
 @endsection
