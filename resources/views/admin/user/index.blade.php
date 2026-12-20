@@ -18,12 +18,7 @@
             </div>
         </div>
 
-        @if (session('success'))
-            <div class="wabi-flash-success" role="status">
-                <i data-feather="check-circle" aria-hidden="true" style="width: 20px; height: 20px;"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-        @endif
+        <x-alert />
 
         <div class="wabi-card">
             <div class="users-table table-wrapper" style="box-shadow: none !important; border: none !important;">
@@ -61,11 +56,7 @@
                                 </td>
                                 <td style="color: #63584F; font-size: 14px;">{{ $item->email }}</td>
                                 <td>
-                                    @if ($item->role === 'Admin')
-                                        <span class="wabi-cat-pill">Admin</span>
-                                    @else
-                                        <span class="badge-active">{{ $item->role ?? 'Pelanggan' }}</span>
-                                    @endif
+                                    <x-status-badge :status="$item->role ?? 'Pelanggan'" />
                                 </td>
                                 <td style="color: #63584F; font-size: 13px;">
                                     {{ $item->created_at ? $item->created_at->format('d M Y, H:i') : '-' }}

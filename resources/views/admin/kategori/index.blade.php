@@ -18,12 +18,7 @@
             </div>
         </div>
 
-        @if (session('success'))
-            <div class="wabi-flash-success" role="status">
-                <i data-feather="check-circle" aria-hidden="true" style="width: 20px; height: 20px;"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-        @endif
+        <x-alert />
 
         <div class="wabi-card">
             <div class="users-table table-wrapper" style="box-shadow: none !important; border: none !important;">
@@ -64,13 +59,7 @@
                                     {{ $item->deskripsi ?: '-' }}
                                 </td>
                                 <td style="text-align: center;">
-                                    @if ($item->status == 'Aktif')
-                                        <span class="badge-active">Aktif</span>
-                                    @else
-                                        <span style="display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #63584F; background: #EFECE6;">
-                                            Nonaktif
-                                        </span>
-                                    @endif
+                                    <x-status-badge :status="$item->status" />
                                 </td>
                                 <td style="text-align: center;">
                                     <div style="display: inline-flex; gap: 8px;">

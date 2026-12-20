@@ -18,19 +18,7 @@
             </div>
         </div>
 
-        @if(session('success'))
-            <div class="wabi-flash-success" role="status">
-                <i data-feather="check-circle" aria-hidden="true" style="width: 20px; height: 20px;"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="wabi-flash-error" role="alert">
-                <i data-feather="alert-circle" aria-hidden="true" style="width: 18px; height: 18px;"></i>
-                <span>{{ session('error') }}</span>
-            </div>
-        @endif
+        <x-alert />
 
         {{-- Filter & Pencarian --}}
         <div class="wabi-card" style="padding: 18px 20px; margin-bottom: 20px;">
@@ -132,13 +120,7 @@
                                     </div>
                                 </td>
                                 <td style="text-align: center;">
-                                    @if($item->status == 'Publish')
-                                        <span class="badge-active">Publish</span>
-                                    @else
-                                        <span style="background: #EFECE6; color: #63584F; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px;">
-                                            Draft
-                                        </span>
-                                    @endif
+                                    <x-status-badge :status="$item->status" />
                                 </td>
                                 <td style="text-align: center;">
                                     <div style="display: inline-flex; gap: 8px;">

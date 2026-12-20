@@ -18,12 +18,7 @@
             </div>
         </div>
 
-        @if (session('success'))
-            <div class="wabi-flash-success" role="status">
-                <i data-feather="check-circle" aria-hidden="true" style="width: 20px; height: 20px;"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-        @endif
+        <x-alert />
 
         <div class="wabi-card">
             <div class="users-table table-wrapper" style="box-shadow: none !important; border: none !important;">

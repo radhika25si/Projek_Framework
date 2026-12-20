@@ -7,111 +7,73 @@
     <div class="container">
         <h2 class="main-title">Dashboard Berkah Kue</h2>
 
-        {{-- Stat Cards Row 1 --}}
+        {{-- Stat Cards Row 1 (Dinamis dari Database via Blade Component <x-stat-card />) --}}
         <div class="row stat-cards">
             <div class="col-md-6 col-xl-3">
-                <article class="stat-cards-item">
-                    <div class="stat-cards-icon primary">
-                        <i data-feather="dollar-sign" aria-hidden="true"></i>
-                    </div>
-                    <div class="stat-cards-info">
-                        <p class="stat-cards-info__num">Rp 12.450.000</p>
-                        <p class="stat-cards-info__title">Total Pendapatan</p>
-                        <p class="stat-cards-info__progress">
-                            <span class="stat-cards-info__profit success">
-                                <i data-feather="trending-up" aria-hidden="true"></i>+8.5%
-                            </span>
-                            Bulan ini
-                        </p>
-                    </div>
-                </article>
+                <x-stat-card
+                    title="Total Produk Kue"
+                    :value="($totalProduk ?? 0) . ' Menu'"
+                    icon="package"
+                    color="primary"
+                    :href="route('produk.index')"
+                    :subtitle="'Total stok: ' . ($totalStokProduk ?? 0) . ' item'"
+                />
             </div>
             <div class="col-md-6 col-xl-3">
-                <article class="stat-cards-item">
-                    <div class="stat-cards-icon warning">
-                        <i data-feather="shopping-bag" aria-hidden="true"></i>
-                    </div>
-                    <div class="stat-cards-info">
-                        <p class="stat-cards-info__num">18 Pesanan</p>
-                        <p class="stat-cards-info__title">Perlu Diproses</p>
-                        <p class="stat-cards-info__progress">
-                            <span class="stat-cards-info__profit warning" style="color: #9A5612;">
-                                <i data-feather="clock" aria-hidden="true"></i>5 Siap
-                            </span>
-                            Antar hari ini
-                        </p>
-                    </div>
-                </article>
+                <x-stat-card
+                    title="Kategori Produk"
+                    :value="($totalKategori ?? 0) . ' Kategori'"
+                    icon="tag"
+                    color="warning"
+                    :href="route('kategori.index')"
+                    subtitle="Kelola kategori kue →"
+                />
             </div>
             <div class="col-md-6 col-xl-3">
-                <article class="stat-cards-item">
-                    <div class="stat-cards-icon success">
-                        <i data-feather="package" aria-hidden="true"></i>
-                    </div>
-                    <div class="stat-cards-info">
-                        <p class="stat-cards-info__num">385 Box</p>
-                        <p class="stat-cards-info__title">Kue Terjual</p>
-                        <p class="stat-cards-info__progress">
-                            <span class="stat-cards-info__profit success">
-                                <i data-feather="trending-up" aria-hidden="true"></i>+14.2%
-                            </span>
-                            Bulan ini
-                        </p>
-                    </div>
-                </article>
+                <x-stat-card
+                    title="Data Pelanggan"
+                    :value="($totalPelanggan ?? 0) . ' Pelanggan'"
+                    icon="users"
+                    color="success"
+                    :href="route('pelanggan.index')"
+                    subtitle="Terdaftar di database →"
+                />
             </div>
             <div class="col-md-6 col-xl-3">
-                <article class="stat-cards-item">
-                    <div class="stat-cards-icon purple">
-                        <i data-feather="users" aria-hidden="true"></i>
-                    </div>
-                    <div class="stat-cards-info">
-                        <p class="stat-cards-info__num">1.420</p>
-                        <p class="stat-cards-info__title">Pengunjung Web (Guest)</p>
-                        <p class="stat-cards-info__progress">
-                            <span class="stat-cards-info__profit success">
-                                <i data-feather="trending-up" aria-hidden="true"></i>+5.1%
-                            </span>
-                            320 tamu aktif
-                        </p>
-                    </div>
-                </article>
+                <x-stat-card
+                    title="Pengguna Sistem"
+                    :value="($totalUser ?? 0) . ' Akun'"
+                    icon="user-check"
+                    color="purple"
+                    :href="route('user.index')"
+                    subtitle="Admin & Pelanggan →"
+                />
             </div>
         </div>
 
-        {{-- Shortcut Cards: Artikel & Kategori --}}
+        {{-- Shortcut Cards: Artikel & Kategori Artikel (via Blade Component <x-stat-card />) --}}
         <div class="row stat-cards" style="margin-top: 15px;">
             <div class="col-md-6 col-xl-6">
-                <a href="{{ route('artikel.index') }}" style="text-decoration: none; color: inherit;">
-                    <article class="stat-cards-item" style="border-left: 5px solid #385B47 !important;">
-                        <div class="stat-cards-icon" style="background: #EAF2ED; color: #385B47;">
-                            <i data-feather="file-text" aria-hidden="true"></i>
-                        </div>
-                        <div class="stat-cards-info">
-                            <p class="stat-cards-info__num">{{ $totalArtikel ?? 4 }} Artikel</p>
-                            <p class="stat-cards-info__title">Kelola Artikel Edukasi &amp; Resep Kue</p>
-                            <p class="stat-cards-info__progress" style="color: #385B47; font-weight: 600;">
-                                Buka Pengelolaan Artikel &rarr;
-                            </p>
-                        </div>
-                    </article>
-                </a>
+                <x-stat-card
+                    title="Kelola Artikel Edukasi & Resep Kue"
+                    :value="($totalArtikel ?? 0) . ' Artikel'"
+                    icon="file-text"
+                    color="green"
+                    accent="#385B47"
+                    :href="route('artikel.index')"
+                    subtitle="Buka Pengelolaan Artikel →"
+                />
             </div>
             <div class="col-md-6 col-xl-6">
-                <a href="{{ route('kategori-artikel.index') }}" style="text-decoration: none; color: inherit;">
-                    <article class="stat-cards-item" style="border-left: 5px solid #9A5612 !important;">
-                        <div class="stat-cards-icon" style="background: #FBF3E8; color: #9A5612;">
-                            <i data-feather="grid" aria-hidden="true"></i>
-                        </div>
-                        <div class="stat-cards-info">
-                            <p class="stat-cards-info__num">{{ $totalKategoriArtikel ?? 3 }} Kategori</p>
-                            <p class="stat-cards-info__title">Kelola Kategori &amp; Jumlah Artikel</p>
-                            <p class="stat-cards-info__progress" style="color: #9A5612; font-weight: 600;">
-                                Buka Kategori Artikel &rarr;
-                            </p>
-                        </div>
-                    </article>
-                </a>
+                <x-stat-card
+                    title="Kelola Kategori & Jumlah Artikel"
+                    :value="($totalKategoriArtikel ?? 0) . ' Kategori'"
+                    icon="grid"
+                    color="amber"
+                    accent="#9A5612"
+                    :href="route('kategori-artikel.index')"
+                    subtitle="Buka Kategori Artikel →"
+                />
             </div>
         </div>
 
