@@ -27,4 +27,14 @@ class Produk extends Model
     {
         return $this->hasMany(ProdukImage::class, 'produk_id', 'produk_id');
     }
+
+    public function pesananDetails(): HasMany
+    {
+        return $this->hasMany(PesananDetail::class, 'produk_id', 'produk_id');
+    }
+
+    public function isReadyStock(): bool
+    {
+        return (int) $this->stok > 0;
+    }
 }
