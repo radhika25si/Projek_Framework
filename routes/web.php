@@ -14,6 +14,7 @@ use App\Http\Controllers\KategoriArtikelController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\PesananPelangganController;
+use App\Http\Controllers\Admin\PesananController as AdminPesananController;
 
 // Halaman Publik / Guest
 Route::get('/', [BerandaController::class, 'index'])->name('beranda');
@@ -73,4 +74,13 @@ Route::middleware(['checkislogin', 'checkrole:Admin'])->group(function () {
     // Eksplorasi Eloquent ORM & Query Builder
     Route::resource('artikel', ArtikelController::class);
     Route::resource('kategori-artikel', KategoriArtikelController::class);
+
+    // Manajemen Pesanan Admin
+    Route::prefix('admin/pesanan')->name('admin.pesanan.')->group(function () {
+        Route::get('/', [AdminPesananController::class, 'index'])->name('index');
+        Route::get('/{pesanan}', [AdminPesananController::class, 'show'])->name('show');
+        Route::patch('/{pesanan}/status', [AdminPesananController::class, 'updateStatus'])->name('status');
+        Route::patch('/{pesanan}/pembayaran', [AdminPesananController::class, 'updatePembayaran'])->name('pembayaran');
+        Route::patch('/{pesanan}/tanggal', [AdminPesananController::class, 'updateTanggal'])->name('tanggal');
+    });
 });

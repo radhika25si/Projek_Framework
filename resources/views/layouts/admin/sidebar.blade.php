@@ -62,13 +62,16 @@
                         <li><a class="{{ request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="{{ route('kategori-artikel.index') }}">Kategori Artikel</a></li>
                     </ul>
                 </li>
-                {{-- TODO: aktifkan saat modul Pesanan tersedia --}}
                 <li>
-                    <span class="sidebar-item-disabled" aria-disabled="true" title="Modul Pesanan sedang disiapkan">
+                    <a class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}" href="{{ route('admin.pesanan.index') }}">
                         <i data-feather="shopping-bag" aria-hidden="true" class="wabi-nav-icon"></i>
                         <span class="wabi-nav-label">Pesanan</span>
-                        <span class="badge-segera">Segera</span>
-                    </span>
+                        @if (($pendingPesananCount ?? 0) > 0)
+                            <span class="badge-pending" style="margin-left: auto; padding: 2px 8px !important; font-size: 11px !important;">
+                                {{ $pendingPesananCount }}
+                            </span>
+                        @endif
+                    </a>
                 </li>
                 {{-- TODO: aktifkan saat modul Pembelian tersedia --}}
                 <li>

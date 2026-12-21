@@ -14,6 +14,9 @@
     } elseif (request()->routeIs('kategori.*')) {
         $searchAction = route('kategori.index');
         $searchPlaceholder = 'Cari kode atau nama kategori...';
+    } elseif (request()->routeIs('admin.pesanan.*')) {
+        $searchAction = route('admin.pesanan.index');
+        $searchPlaceholder = 'Cari kode pesanan, penerima, atau no. WA...';
     }
 
     $notifList = $adminNotifications ?? [];
