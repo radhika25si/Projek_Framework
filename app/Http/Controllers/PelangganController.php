@@ -12,9 +12,21 @@ class PelangganController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data['dataPelanggan'] = Pelanggan::all();
+        $query = Pelanggan::query();
+
+        if ($request->filled('q')) {
+            $keyword = trim($request->q);
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama', 'like', "%{$keyword}%")
+                    ->orWhere('email', 'like', "%{$keyword}%")
+                    ->orWhere('nomor_telepon', 'like', "%{$keyword}%")
+                    ->orWhere('alamat', 'like', "%{$keyword}%");
+            });
+        }
+
+        $data['dataPelanggan'] = $query->get();
         return view('admin.pelanggan.index', $data);
     }
 

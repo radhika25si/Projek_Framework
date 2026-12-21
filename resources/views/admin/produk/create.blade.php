@@ -7,7 +7,7 @@
           {{-- Header Judul & Tombol Kembali --}}
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
             <div>
-              <h2 class="main-title" style="margin-bottom: 5px;">Tambah Produk Kue</h2>
+              <h1 class="main-title" style="margin-bottom: 5px;">Tambah Produk Kue</h1>
               <p style="color: #63584F; font-size: 14px;">Masukkan produk kue baru ke dalam katalog Berkah Kue</p>
             </div>
             <div>
@@ -53,7 +53,7 @@
               @csrf
 
               {{-- Grid 2 Kolom: Kode Produk & Nama Produk --}}
-              <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 22px;">
+              <div class="wabi-grid-1-2">
                 <div>
                   <label for="kode_produk" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Kode Produk <span style="color: #e11d48;">*</span>
@@ -145,7 +145,7 @@
               </div>
 
               {{-- Grid 3 Kolom: Harga, Stok, Satuan --}}
-              <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-bottom: 22px;">
+              <div class="wabi-grid-2-1-1">
                 <div>
                   <label for="harga" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
                     Harga Satuan (Rp) <span style="color: #e11d48;">*</span>
@@ -267,7 +267,7 @@
               {{-- Multiple Upload Gambar Produk --}}
               <div style="margin-bottom: 30px;">
                 <label for="images" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
-                  Foto Produk <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Bisa pilih lebih dari 1 gambar sekaligus — Multiple Upload, maks. 10 foto @ 2 MB)</span>
+                  Foto Produk <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Bisa pilih lebih dari 1 gambar sekaligus: Multiple Upload, maks. 10 foto @ 2 MB)</span>
                 </label>
                 <input
                   type="file"
@@ -353,7 +353,7 @@
             reader.onload = function (e) {
               const card = document.createElement('div');
               card.style.cssText = 'width: 105px; border: 1px solid #E6E0D9; border-radius: 8px; overflow: hidden; background: #FAF9F6; text-align: center;';
-              card.innerHTML = `<img src="${e.target.result}" alt="Preview ${idx + 1}" style="width: 105px; height: 80px; object-fit: cover; display: block;"><div style="font-size: 11px; color: #63584F; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${file.name}</div>`;
+              card.innerHTML = `<img src="${e.target.result}" alt="Preview ${idx + 1}" width="105" height="80" style="width: 105px; height: 80px; object-fit: cover; display: block;"><div style="font-size: 11px; color: #63584F; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${file.name}</div>`;
               container.appendChild(card);
             };
             reader.readAsDataURL(file);

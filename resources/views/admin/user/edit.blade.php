@@ -7,7 +7,7 @@
             {{-- Header Judul & Tombol Kembali --}}
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
-                    <h2 class="main-title" style="margin-bottom: 5px;">Edit Data Pengguna / User</h2>
+                    <h1 class="main-title" style="margin-bottom: 5px;">Edit Data Pengguna / User</h1>
                     <p style="color: #63584F; font-size: 14px;">Perbarui data akun user: <strong>{{ $dataUser->name }}</strong></p>
                 </div>
                 <div>
@@ -180,7 +180,7 @@
                             Photo Profile <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Kosongkan jika tidak ingin mengubah foto)</span>
                         </label>
                         <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
-                            <img src="{{ $dataUser->profile_picture_url }}" alt="Foto {{ $dataUser->name }}" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #D97706;">
+                            <img src="{{ $dataUser->profile_picture_url }}" alt="Foto {{ $dataUser->name }}" width="64" height="64" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--wabi-border);">
                             <div style="font-size: 12px; color: #63584F;">
                                 @if ($dataUser->profile_picture)
                                     File tersimpan: <code>{{ $dataUser->profile_picture }}</code>

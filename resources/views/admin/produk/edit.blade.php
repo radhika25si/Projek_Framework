@@ -8,7 +8,7 @@
             {{-- Header Judul & Tombol Kembali --}}
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
-                    <h2 class="main-title" style="margin-bottom: 5px;">Edit Data Produk Kue</h2>
+                    <h1 class="main-title" style="margin-bottom: 5px;">Edit Data Produk Kue</h1>
                     <p style="color: #63584F; font-size: 14px;">Perbarui data produk kue:
                         <strong>{{ $dataProduk->nama_produk }}</strong></p>
                 </div>
@@ -68,7 +68,7 @@
                     @method('PUT')
 
                     {{-- Grid 2 Kolom: Kode Produk & Nama Produk --}}
-                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 22px;">
+                    <div class="wabi-grid-1-2">
                         <div>
                             <label for="kode_produk" class="form-label"
                                 style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
@@ -160,7 +160,7 @@
                     </div>
 
                     {{-- Grid 3 Kolom: Harga, Stok, Satuan --}}
-                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-bottom: 22px;">
+                    <div class="wabi-grid-2-1-1">
                         <div>
                             <label for="harga" class="form-label"
                                 style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
@@ -276,7 +276,7 @@
                             <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
                                 @foreach ($dataProduk->images as $img)
                                     <div style="width: 132px; border: 1px solid #E6E0D9; border-radius: 10px; overflow: hidden; background: #FAF9F6;">
-                                        <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $dataProduk->nama_produk }}" style="width: 132px; height: 92px; object-fit: cover; display: block;">
+                                        <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $dataProduk->nama_produk }}" width="132" height="92" style="width: 132px; height: 92px; object-fit: cover; display: block;">
                                         <label style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-size: 12px; color: #be123c; cursor: pointer; background: #fff1f2;">
                                             <input type="checkbox" name="delete_images[]" value="{{ $img->id }}">
                                             <span>Hapus foto</span>
@@ -289,7 +289,7 @@
                         @endif
 
                         <label for="images" class="form-label" style="display: block; font-weight: 600; margin-bottom: 8px; color: #482A1B; font-size: 14px;">
-                            Tambah Gambar Baru <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Multiple Upload — pilih lebih dari 1 file sekaligus)</span>
+                            Tambah Gambar Baru <span style="font-weight: 400; font-size: 12px; color: #63584F;">(Multiple Upload: pilih lebih dari 1 file sekaligus)</span>
                         </label>
                         <input
                             type="file"
@@ -370,7 +370,7 @@
                 reader.onload = function (e) {
                     const card = document.createElement('div');
                     card.style.cssText = 'width: 105px; border: 1px solid #E6E0D9; border-radius: 8px; overflow: hidden; background: #FAF9F6; text-align: center;';
-                    card.innerHTML = `<img src="${e.target.result}" alt="Preview ${idx + 1}" style="width: 105px; height: 80px; object-fit: cover; display: block;"><div style="font-size: 11px; color: #63584F; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${file.name}</div>`;
+                    card.innerHTML = `<img src="${e.target.result}" alt="Preview ${idx + 1}" width="105" height="80" style="width: 105px; height: 80px; object-fit: cover; display: block;"><div style="font-size: 11px; color: #63584F; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${file.name}</div>`;
                     container.appendChild(card);
                 };
                 reader.readAsDataURL(file);

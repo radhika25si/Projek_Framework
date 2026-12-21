@@ -7,7 +7,7 @@
     <div class="container wabi-page-wrap">
         <div class="wabi-page-header">
             <div>
-                <h2 class="main-title" style="margin-bottom: 5px;">Daftar Kategori Kue</h2>
+                <h1 class="main-title" style="margin-bottom: 5px;">Daftar Kategori Kue</h1>
                 <p class="wabi-page-subtitle">Kelola kelompok dan kategori produk kue di Berkah Kue</p>
             </div>
             <div>
@@ -80,10 +80,19 @@
                             <tr>
                                 <td colspan="6" style="text-align: center; padding: 40px 20px; color: #63584F;">
                                     <i data-feather="tag" aria-hidden="true" style="width: 44px; height: 44px; stroke-width: 1.5; margin-bottom: 12px;"></i>
-                                    <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: #482A1B;">Belum ada data kategori</p>
-                                    <a href="{{ route('kategori.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px; margin-top: 8px;">
-                                        <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah Kategori
-                                    </a>
+                                    @if(request('q'))
+                                        <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--wabi-chestnut);">Kategori "{{ request('q') }}" tidak ditemukan</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 10px;">Coba kata kunci lain atau tampilkan semua kategori.</p>
+                                        <a href="{{ route('kategori.index') }}" class="wabi-btn-outline" style="padding: 8px 18px; font-size: 13px; margin-top: 4px;">
+                                            Reset Pencarian
+                                        </a>
+                                    @else
+                                        <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--wabi-chestnut);">Belum ada data kategori</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 10px;">Buat kategori pertama untuk mengelompokkan produk kue Anda.</p>
+                                        <a href="{{ route('kategori.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px; margin-top: 4px;">
+                                            <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah Kategori
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

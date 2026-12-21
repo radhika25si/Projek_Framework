@@ -5,32 +5,26 @@
     'color' => 'primary',
     'subtitle' => null,
     'href' => null,
-    'accent' => null,
+    'featured' => false,
 ])
 
 @php
-    $iconClass = in_array($color, ['primary', 'warning', 'success', 'purple']) ? $color : '';
-    $customIconStyle = match ($color) {
-        'green' => 'background: #EAF2ED; color: #385B47;',
-        'amber' => 'background: #FBF3E8; color: #9A5612;',
-        default => '',
-    };
-    $accentStyle = $accent ? "border-left: 5px solid {$accent} !important;" : '';
+    $iconClass = in_array($color, ['primary', 'warning', 'success', 'neutral']) ? $color : 'primary';
 @endphp
 
 @if ($href)
-    <a href="{{ $href }}" style="text-decoration: none; color: inherit; display: block;">
+    <a href="{{ $href }}" class="wabi-stat-link">
 @endif
 
-<article {{ $attributes->merge(['class' => 'stat-cards-item']) }} @if($accentStyle) style="{{ $accentStyle }}" @endif>
-    <div class="stat-cards-icon {{ $iconClass }}" @if($customIconStyle) style="{{ $customIconStyle }}" @endif>
+<article {{ $attributes->merge(['class' => 'stat-cards-item' . ($featured ? ' wabi-stat-featured' : '')]) }}>
+    <div class="stat-cards-icon {{ $iconClass }}">
         <i data-feather="{{ $icon }}" aria-hidden="true"></i>
     </div>
     <div class="stat-cards-info">
-        <p class="stat-cards-info__num">{{ $value }}</p>
         <p class="stat-cards-info__title">{{ $title }}</p>
+        <p class="stat-cards-info__num">{{ $value }}</p>
         @if ($subtitle || trim($slot) !== '')
-            <p class="stat-cards-info__progress" @if($accent) style="color: {{ $accent }}; font-weight: 600;" @endif>
+            <p class="stat-cards-info__progress">
                 {{ $subtitle ?? $slot }}
             </p>
         @endif

@@ -7,7 +7,7 @@
     <div class="container wabi-page-wrap">
         <div class="wabi-page-header">
             <div>
-                <h2 class="main-title" style="margin-bottom: 5px;">Data Artikel</h2>
+                <h1 class="main-title" style="margin-bottom: 5px;">Data Artikel</h1>
                 <p class="wabi-page-subtitle">Kelola konten artikel edukasi &amp; tips kue untuk pembaca dan tamu.</p>
             </div>
             <div>
@@ -22,7 +22,7 @@
 
         {{-- Filter & Pencarian --}}
         <div class="wabi-card" style="padding: 18px 20px; margin-bottom: 20px;">
-            <form action="{{ route('artikel.index') }}" method="GET" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <form action="{{ route('artikel.index') }}" method="GET" data-loading-form style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                 <div style="flex: 2; min-width: 240px; position: relative;">
                     <i data-feather="search" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #63584F;"></i>
                     <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul, ringkasan, atau penulis..."
@@ -87,12 +87,8 @@
                                         <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}" width="64" height="46"
                                             style="width: 64px; height: 46px; object-fit: cover; border-radius: 8px; border: 1px solid #E6E0D9;">
                                     @else
-                                        <div style="width: 64px; height: 46px; background: #EAF2ED; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #385B47; border: 1px solid #C6DFCE;">
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
-                                                <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
-                                                <path d="M2 21h20"/>
-                                            </svg>
+                                        <div style="width: 64px; height: 46px; background: var(--wabi-matcha-tint); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--wabi-matcha); border: 1px solid var(--wabi-border);">
+                                            <i data-feather="image" aria-hidden="true" style="width: 18px; height: 18px;"></i>
                                         </div>
                                     @endif
                                 </td>
@@ -141,7 +137,19 @@
                             <tr>
                                 <td colspan="7" style="padding: 40px; text-align: center; color: #63584F;">
                                     <i data-feather="book-open" aria-hidden="true" style="width: 44px; height: 44px; stroke-width: 1.5; margin-bottom: 10px;"></i>
-                                    <p style="margin: 0; font-size: 15px; font-weight: 600; color: #482A1B;">Belum ada artikel yang ditambahkan.</p>
+                                    @if(request('q') || request('kategori_id') || request('status'))
+                                        <p style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--wabi-chestnut);">Tidak ada artikel yang cocok dengan filter saat ini.</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 12px;">Coba ubah kata kunci atau reset filter untuk melihat seluruh artikel.</p>
+                                        <a href="{{ route('artikel.index') }}" class="wabi-btn-outline" style="padding: 8px 18px; font-size: 13px;">
+                                            Reset Filter
+                                        </a>
+                                    @else
+                                        <p style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--wabi-chestnut);">Belum ada artikel yang ditambahkan.</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 12px;">Mulai bagikan tips dan resep kue pertama untuk pengunjung Berkah Kue.</p>
+                                        <a href="{{ route('artikel.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px;">
+                                            <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tulis Artikel Baru
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

@@ -1,124 +1,141 @@
 /**
- * Berkah Kue v2 — Chart.js Override (Japanese Artisan Bakery Palette)
- * Curve 1: Toasted Kinako Gold (#D2852D)
- * Curve 2: Kyoto Matcha Green (#385B47)
+ * Berkah Kue v2: Chart.js Renderer (Data Nyata dari Database)
+ * Warna 1: Toasted Kinako Gold (#D2852D)
+ * Warna 2: Kyoto Matcha Green (#385B47)
  */
 (function () {
     'use strict';
 
     document.addEventListener('DOMContentLoaded', function () {
-        var COLOR_KINAKO = '#D2852D';
-        var COLOR_MATCHA = '#385B47';
-        var COLOR_TEXT   = '#482A1B';
+        var canvas = document.getElementById('myChart');
+        if (!canvas || typeof Chart === 'undefined') return;
 
-        var attempts = 0;
-        var maxAttempts = 40;
+        var labels = [];
+        var stokData = [];
+        var produkData = [];
 
-        var patchVisitorsChart = function () {
-            var canvas = document.getElementById('myChart');
-            if (!canvas) return;
+        try {
+            labels = JSON.parse(canvas.getAttribute('data-labels') || '[]');
+            stokData = JSON.parse(canvas.getAttribute('data-stok') || '[]');
+            produkData = JSON.parse(canvas.getAttribute('data-produk') || '[]');
+        } catch (e) {
+            return;
+        }
 
-            var chartInstance = Chart.getChart(canvas);
-            if (!chartInstance) {
-                if (attempts < maxAttempts) {
-                    attempts++;
-                    setTimeout(patchVisitorsChart, 50);
-                }
-                return;
-            }
-            if (chartInstance.data.datasets[0] && (chartInstance.data.datasets[0].borderColor === COLOR_KINAKO || chartInstance.data.datasets[0].borderColor?.[0] === COLOR_KINAKO)) {
-                return;
-            }
+        if (!labels.length) return;
 
-            if (chartInstance.data.datasets[0]) {
-                chartInstance.data.datasets[0].label = 'Bulan Ini (Jt)';
-                chartInstance.data.datasets[0].borderColor = COLOR_KINAKO;
-                chartInstance.data.datasets[0].backgroundColor = COLOR_KINAKO;
-                chartInstance.data.datasets[0].pointBackgroundColor = COLOR_KINAKO;
-                chartInstance.data.datasets[0].pointBorderColor = '#FFFFFF';
-                chartInstance.data.datasets[0].pointHoverBackgroundColor = COLOR_KINAKO;
-            }
-
-            if (chartInstance.data.datasets[1]) {
-                chartInstance.data.datasets[1].label = 'Bulan Lalu (Jt)';
-                chartInstance.data.datasets[1].borderColor = COLOR_MATCHA;
-                chartInstance.data.datasets[1].backgroundColor = COLOR_MATCHA;
-                chartInstance.data.datasets[1].pointBackgroundColor = COLOR_MATCHA;
-                chartInstance.data.datasets[1].pointBorderColor = '#FFFFFF';
-                chartInstance.data.datasets[1].pointHoverBackgroundColor = COLOR_MATCHA;
-            }
-
-            if (chartInstance.options.scales) {
-                if (chartInstance.options.scales.x) {
-                    chartInstance.options.scales.x.grid = chartInstance.options.scales.x.grid || {};
-                    chartInstance.options.scales.x.ticks = chartInstance.options.scales.x.ticks || {};
-                    chartInstance.options.scales.x.grid.color = 'rgba(72, 42, 27, 0.08)';
-                    chartInstance.options.scales.x.ticks.color = COLOR_TEXT;
-                }
-                if (chartInstance.options.scales.y) {
-                    chartInstance.options.scales.y.ticks = chartInstance.options.scales.y.ticks || {};
-                    chartInstance.options.scales.y.ticks.color = COLOR_TEXT;
-                    chartInstance.options.scales.y.grid = chartInstance.options.scales.y.grid || {};
-                    chartInstance.options.scales.y.grid.color = 'rgba(72, 42, 27, 0.08)';
-                }
-            }
-
-            if (chartInstance.options.plugins && chartInstance.options.plugins.title) {
-                chartInstance.options.plugins.title.color = COLOR_TEXT;
-                chartInstance.options.plugins.title.text = ['Grafik Tren Penjualan & Pendapatan', 'Periode 6 Bulan Terakhir'];
-            }
-
-            if (chartInstance.options.plugins && chartInstance.options.plugins.legend) {
-                chartInstance.options.plugins.legend.labels = chartInstance.options.plugins.legend.labels || {};
-                chartInstance.options.plugins.legend.labels.color = COLOR_TEXT;
-            }
-
-            chartInstance.update();
+        var getThemeColors = function () {
+            var isDark = document.body.classList.contains('darkmode');
+            return {
+                text: isDark ? '#F1EDE8' : '#262320',
+                muted: isDark ? '#A8A096' : '#6B655E',
+                grid: isDark ? 'rgba(255, 250, 245, 0.08)' : 'rgba(38, 35, 32, 0.06)',
+                kinako: isDark ? '#E5A963' : '#C27D38',
+                matcha: isDark ? '#6AA889' : '#3E6B56'
+            };
         };
 
-        var patchCustomersChart = function () {
-            var canvas = document.getElementById('customersChart');
-            if (!canvas) return;
+        var palette = getThemeColors();
+        var ctx = canvas.getContext('2d');
 
-            var chartInstance = Chart.getChart(canvas);
-            if (!chartInstance) return;
-
-            if (chartInstance.options.plugins && chartInstance.options.plugins.title) {
-                chartInstance.options.plugins.title.text = ['Tamu & Pelanggan Baru', 'Rata-rata 28 Tamu / Hari'];
-                chartInstance.options.plugins.title.color = '#FFFFFF';
+        var stockChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Total Stok (Unit)',
+                        data: stokData,
+                        backgroundColor: palette.matcha,
+                        borderColor: palette.matcha,
+                        borderRadius: 6,
+                        maxBarThickness: 36
+                    },
+                    {
+                        label: 'Jumlah Menu Produk',
+                        data: produkData,
+                        backgroundColor: palette.kinako,
+                        borderColor: palette.kinako,
+                        borderRadius: 6,
+                        maxBarThickness: 36
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: palette.muted
+                        },
+                        grid: {
+                            color: palette.grid
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: palette.muted
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            color: palette.text,
+                            boxWidth: 10,
+                            boxHeight: 10,
+                            usePointStyle: true,
+                            font: {
+                                size: 12,
+                                weight: '500'
+                            }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: ['Distribusi Stok dan Jumlah Produk per Kategori', 'Data langsung dari katalog Berkah Kue'],
+                        align: 'start',
+                        color: palette.text,
+                        font: {
+                            size: 16,
+                            family: 'Plus Jakarta Sans',
+                            weight: '700',
+                            lineHeight: 1.4
+                        },
+                        padding: {
+                            bottom: 14
+                        }
+                    }
+                }
             }
+        });
 
-            if (chartInstance.data.datasets[0]) {
-                chartInstance.data.datasets[0].label = '+142 Pengunjung';
-                chartInstance.data.datasets[0].borderColor = '#FFFFFF';
-                chartInstance.data.datasets[0].backgroundColor = function (context) {
-                    var chart = context.chart;
-                    var ctx = chart.ctx;
-                    var chartArea = chart.chartArea;
-                    if (!chartArea) return null;
-
-                    var gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-                    gradient.addColorStop(0, 'rgba(255, 255, 255, 0.02)');
-                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0.35)');
-                    return gradient;
-                };
-            }
-
-            chartInstance.update();
+        var syncChartTheme = function () {
+            var c = getThemeColors();
+            stockChart.data.datasets[0].backgroundColor = c.matcha;
+            stockChart.data.datasets[0].borderColor = c.matcha;
+            stockChart.data.datasets[1].backgroundColor = c.kinako;
+            stockChart.data.datasets[1].borderColor = c.kinako;
+            stockChart.options.scales.y.ticks.color = c.muted;
+            stockChart.options.scales.y.grid.color = c.grid;
+            stockChart.options.scales.x.ticks.color = c.muted;
+            stockChart.options.plugins.title.color = c.text;
+            stockChart.options.plugins.legend.labels.color = c.text;
+            stockChart.update();
         };
-
-        setTimeout(function () {
-            patchVisitorsChart();
-            patchCustomersChart();
-        }, 120);
 
         var themeSwitcher = document.querySelector('.theme-switcher');
         if (themeSwitcher) {
             themeSwitcher.addEventListener('click', function () {
-                setTimeout(function () {
-                    patchVisitorsChart();
-                    patchCustomersChart();
-                }, 60);
+                setTimeout(syncChartTheme, 30);
             });
         }
     });

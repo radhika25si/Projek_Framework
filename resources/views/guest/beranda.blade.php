@@ -315,7 +315,7 @@
                                 @elseif ($images->count() === 1)
                                     <img class="img-fluid w-100" src="{{ asset('storage/' . $images->first()->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
                                 @else
-                                    <img class="img-fluid w-100" src="{{ asset('assets-guest/img/product-v2-1.png') }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
+                                    <img class="img-fluid w-100" src="{{ asset('assets-guest/img/product-v2-1.jpg') }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
                                 @endif
                             </div>
                         </div>
@@ -374,7 +374,7 @@
                         @elseif ($images->count() === 1)
                             <img src="{{ asset('storage/' . $images->first()->image_path) }}" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 340px; object-fit: cover;" alt="{{ $produk->nama_produk }}">
                         @else
-                            <img src="{{ asset('assets-guest/img/product-v2-1.png') }}" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 340px; object-fit: cover;" alt="{{ $produk->nama_produk }}">
+                            <img src="{{ asset('assets-guest/img/product-v2-1.jpg') }}" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 340px; object-fit: cover;" alt="{{ $produk->nama_produk }}">
                         @endif
 
                         <p class="fw-bold text-primary fs-5 mb-2">Rp {{ number_format($produk->harga, 0, ',', '.') }} / {{ $produk->satuan }}</p>
@@ -469,7 +469,7 @@
             <div class="row g-4">
                 <div class="col-lg-3 col-md-6">
                     <div class="team-item text-center rounded overflow-hidden">
-                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-v2-1.png') }}" width="294" height="300" loading="lazy" alt="Nafisa Sh. - Owner & Founder Berkah Kue">
+                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-v2-1.jpg') }}?v=2" width="294" height="300" loading="lazy" alt="Nafisa Sh. - Owner & Founder Berkah Kue">
                         <div class="team-text">
                             <div class="team-title">
                                 <h5>Nafisa Sh.</h5>
@@ -485,7 +485,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="team-item text-center rounded overflow-hidden">
-                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-2.jpg') }}" width="294" height="300" loading="lazy" alt="Budi Santoso - Head Baker Berkah Kue">
+                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-2.jpg') }}?v=2" width="294" height="300" loading="lazy" alt="Budi Santoso - Head Baker Berkah Kue">
                         <div class="team-text">
                             <div class="team-title">
                                 <h5>Budi Santoso</h5>
@@ -501,7 +501,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="team-item text-center rounded overflow-hidden">
-                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-v2-3.png') }}" width="294" height="300" loading="lazy" alt="Rina Rahmawati - Pastry Chef Berkah Kue">
+                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-v2-3.jpg') }}?v=2" width="294" height="300" loading="lazy" alt="Rina Rahmawati - Pastry Chef Berkah Kue">
                         <div class="team-text">
                             <div class="team-title">
                                 <h5>Rina Rahmawati</h5>
@@ -517,7 +517,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="team-item text-center rounded overflow-hidden">
-                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-4.jpg') }}" width="294" height="300" loading="lazy" alt="Ahmad Fauzi - Delivery Manager Berkah Kue">
+                        <img class="img-fluid" src="{{ asset('assets-guest/img/team-4.jpg') }}?v=2" width="294" height="300" loading="lazy" alt="Ahmad Fauzi - Delivery Manager Berkah Kue">
                         <div class="team-text">
                             <div class="team-title">
                                 <h5>Ahmad Fauzi</h5>
@@ -557,7 +557,7 @@
                 </div>
                 <div class="testimonial-item bg-white rounded p-4">
                     <div class="d-flex align-items-center mb-4">
-                        <img class="flex-shrink-0 rounded-circle border p-1" src="{{ asset('assets-guest/img/testimonial-v2-2.png') }}" width="60" height="60" loading="lazy" alt="Dewi Lestari">
+                        <img class="flex-shrink-0 rounded-circle border p-1" src="{{ asset('assets-guest/img/testimonial-v2-2.jpg') }}" width="60" height="60" loading="lazy" alt="Dewi Lestari">
                         <div class="ms-4">
                             <h5 class="mb-1">Dewi Lestari</h5>
                             <span>Karyawan Swasta</span>
@@ -654,22 +654,22 @@
                     <h4 class="text-light mb-4">Galeri Kue</h4>
                     <div class="row g-2">
                         <div class="col-4">
-                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('assets-guest/img/product-v2-1.png') }}" width="86" height="68" loading="lazy" alt="Brownies Fudgy Berkah Kue">
+                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('assets-guest/img/product-v2-1.jpg') }}" width="86" height="68" loading="lazy" alt="Brownies Fudgy Berkah Kue">
                         </div>
                         <div class="col-4">
-                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('assets-guest/img/product-v2-2.png') }}" width="86" height="68" loading="lazy" alt="Bolu Gulung Pandan Berkah Kue">
+                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('assets-guest/img/product-v2-2.jpg') }}" width="86" height="68" loading="lazy" alt="Bolu Gulung Pandan Berkah Kue">
                         </div>
                         <div class="col-4">
-                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('assets-guest/img/product-v2-3.png') }}" width="86" height="68" loading="lazy" alt="Tiramisu Dessert Box Berkah Kue">
+                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('assets-guest/img/product-v2-3.jpg') }}" width="86" height="68" loading="lazy" alt="Tiramisu Dessert Box Berkah Kue">
                         </div>
                         <div class="col-4">
-                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('uploads/artikel/artikel-chiffon.png') }}" width="86" height="68" loading="lazy" alt="Chiffon Cake Berkah Kue">
+                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('uploads/artikel/artikel-chiffon.jpg') }}" width="86" height="68" loading="lazy" alt="Chiffon Cake Berkah Kue">
                         </div>
                         <div class="col-4">
-                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('uploads/artikel/artikel-brownies.png') }}" width="86" height="68" loading="lazy" alt="Brownies Shiny Crust Berkah Kue">
+                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('uploads/artikel/artikel-brownies.jpg') }}" width="86" height="68" loading="lazy" alt="Brownies Shiny Crust Berkah Kue">
                         </div>
                         <div class="col-4">
-                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('uploads/artikel/artikel-pandan.png') }}" width="86" height="68" loading="lazy" alt="Bolu Gulung Keju Berkah Kue">
+                            <img class="img-fluid bg-light rounded p-1" src="{{ asset('uploads/artikel/artikel-pandan.jpg') }}" width="86" height="68" loading="lazy" alt="Bolu Gulung Keju Berkah Kue">
                         </div>
                     </div>
                 </div>

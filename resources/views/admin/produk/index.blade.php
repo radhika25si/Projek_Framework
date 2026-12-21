@@ -7,7 +7,7 @@
     <div class="container wabi-page-wrap">
         <div class="wabi-page-header">
             <div>
-                <h2 class="main-title" style="margin-bottom: 5px;">Daftar Kue / Produk</h2>
+                <h1 class="main-title" style="margin-bottom: 5px;">Daftar Kue / Produk</h1>
                 <p class="wabi-page-subtitle">Kelola stok, harga, dan informasi produk kue Berkah Kue</p>
             </div>
             <div>
@@ -49,7 +49,7 @@
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         @if ($item->images->first())
-                                            <img src="{{ asset('storage/' . $item->images->first()->image_path) }}" alt="{{ $item->nama_produk }}" style="width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #E6E0D9;">
+                                            <img src="{{ asset('storage/' . $item->images->first()->image_path) }}" alt="{{ $item->nama_produk }}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #E6E0D9;">
                                         @else
                                             <div style="width: 44px; height: 44px; border-radius: 8px; background: #FBF3E8; color: #9A5612; border: 1px solid #E6E0D9; display: flex; align-items: center; justify-content: center;">
                                                 <i data-feather="box" aria-hidden="true" style="width: 18px; height: 18px;"></i>
@@ -105,10 +105,19 @@
                             <tr>
                                 <td colspan="8" style="text-align: center; padding: 40px 20px; color: #63584F;">
                                     <i data-feather="box" aria-hidden="true" style="width: 44px; height: 44px; stroke-width: 1.5; margin-bottom: 12px;"></i>
-                                    <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: #482A1B;">Belum ada data produk kue</p>
-                                    <a href="{{ route('produk.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px; margin-top: 8px;">
-                                        <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah Produk
-                                    </a>
+                                    @if(request('q'))
+                                        <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--wabi-chestnut);">Produk "{{ request('q') }}" tidak ditemukan</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 10px;">Coba kata kunci lain atau tampilkan semua produk.</p>
+                                        <a href="{{ route('produk.index') }}" class="wabi-btn-outline" style="padding: 8px 18px; font-size: 13px; margin-top: 4px;">
+                                            Reset Pencarian
+                                        </a>
+                                    @else
+                                        <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--wabi-chestnut);">Belum ada data produk kue</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 10px;">Tambahkan menu kue pertama agar katalog produk mulai terisi.</p>
+                                        <a href="{{ route('produk.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px; margin-top: 4px;">
+                                            <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah Produk
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

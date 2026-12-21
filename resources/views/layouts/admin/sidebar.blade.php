@@ -1,70 +1,82 @@
-<aside class="sidebar">
+@php
+    $isProdukActive = request()->routeIs('produk.*') || request()->routeIs('kategori.*');
+    $isArtikelActive = request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*');
+@endphp
+
+<aside class="sidebar" aria-label="Navigasi samping admin">
     <div class="sidebar-start">
         <div class="sidebar-head">
             <a href="{{ route('dashboard') }}" class="logo-wrapper" title="Dashboard Berkah Kue">
                 <span class="sr-only">Berkah Kue Dashboard</span>
-                <img src="{{ asset('assets/images/Mentahan logo .jpeg') }}" alt="Logo Berkah Kue" width="52" height="52"
-                    style="width: 52px; height: 52px; object-fit: contain; border-radius: 50%; margin-right: 10px;">
+                <img src="{{ asset('assets/images/Mentahan logo .jpeg') }}" alt="Logo Berkah Kue" width="44" height="44"
+                    style="width: 44px; height: 44px; object-fit: contain; border-radius: 50%; margin-right: 10px; flex-shrink: 0;">
                 <div class="logo-text">
                     <span class="logo-title">Berkah Kue</span>
-                    <span class="logo-subtitle">Dashboard</span>
+                    <span class="logo-subtitle">Panel Admin</span>
                 </div>
             </a>
-            <button class="sidebar-toggle transparent-btn" title="Tutup/Buka Sidebar" aria-label="Tutup atau buka menu samping" type="button">
+            <button class="sidebar-toggle transparent-btn" title="Tutup/Buka Sidebar" aria-label="Tutup atau buka menu samping" aria-expanded="true" type="button">
                 <span class="sr-only">Toggle menu</span>
-                <span class="icon menu-toggle" aria-hidden="true"></span>
+                <i data-feather="menu" aria-hidden="true" class="wabi-nav-icon"></i>
             </button>
         </div>
 
         <div class="sidebar-body">
+            <span class="system-menu__title">OPERASIONAL</span>
             <ul class="sidebar-body-menu">
                 <li>
                     <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                        <span class="icon home" aria-hidden="true"></span>Dashboard
+                        <i data-feather="home" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Dashboard</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#pesanan-segera" aria-disabled="true" title="Modul Pesanan sedang disiapkan">
-                        <span class="icon document" aria-hidden="true"></span>Pesanan
-                        <span class="badge-segera">Segera</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="show-cat-btn {{ request()->routeIs('produk.*') || request()->routeIs('kategori.*') ? 'active' : '' }}" href="#">
-                        <span class="icon category" aria-hidden="true"></span>Produk
-                        <span class="category__btn transparent-btn" title="Buka sub-menu produk" aria-label="Buka sub-menu produk">
-                            <span class="sr-only">Open list</span>
-                            <span class="icon arrow-down" aria-hidden="true"></span>
+                    <button type="button" class="show-cat-btn {{ $isProdukActive ? 'active' : '' }}" aria-expanded="{{ $isProdukActive ? 'true' : 'false' }}">
+                        <i data-feather="package" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Produk</span>
+                        <span class="category__btn {{ $isProdukActive ? 'rotated' : '' }}" aria-hidden="true">
+                            <i data-feather="chevron-down" class="wabi-chevron-icon"></i>
                         </span>
-                    </a>
-                    <ul class="cat-sub-menu {{ request()->routeIs('produk.*') || request()->routeIs('kategori.*') ? 'visible' : '' }}">
+                    </button>
+                    <ul class="cat-sub-menu {{ $isProdukActive ? 'visible' : '' }}">
                         <li><a class="{{ request()->routeIs('produk.*') ? 'active' : '' }}" href="{{ route('produk.index') }}">Daftar Kue</a></li>
                         <li><a class="{{ request()->routeIs('kategori.*') ? 'active' : '' }}" href="{{ route('kategori.index') }}">Kategori</a></li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#pembelian-segera" aria-disabled="true" title="Modul Pembelian sedang disiapkan">
-                        <span class="icon folder" aria-hidden="true"></span>Pembelian
-                        <span class="badge-segera">Segera</span>
-                    </a>
-                </li>
-                <li>
                     <a class="{{ request()->routeIs('pelanggan.*') ? 'active' : '' }}" href="{{ route('pelanggan.index') }}">
-                        <span class="icon user-3" aria-hidden="true"></span>Pelanggan
+                        <i data-feather="users" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Pelanggan</span>
                     </a>
                 </li>
                 <li>
-                    <a class="show-cat-btn {{ request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="#">
-                        <span class="icon message" aria-hidden="true"></span>Artikel &amp; Blog
-                        <span class="category__btn transparent-btn" title="Buka sub-menu artikel" aria-label="Buka sub-menu artikel">
-                            <span class="sr-only">Open list</span>
-                            <span class="icon arrow-down" aria-hidden="true"></span>
+                    <button type="button" class="show-cat-btn {{ $isArtikelActive ? 'active' : '' }}" aria-expanded="{{ $isArtikelActive ? 'true' : 'false' }}">
+                        <i data-feather="file-text" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Artikel &amp; Blog</span>
+                        <span class="category__btn {{ $isArtikelActive ? 'rotated' : '' }}" aria-hidden="true">
+                            <i data-feather="chevron-down" class="wabi-chevron-icon"></i>
                         </span>
-                    </a>
-                    <ul class="cat-sub-menu {{ request()->routeIs('artikel.*') || request()->routeIs('kategori-artikel.*') ? 'visible' : '' }}">
+                    </button>
+                    <ul class="cat-sub-menu {{ $isArtikelActive ? 'visible' : '' }}">
                         <li><a class="{{ request()->routeIs('artikel.*') ? 'active' : '' }}" href="{{ route('artikel.index') }}">Artikel</a></li>
                         <li><a class="{{ request()->routeIs('kategori-artikel.*') ? 'active' : '' }}" href="{{ route('kategori-artikel.index') }}">Kategori Artikel</a></li>
                     </ul>
+                </li>
+                {{-- TODO: aktifkan saat modul Pesanan tersedia --}}
+                <li>
+                    <span class="sidebar-item-disabled" aria-disabled="true" title="Modul Pesanan sedang disiapkan">
+                        <i data-feather="shopping-bag" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Pesanan</span>
+                        <span class="badge-segera">Segera</span>
+                    </span>
+                </li>
+                {{-- TODO: aktifkan saat modul Pembelian tersedia --}}
+                <li>
+                    <span class="sidebar-item-disabled" aria-disabled="true" title="Modul Pembelian sedang disiapkan">
+                        <i data-feather="truck" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Pembelian</span>
+                        <span class="badge-segera">Segera</span>
+                    </span>
                 </li>
             </ul>
 
@@ -72,20 +84,25 @@
             <ul class="sidebar-body-menu">
                 <li>
                     <a class="{{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}">
-                        <span class="icon edit" aria-hidden="true"></span>Kelola User
+                        <i data-feather="user-check" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Kelola User</span>
                     </a>
                 </li>
+                {{-- TODO: aktifkan saat modul Laporan tersedia --}}
                 <li>
-                    <a href="#laporan-segera" aria-disabled="true" title="Modul Laporan sedang disiapkan">
-                        <span class="icon paper" aria-hidden="true"></span>Laporan
+                    <span class="sidebar-item-disabled" aria-disabled="true" title="Modul Laporan sedang disiapkan">
+                        <i data-feather="bar-chart-2" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Laporan</span>
                         <span class="badge-segera">Segera</span>
-                    </a>
+                    </span>
                 </li>
+                {{-- TODO: aktifkan saat modul Pengaturan tersedia --}}
                 <li>
-                    <a href="#pengaturan-segera" aria-disabled="true" title="Modul Pengaturan sedang disiapkan">
-                        <span class="icon setting" aria-hidden="true"></span>Pengaturan
+                    <span class="sidebar-item-disabled" aria-disabled="true" title="Modul Pengaturan sedang disiapkan">
+                        <i data-feather="settings" aria-hidden="true" class="wabi-nav-icon"></i>
+                        <span class="wabi-nav-label">Pengaturan</span>
                         <span class="badge-segera">Segera</span>
-                    </a>
+                    </span>
                 </li>
             </ul>
         </div>
@@ -95,9 +112,9 @@
         <a href="{{ route('profile.edit') }}" class="sidebar-user" title="Update Photo Profile">
             <span class="sidebar-user-img">
                 @auth
-                    <img src="{{ Auth::user()->profile_picture_url }}" alt="Foto profil {{ Auth::user()->name }}" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+                    <img src="{{ Auth::user()->profile_picture_url }}" alt="Foto profil {{ Auth::user()->name }}" width="40" height="40" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
                 @else
-                    <img src="{{ asset('assets-admin/img/avatar/avatar-illustrated-01.png') }}" alt="Foto profil pengelola">
+                    <span class="wabi-avatar-initial" aria-hidden="true">BK</span>
                 @endauth
             </span>
             <div class="sidebar-user-info">
@@ -105,8 +122,8 @@
                     <span class="sidebar-user__title">{{ Auth::user()->name }}</span>
                     <span class="sidebar-user__subtitle">{{ Auth::user()->role === 'Admin' ? 'Manajer Operasional' : Auth::user()->role }}</span>
                 @else
-                    <span class="sidebar-user__title">Nafisa Sh.</span>
-                    <span class="sidebar-user__subtitle">Manajer Operasional</span>
+                    <span class="sidebar-user__title">Pengelola Toko</span>
+                    <span class="sidebar-user__subtitle">Belum Masuk</span>
                 @endauth
             </div>
         </a>

@@ -10,9 +10,20 @@ class KategoriController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data['dataKategori'] = Kategori::all();
+        $query = Kategori::query();
+
+        if ($request->filled('q')) {
+            $keyword = trim($request->q);
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama_kategori', 'like', "%{$keyword}%")
+                    ->orWhere('kode_kategori', 'like', "%{$keyword}%")
+                    ->orWhere('deskripsi', 'like', "%{$keyword}%");
+            });
+        }
+
+        $data['dataKategori'] = $query->get();
         return view('admin.kategori.index', $data);
     }
 

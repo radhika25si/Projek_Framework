@@ -8,7 +8,7 @@
             {{-- Header Judul & Breadcrumb --}}
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
-                    <h2 class="main-title" style="margin-bottom: 5px;">Tambah Data Pelanggan</h2>
+                    <h1 class="main-title" style="margin-bottom: 5px;">Tambah Data Pelanggan</h1>
                     <p style="color: #63584F; font-size: 14px;">Masukkan data pelanggan baru toko Berkah Kue</p>
                 </div>
                 <div>

@@ -31,7 +31,7 @@
         <form action="{{ route('artikel.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
-            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div class="wabi-grid-2-1">
                 <div>
                     <label for="judul" style="display: block; font-weight: 600; font-size: 14px; color: #482A1B; margin-bottom: 8px;">
                         Judul Artikel <span style="color: #DC2626;">*</span>
@@ -71,7 +71,7 @@
                     class="wabi-input" style="padding: 12px 16px;">{{ old('konten') }}</textarea>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+            <div class="wabi-grid-3">
                 <div>
                     <label for="penulis" style="display: block; font-weight: 600; font-size: 14px; color: #482A1B; margin-bottom: 8px;">
                         Nama Penulis <span style="color: #DC2626;">*</span>

@@ -7,7 +7,7 @@
     <div class="container wabi-page-wrap">
         <div class="wabi-page-header">
             <div>
-                <h2 class="main-title" style="margin-bottom: 5px;">Kategori Artikel</h2>
+                <h1 class="main-title" style="margin-bottom: 5px;">Kategori Artikel</h1>
                 <p class="wabi-page-subtitle">Kelola kategori artikel &amp; blog edukasi Berkah Kue.</p>
             </div>
             <div>
@@ -34,7 +34,7 @@
 
         {{-- Filter --}}
         <div class="wabi-card" style="padding: 18px 20px; margin-bottom: 20px;">
-            <form action="{{ route('kategori-artikel.index') }}" method="GET" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <form action="{{ route('kategori-artikel.index') }}" method="GET" data-loading-form style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                 <div style="flex: 1; min-width: 260px; position: relative;">
                     <i data-feather="search" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #63584F;"></i>
                     <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama kategori atau deskripsi..."
@@ -106,7 +106,19 @@
                             <tr>
                                 <td colspan="6" style="padding: 40px; text-align: center; color: #63584F;">
                                     <i data-feather="inbox" aria-hidden="true" style="width: 44px; height: 44px; stroke-width: 1.5; margin-bottom: 10px;"></i>
-                                    <p style="margin: 0; font-size: 15px; font-weight: 600; color: #482A1B;">Belum ada data kategori artikel.</p>
+                                    @if(request('q'))
+                                        <p style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--wabi-chestnut);">Kategori "{{ request('q') }}" tidak ditemukan.</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 12px;">Ubah kata kunci pencarian atau reset filter untuk melihat semua kategori.</p>
+                                        <a href="{{ route('kategori-artikel.index') }}" class="wabi-btn-outline" style="padding: 8px 18px; font-size: 13px;">
+                                            Reset Filter
+                                        </a>
+                                    @else
+                                        <p style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--wabi-chestnut);">Belum ada data kategori artikel.</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 12px;">Tambahkan kategori pertama untuk mengelompokkan artikel blog.</p>
+                                        <a href="{{ route('kategori-artikel.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px;">
+                                            <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah Kategori
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

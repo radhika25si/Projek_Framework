@@ -12,9 +12,20 @@ class ProdukController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data['dataProduk'] = Produk::with('images')->latest()->get();
+        $query = Produk::with('images')->latest();
+
+        if ($request->filled('q')) {
+            $keyword = trim($request->q);
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama_produk', 'like', "%{$keyword}%")
+                    ->orWhere('kode_produk', 'like', "%{$keyword}%")
+                    ->orWhere('kategori', 'like', "%{$keyword}%");
+            });
+        }
+
+        $data['dataProduk'] = $query->get();
         return view('admin.produk.index', $data);
     }
 

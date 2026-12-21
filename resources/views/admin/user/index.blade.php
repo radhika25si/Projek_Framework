@@ -7,7 +7,7 @@
     <div class="container wabi-page-wrap">
         <div class="wabi-page-header">
             <div>
-                <h2 class="main-title" style="margin-bottom: 5px;">Daftar Data Pengguna / User</h2>
+                <h1 class="main-title" style="margin-bottom: 5px;">Daftar Data Pengguna / User</h1>
                 <p class="wabi-page-subtitle">Kelola akun admin dan staf sistem Berkah Kue</p>
             </div>
             <div>
@@ -42,7 +42,7 @@
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         @if ($item->profile_picture)
-                                            <img src="{{ asset('storage/' . $item->profile_picture) }}" alt="Foto {{ $item->name }}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid #D97706;">
+                                            <img src="{{ asset('storage/' . $item->profile_picture) }}" alt="Foto {{ $item->name }}" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--wabi-border);">
                                         @else
                                             <div style="width: 38px; height: 38px; border-radius: 50%; background: #FBF3E8; color: #9A5612; border: 1px solid #E6E0D9; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
                                                 {{ strtoupper(substr($item->name, 0, 1)) }}
@@ -80,10 +80,19 @@
                             <tr>
                                 <td colspan="6" style="text-align: center; padding: 40px 20px; color: #63584F;">
                                     <i data-feather="user-x" aria-hidden="true" style="width: 44px; height: 44px; stroke-width: 1.5; margin-bottom: 12px;"></i>
-                                    <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: #482A1B;">Belum ada data user</p>
-                                    <a href="{{ route('user.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px; margin-top: 8px;">
-                                        <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah User
-                                    </a>
+                                    @if(request('q'))
+                                        <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--wabi-chestnut);">User "{{ request('q') }}" tidak ditemukan</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 10px;">Coba kata kunci lain atau tampilkan semua pengguna.</p>
+                                        <a href="{{ route('user.index') }}" class="wabi-btn-outline" style="padding: 8px 18px; font-size: 13px; margin-top: 4px;">
+                                            Reset Pencarian
+                                        </a>
+                                    @else
+                                        <p style="font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--wabi-chestnut);">Belum ada data user</p>
+                                        <p class="wabi-page-subtitle" style="margin-bottom: 10px;">Tambahkan akun pengelola atau staf untuk mengakses panel.</p>
+                                        <a href="{{ route('user.create') }}" class="primary-default-btn" style="padding: 8px 18px; font-size: 13px; margin-top: 4px;">
+                                            <i data-feather="plus" aria-hidden="true" style="width: 14px; height: 14px;"></i> Tambah User
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

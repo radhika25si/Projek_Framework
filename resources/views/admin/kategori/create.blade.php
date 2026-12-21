@@ -7,7 +7,7 @@
             {{-- Header Judul & Tombol Kembali --}}
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <div>
-                    <h2 class="main-title" style="margin-bottom: 5px;">Tambah Kategori Kue</h2>
+                    <h1 class="main-title" style="margin-bottom: 5px;">Tambah Kategori Kue</h1>
                     <p style="color: #63584F; font-size: 14px;">Masukkan kelompok kategori baru untuk produk toko Berkah Kue
                     </p>
                 </div>
