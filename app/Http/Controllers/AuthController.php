@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Notifications\WelcomeUser;
+use App\Services\CartService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -33,7 +34,7 @@ class AuthController extends Controller
         return view('guest.login');
     }
 
-    public function login(Request $request)
+    public function login(Request $request, CartService $cartService)
     {
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -48,8 +49,19 @@ class AuthController extends Controller
             $request->session()->regenerate();
             session(['last_login' => now()->format('d M Y, H:i')]);
 
-            return $this->redirectByRole(Auth::user())
+            $pendingResult = null;
+            if (session()->has('pending_cart_action')) {
+                $pendingResult = $cartService->applyPendingAction(session()->pull('pending_cart_action'));
+            }
+
+            $response = $this->redirectByRole(Auth::user())
                 ->with('success', 'Login berhasil! Selamat datang, ' . Auth::user()->name . '.');
+
+            if ($pendingResult && ! $pendingResult['ok'] && ! empty($pendingResult['message'])) {
+                $response->with('error', $pendingResult['message']);
+            }
+
+            return $response;
         }
 
         return back()
@@ -101,7 +113,7 @@ class AuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback(Request $request)
+    public function handleGoogleCallback(Request $request, CartService $cartService)
     {
         try {
             try {
@@ -126,8 +138,19 @@ class AuthController extends Controller
             $request->session()->regenerate();
             session(['last_login' => now()->format('d M Y, H:i')]);
 
-            return $this->redirectByRole($user)
+            $pendingResult = null;
+            if (session()->has('pending_cart_action')) {
+                $pendingResult = $cartService->applyPendingAction(session()->pull('pending_cart_action'));
+            }
+
+            $response = $this->redirectByRole($user)
                 ->with('success', 'Login dengan Google berhasil! Selamat datang, ' . $user->name . '.');
+
+            if ($pendingResult && ! $pendingResult['ok'] && ! empty($pendingResult['message'])) {
+                $response->with('error', $pendingResult['message']);
+            }
+
+            return $response;
         } catch (Throwable $e) {
             Log::warning('Google Socialite login gagal: ' . $e->getMessage());
 

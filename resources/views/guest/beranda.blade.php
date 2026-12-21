@@ -32,6 +32,9 @@
 </head>
 
 <body>
+    @php
+        $cartCount = app(\App\Services\CartService::class)->totalQuantity();
+    @endphp
     <!-- Spinner Start -->
     <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner-grow text-primary" role="status" aria-label="Memuat halaman"></div>
@@ -45,14 +48,14 @@
             <div class="col-lg-7 px-5 text-start">
                 <span class="small text-light">
                     <i class="far fa-clock text-primary me-2" aria-hidden="true"></i>
-                    Buka Setiap Hari: 07.00 – 21.00 WIB &nbsp;|&nbsp; Pesan Online &amp; Pengiriman Same-Day
+                    Buka Setiap Hari: {{ config('toko.jam_buka') }} &nbsp;|&nbsp; Pesan Online &amp; Pengiriman Same-Day
                 </span>
             </div>
             <div class="col-lg-5 px-5 text-end">
                 <small class="me-2">Ikuti kami:</small>
                 <div class="h-100 d-inline-flex align-items-center">
-                    <a class="btn-lg-square text-primary border-end rounded-0" href="#kontak" aria-label="Facebook Berkah Kue"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                    <a class="btn-lg-square text-primary border-end rounded-0" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Berkah Kue"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a class="btn-lg-square text-primary border-end rounded-0" href="#kontak" aria-label="Facebook {{ config('toko.nama') }}"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="btn-lg-square text-primary border-end rounded-0" href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ config('toko.nama') }}"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                     <a class="btn-lg-square text-primary border-end rounded-0" href="#kontak" aria-label="TikTok Berkah Kue"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
                     <a class="btn-lg-square text-primary pe-0" href="#kontak" aria-label="Instagram Berkah Kue"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                 </div>
@@ -82,6 +85,13 @@
             </div>
             <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pb-3 pb-lg-0 flex-shrink-0">
                 @auth
+                    <a href="{{ route('keranjang.index') }}" class="btn btn-outline-light btn-sm rounded-pill py-2 px-3 text-nowrap">
+                        <i class="fa fa-shopping-basket me-1" aria-hidden="true"></i> Keranjang
+                        <span class="badge rounded-pill bg-primary text-dark ms-1">{{ $cartCount }}</span>
+                    </a>
+                    <a href="{{ route('pesanan-saya.index') }}" class="btn btn-outline-light btn-sm rounded-pill py-2 px-3 text-nowrap">
+                        <i class="fa fa-receipt me-1" aria-hidden="true"></i> Pesanan Saya
+                    </a>
                     <a href="{{ route('profile.edit') }}" class="d-flex align-items-center gap-2 px-2 py-1 rounded-pill bg-dark bg-opacity-50 border border-light border-opacity-25 text-decoration-none" title="Update Photo Profile">
                         <img src="{{ Auth::user()->profile_picture_url }}" alt="{{ Auth::user()->name }}" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #EAA636;">
                         <span class="text-light small fw-semibold text-nowrap">{{ Auth::user()->name }}</span>
@@ -126,7 +136,7 @@
                                 <p class="text-light fs-5 mb-4 pb-3">Setiap kue kami dibuat dari bahan pilihan terbaik, tanpa pengawet, dan dipanggang dengan penuh cinta untuk keluarga Anda.</p>
                                 <div class="d-flex flex-wrap gap-2">
                                     <a href="#produk" class="btn btn-primary rounded-pill py-3 px-5">Lihat Produk Kami</a>
-                                    <a href="https://wa.me/6281234567890?text=Halo%20Berkah%20Kue,%20saya%20ingin%20memesan%20kue" target="_blank" rel="noopener" class="btn btn-outline-light rounded-pill py-3 px-4">
+                                    <a href="https://wa.me/{{ config('toko.no_wa') }}?text={{ urlencode('Halo ' . config('toko.nama') . ', saya ingin memesan kue') }}" target="_blank" rel="noopener" class="btn btn-outline-light rounded-pill py-3 px-4">
                                         <i class="fab fa-whatsapp text-primary me-2" aria-hidden="true"></i>Pesan via WhatsApp
                                     </a>
                                 </div>
@@ -245,26 +255,58 @@
                         <h1 class="display-4 mb-0">Toko Kue Terbaik di Kota Anda</h1>
                     </div>
                     <div class="col-lg-6 text-lg-end">
-                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="d-inline-flex align-items-center text-start text-decoration-none">
+                        <a href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" class="d-inline-flex align-items-center text-start text-decoration-none">
                             <i class="fab fa-whatsapp fa-4x flex-shrink-0" aria-hidden="true"></i>
                             <div class="ms-4">
                                 <p class="fs-5 fw-bold mb-0">Pesan via WhatsApp</p>
-                                <p class="fs-1 fw-bold mb-0">0812-3456-7890</p>
+                                <p class="fs-1 fw-bold mb-0">{{ config('toko.no_wa_tampil') }}</p>
                             </div>
                         </a>
                     </div>
                 </div>
             </div>
             <div class="text-center mx-auto mb-5" style="max-width: 520px;">
-                <p class="text-matcha text-uppercase fw-semibold mb-2">// Produk Berkah Kue</p>
+                <p class="text-matcha text-uppercase fw-semibold mb-2">// Produk {{ config('toko.nama') }}</p>
                 <h1 class="display-6 mb-4">Jelajahi Kategori Produk Kue Kami</h1>
             </div>
+
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 rounded-3 shadow-sm mb-4" role="status">
+                    <i class="fa fa-check-circle flex-shrink-0" aria-hidden="true"></i>
+                    <div class="flex-grow-1">{{ session('success') }}</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup notifikasi"></button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 rounded-3 shadow-sm mb-4" role="alert">
+                    <i class="fa fa-exclamation-circle flex-shrink-0" aria-hidden="true"></i>
+                    <div class="flex-grow-1">{{ session('error') }}</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup notifikasi"></button>
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="fa fa-exclamation-triangle mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <div class="flex-grow-1">
+                            @foreach ($errors->all() as $error)
+                                <div>{{ $error }}</div>
+                            @endforeach
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup notifikasi"></button>
+                    </div>
+                </div>
+            @endif
+
             <div class="row g-4">
                 @forelse ($produks as $produk)
                     @php
                         $images = $produk->images;
                         $carouselCardId = 'carouselProdukCard-' . $produk->produk_id;
                         $modalId = 'modalProduk-' . $produk->produk_id;
+                        $isReady = $produk->isReadyStock();
                     @endphp
                     <div class="col-lg-4 col-md-6">
                         <div class="product-item d-flex flex-column bg-white rounded overflow-hidden h-100 shadow-sm">
@@ -276,15 +318,35 @@
                                     <span class="badge rounded-pill bg-light text-dark border" style="font-size: 11px;">
                                         {{ $produk->kategori }}
                                     </span>
+                                    @if ($isReady)
+                                        <span class="badge rounded-pill bg-matcha-tint border border-matcha" style="font-size: 11px;">
+                                            <i class="fa fa-check-circle me-1" aria-hidden="true"></i>Ready Stock (Sisa {{ $produk->stok }})
+                                        </span>
+                                    @else
+                                        <span class="badge rounded-pill" style="background-color: var(--kinako-tint); color: var(--primary-accessible); border: 1px solid var(--primary-accessible); font-size: 11px;">
+                                            <i class="fa fa-clock me-1" aria-hidden="true"></i>Pre-Order (PO)
+                                        </span>
+                                    @endif
                                 </div>
                                 <h3 class="mb-2">{{ $produk->nama_produk }}</h3>
                                 <p class="mb-3 flex-grow-1 text-muted small">
                                     {{ \Illuminate\Support\Str::limit($produk->deskripsi ?: 'Kue homemade premium pilihan Berkah Kue, dibuat fresh setiap hari.', 110) }}
                                 </p>
-                                <div class="d-flex gap-2 mt-auto pt-2">
-                                    <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Berkah Kue, saya ingin pesan ' . $produk->nama_produk) }}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill flex-grow-1 py-2">
-                                        <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Pesan via WA
-                                    </a>
+                                <div class="d-flex flex-wrap gap-2 mt-auto pt-2 justify-content-center">
+                                    <form method="POST" action="{{ route('keranjang.tambah', $produk->produk_id) }}" class="m-0 flex-grow-1">
+                                        @csrf
+                                        <input type="hidden" name="jumlah" value="1">
+                                        <button type="submit" class="btn btn-outline-primary rounded-pill w-100 py-2 px-3 text-nowrap">
+                                            <i class="fa fa-cart-plus me-1" aria-hidden="true"></i> + Keranjang
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ route('keranjang.beli', $produk->produk_id) }}" class="m-0 flex-grow-1">
+                                        @csrf
+                                        <input type="hidden" name="jumlah" value="1">
+                                        <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 px-3 text-nowrap">
+                                            Beli Langsung
+                                        </button>
+                                    </form>
                                     <button type="button" class="btn btn-outline-matcha rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#{{ $modalId }}">
                                         Detail
                                     </button>
@@ -336,14 +398,22 @@
             $images = $produk->images;
             $modalId = 'modalProduk-' . $produk->produk_id;
             $modalCarouselId = 'modalCarousel-' . $produk->produk_id;
+            $isReady = $produk->isReadyStock();
         @endphp
         <div class="modal fade" id="{{ $modalId }}" tabindex="-1" aria-labelledby="{{ $modalId }}Label" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header border-bottom-0">
                         <div>
-                            <h5 class="modal-title fw-bold mb-0" id="{{ $modalId }}Label">{{ $produk->nama_produk }}</h5>
-                            <small class="text-muted">{{ $produk->kategori }} &middot; Kode: {{ $produk->kode_produk }} &middot; Stok: {{ $produk->stok }} {{ $produk->satuan }}</small>
+                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                <h5 class="modal-title fw-bold mb-0" id="{{ $modalId }}Label">{{ $produk->nama_produk }}</h5>
+                                @if ($isReady)
+                                    <span class="badge rounded-pill bg-matcha-tint border border-matcha" style="font-size: 11px;">Ready Stock</span>
+                                @else
+                                    <span class="badge rounded-pill" style="background-color: var(--kinako-tint); color: var(--primary-accessible); border: 1px solid var(--primary-accessible); font-size: 11px;">Pre-Order (PO)</span>
+                                @endif
+                            </div>
+                            <small class="text-muted">{{ $produk->kategori }} &middot; Kode: {{ $produk->kode_produk }} &middot; {{ $isReady ? 'Stok: ' . $produk->stok . ' ' . $produk->satuan : 'Dibuat sesuai pesanan (PO)' }}</small>
                         </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal produk"></button>
                     </div>
@@ -380,9 +450,29 @@
                         <p class="fw-bold text-primary fs-5 mb-2">Rp {{ number_format($produk->harga, 0, ',', '.') }} / {{ $produk->satuan }}</p>
                         <p class="mb-0">{{ $produk->deskripsi ?: 'Dibuat dari bahan premium pilihan tanpa pengawet, dipanggang fresh setiap hari untuk keluarga Anda.' }}</p>
                     </div>
-                    <div class="modal-footer border-top-0">
-                        <button type="button" class="btn btn-outline-matcha rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
-                        <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Berkah Kue, saya ingin pesan ' . $produk->nama_produk) }}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4">Pesan via WA</a>
+                    <div class="modal-footer border-top-0 flex-wrap justify-content-between gap-2">
+                        <a href="https://wa.me/{{ config('toko.no_wa') }}?text={{ urlencode('Halo ' . config('toko.nama') . ', saya ingin tanya tentang ' . $produk->nama_produk) }}" target="_blank" rel="noopener" class="btn btn-outline-matcha rounded-pill px-3">
+                            <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Tanya via WA
+                        </a>
+                        <form method="POST" action="{{ route('keranjang.tambah', $produk->produk_id) }}" class="d-flex flex-wrap align-items-center gap-2 m-0">
+                            @csrf
+                            <label for="modal-qty-{{ $produk->produk_id }}" class="small fw-semibold mb-0">Jumlah:</label>
+                            <input type="number"
+                                   id="modal-qty-{{ $produk->produk_id }}"
+                                   name="jumlah"
+                                   value="1"
+                                   min="1"
+                                   max="{{ $isReady ? min(100, (int) $produk->stok) : 100 }}"
+                                   class="form-control form-control-sm text-center"
+                                   style="width: 68px;"
+                                   required>
+                            <button type="submit" class="btn btn-outline-primary rounded-pill px-3">
+                                <i class="fa fa-cart-plus me-1" aria-hidden="true"></i> + Keranjang
+                            </button>
+                            <button type="submit" formaction="{{ route('keranjang.beli', $produk->produk_id) }}" class="btn btn-primary rounded-pill px-4">
+                                Beli Langsung
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -477,7 +567,7 @@
                             </div>
                             <div class="team-social">
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Facebook Nafisa Sh."><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Nafisa Sh."><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" aria-label="WhatsApp Nafisa Sh."><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Instagram Nafisa Sh."><i class="fab fa-instagram" aria-hidden="true"></i></a>
                             </div>
                         </div>
@@ -493,7 +583,7 @@
                             </div>
                             <div class="team-social">
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Facebook Budi Santoso"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Budi Santoso"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" aria-label="WhatsApp Budi Santoso"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Instagram Budi Santoso"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                             </div>
                         </div>
@@ -509,7 +599,7 @@
                             </div>
                             <div class="team-social">
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Facebook Rina Rahmawati"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Rina Rahmawati"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" aria-label="WhatsApp Rina Rahmawati"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Instagram Rina Rahmawati"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                             </div>
                         </div>
@@ -525,7 +615,7 @@
                             </div>
                             <div class="team-social">
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Facebook Ahmad Fauzi"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Ahmad Fauzi"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                                <a class="btn btn-square btn-light rounded-circle" href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" aria-label="WhatsApp Ahmad Fauzi"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                                 <a class="btn btn-square btn-light rounded-circle" href="#kontak" aria-label="Instagram Ahmad Fauzi"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                             </div>
                         </div>
@@ -621,14 +711,14 @@
             <div class="row g-5">
                 <div class="col-lg-3 col-md-6">
                     <h4 class="text-light mb-4">Alamat Toko</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3" aria-hidden="true"></i>Jl. Roti Manis No. 123, Kota Anda</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt me-3" aria-hidden="true"></i>0812-3456-7890</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3" aria-hidden="true"></i>info@berkahkue.com</p>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3" aria-hidden="true"></i>{{ config('toko.alamat') }}</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3" aria-hidden="true"></i>{{ config('toko.no_wa_tampil') }}</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3" aria-hidden="true"></i>{{ config('toko.email') }}</p>
                     <div class="d-flex pt-2">
-                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Berkah Kue"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href="#kontak" aria-label="Facebook Berkah Kue"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href="#kontak" aria-label="TikTok Berkah Kue"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
-                        <a class="btn btn-square btn-outline-light rounded-circle me-0" href="#kontak" aria-label="Instagram Berkah Kue"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href="https://wa.me/{{ config('toko.no_wa') }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ config('toko.nama') }}"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href="#kontak" aria-label="Facebook {{ config('toko.nama') }}"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href="#kontak" aria-label="TikTok {{ config('toko.nama') }}"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-0" href="#kontak" aria-label="Instagram {{ config('toko.nama') }}"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
@@ -641,10 +731,13 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h4 class="text-light mb-4">Tautan Cepat</h4>
-                    @guest
+                    @auth
+                        <a class="btn btn-link" href="{{ route('keranjang.index') }}">Keranjang Saya</a>
+                        <a class="btn btn-link" href="{{ route('pesanan-saya.index') }}">Pesanan Saya</a>
+                    @else
                         <a class="btn btn-link" href="{{ route('login') }}">Masuk Akun</a>
                         <a class="btn btn-link" href="{{ route('register') }}">Daftar Pelanggan</a>
-                    @endguest
+                    @endauth
                     <a class="btn btn-link" href="#tentang">Tentang Kami</a>
                     <a class="btn btn-link" href="#layanan">Layanan</a>
                     <a class="btn btn-link" href="#produk">Produk</a>
