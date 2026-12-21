@@ -310,6 +310,34 @@
                     @endphp
                     <div class="col-lg-4 col-md-6">
                         <div class="product-item d-flex flex-column bg-white rounded overflow-hidden h-100 shadow-sm">
+                            {{-- Galeri / Carousel Multiple Image Produk --}}
+                            <div class="position-relative">
+                                @if ($images->count() > 1)
+                                    <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2" style="z-index: 5; font-size: 11px;">
+                                        <i class="fa fa-images me-1" aria-hidden="true"></i>{{ $images->count() }} Foto
+                                    </span>
+                                    <div id="{{ $carouselCardId }}" class="carousel slide" data-bs-ride="false">
+                                        <div class="carousel-inner">
+                                            @foreach ($images as $idx => $img)
+                                                <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
+                                                    <img class="img-fluid w-100" src="{{ asset('storage/' . $img->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }} - Foto {{ $idx + 1 }}">
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        <button class="carousel-control-prev" type="button" data-bs-target="#{{ $carouselCardId }}" data-bs-slide="prev" aria-label="Foto sebelumnya">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button" data-bs-target="#{{ $carouselCardId }}" data-bs-slide="next" aria-label="Foto berikutnya">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                @elseif ($images->count() === 1)
+                                    <img class="img-fluid w-100" src="{{ asset('storage/' . $images->first()->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
+                                @else
+                                    <img class="img-fluid w-100" src="{{ asset('assets-guest/img/product-v2-1.jpg') }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
+                                @endif
+                            </div>
+
                             <div class="text-center p-4 d-flex flex-column flex-grow-1">
                                 <div class="d-flex justify-content-center align-items-center gap-2 mb-3 flex-wrap">
                                     <span class="border border-primary rounded-pill px-3 py-1 text-primary fw-medium" style="font-size: 13px;">
@@ -351,34 +379,6 @@
                                         Detail
                                     </button>
                                 </div>
-                            </div>
-
-                            {{-- Galeri / Carousel Multiple Image Produk --}}
-                            <div class="mt-auto position-relative">
-                                @if ($images->count() > 1)
-                                    <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2" style="z-index: 5; font-size: 11px;">
-                                        <i class="fa fa-images me-1" aria-hidden="true"></i>{{ $images->count() }} Foto
-                                    </span>
-                                    <div id="{{ $carouselCardId }}" class="carousel slide" data-bs-ride="false">
-                                        <div class="carousel-inner">
-                                            @foreach ($images as $idx => $img)
-                                                <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
-                                                    <img class="img-fluid w-100" src="{{ asset('storage/' . $img->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }} - Foto {{ $idx + 1 }}">
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                        <button class="carousel-control-prev" type="button" data-bs-target="#{{ $carouselCardId }}" data-bs-slide="prev" aria-label="Foto sebelumnya">
-                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        </button>
-                                        <button class="carousel-control-next" type="button" data-bs-target="#{{ $carouselCardId }}" data-bs-slide="next" aria-label="Foto berikutnya">
-                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        </button>
-                                    </div>
-                                @elseif ($images->count() === 1)
-                                    <img class="img-fluid w-100" src="{{ asset('storage/' . $images->first()->image_path) }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
-                                @else
-                                    <img class="img-fluid w-100" src="{{ asset('assets-guest/img/product-v2-1.jpg') }}" style="height: 240px; object-fit: cover;" loading="lazy" alt="{{ $produk->nama_produk }}">
-                                @endif
                             </div>
                         </div>
                     </div>
